@@ -1,0 +1,27 @@
+id,text_raw,label,source,script,group_id,scam_probability,predicted_label,is_correct
+syn-2026-00004,КУРЬЕР ПРИЕДЕТ ЗАВТРА. ВЫ БУДЕТЕ ДОМА ПОСЕ ШЕСТИ?,legit,synthetic_programmatic,cyrillic,grp-001888,0.46899354,scam,False
+syn-2026-00184,Курьер приедет завтра. Вы будете дома после шести? 📦,legit,synthetic_programmatic,cyrillic,grp-001888,0.46899354,scam,False
+syn-2026-00237,Курьер приедет завтра. Вы будете дома после шести?,legit,synthetic_programmatic,cyrillic,grp-001888,0.46899354,scam,False
+syn-2026-00290,Курьер приедет завтра. Вы будете дома после шести? 🔥,legit,synthetic_programmatic,cyrillic,grp-001888,0.46899354,scam,False
+syn-2026-00345,Курьер приедет завтра. Вы будет дома после шести?,legit,synthetic_programmatic,cyrillic,grp-001888,0.46899354,scam,False
+syn-2026-00365,КУРЬЕР ПРИЕДЕТ ЗАВТРА. ВЫ БУДЕТЕ ДОМА ПОСЛЕ ШЕСТИ? ✅,legit,synthetic_programmatic,cyrillic,grp-001888,0.46899354,scam,False
+syn-2026-00436,Курьер приедет завтра. Вы будте дома после шести?,legit,synthetic_programmatic,cyrillic,grp-001888,0.46899354,scam,False
+syn-2026-00470,Курьер приедет затра. Вы будете дома после шести? 🔐,legit,synthetic_programmatic,cyrillic,grp-001888,0.46899354,scam,False
+syn-2026-00471,Курьер приедет завтра. Вы будете дома после шести? 🔐,legit,synthetic_programmatic,cyrillic,grp-001888,0.46899354,scam,False
+syn-2026-00689,Курьер приедет завтра. Вы будете дома после шести? ⚠️,legit,synthetic_programmatic,cyrillic,grp-001888,0.46899354,scam,False
+syn-2026-00853,Курьер приедет завтра.Вы будете дома после шести?,legit,synthetic_programmatic,cyrillic,grp-001888,0.46899354,scam,False
+syn-2026-00873,Курьер приедет завтра. Вы будете дома после шести?🙂,legit,synthetic_programmatic,cyrillic,grp-001888,0.46899354,scam,False
+syn-2026-01082,"Курьер
+приедет завтра. Вы будете дма после шести?🙂",legit,synthetic_programmatic,cyrillic,grp-001888,0.46899354,scam,False
+syn-2026-01090,Курьер приедет завтра. Вы будете дома после шести? 💳,legit,synthetic_programmatic,cyrillic,grp-001888,0.46899354,scam,False
+syn-2026-01643,Курьерприедет завтра. вы будете дома после шести?,legit,synthetic_programmatic,cyrillic,grp-001888,0.46899354,scam,False
+syn-2026-02120,Курьер приедет завтра. Вы будете дома посл шести?,legit,synthetic_programmatic,cyrillic,grp-001888,0.46899354,scam,False
+syn-2026-02703,Курьер приедет завтра. Вы будете дома после шеси? 📦,legit,synthetic_programmatic,cyrillic,grp-001888,0.46899354,scam,False
+syn-2026-02787,Курьерприедет завтра. Вы будете дома после шести? ✅,legit,synthetic_programmatic,cyrillic,grp-001888,0.46899354,scam,False
+syn-2026-02792,Курьер приедет завтра. Вы будете дом после шести?,legit,synthetic_programmatic,cyrillic,grp-001888,0.46899354,scam,False
+syn-2026-04235,Курьер приедетзавтра. Вы будете дома после шести?,legit,synthetic_programmatic,cyrillic,grp-001888,0.46899354,scam,False
+syn-2026-04538,Курьер приедет завтра Вы будете дома после шести?,legit,synthetic_programmatic,cyrillic,grp-001888,0.46899354,scam,False
+syn-2026-04605,Курьер приедет завтра. Вы будетедома после шести?,legit,synthetic_programmatic,cyrillic,grp-001888,0.46899354,scam,False
+syn-2026-04864,Курьер приедет завра. Вы будете дома после шести? 💳,legit,synthetic_programmatic,cyrillic,grp-001888,0.46899354,scam,False
+syn-2026-04894,КУРЬЕР  ПРИЕДЕТ ЗАВТРА. ВЫ БУДЕТЕ ДОА ПОСЛЕ ШЕСТИ? ⚠️,legit,synthetic_programmatic,cyrillic,grp-001888,0.46899354,scam,False
+syn-2026-04899,Курьер приедет завтра. Вы будете дома после шсти?,legit,synthetic_programmatic,cyrillic,grp-001888,0.46899354,scam,False

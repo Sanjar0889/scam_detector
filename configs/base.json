@@ -1,0 +1,8 @@
+{
+  "seed": 2026,
+  "split": {"train": 0.70, "validation": 0.15, "test": 0.15},
+  "positive_label": "scam",
+  "text_column": "text_norm",
+  "mlflow_experiment": "divergence-meter",
+  "mlflow_tracking_uri": "mlruns"
+}

@@ -1,0 +1,19 @@
+{
+  "accuracy": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "roc_auc": 1.0,
+  "pr_auc": 0.9999999999999999,
+  "false_positives": 0.0,
+  "false_negatives": 0.0,
+  "true_positives": 297.0,
+  "true_negatives": 490.0,
+  "false_positive_rate": 0.0,
+  "false_negative_rate": 0.0,
+  "threshold": 0.42000000000000004,
+  "training_time_seconds": 2.6330983999941964,
+  "best_validation_f1": 1.0,
+  "selected_c": 0.5,
+  "feature_count": 19150
+}

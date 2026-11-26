@@ -1,0 +1,11 @@
+{
+  "experiment_id": "exp2_char_lr",
+  "model_type": "char_tfidf_lr",
+  "ngram_range": [3, 5],
+  "min_df": 2,
+  "max_features": 120000,
+  "sublinear_tf": true,
+  "c_values": [0.25, 0.5, 1.0, 2.0, 4.0],
+  "class_weight": "balanced",
+  "max_iter": 2000
+}

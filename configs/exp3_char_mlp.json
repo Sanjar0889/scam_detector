@@ -1,0 +1,14 @@
+{
+  "experiment_id": "exp3_char_mlp",
+  "model_type": "char_tfidf_mlp",
+  "ngram_range": [3, 5],
+  "min_df": 2,
+  "max_features": 40000,
+  "hidden_dims": [256, 128],
+  "dropout": 0.35,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "epochs": 30,
+  "patience": 5
+}

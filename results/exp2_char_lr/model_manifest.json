@@ -1,0 +1,11 @@
+{
+  "model_type": "char_tfidf_lr",
+  "threshold": 0.42000000000000004,
+  "text_column": "text_norm",
+  "normalizer": "divergence_meter.data.text.baseline_normalize",
+  "dataset_hash": "31e2d92173bedbe437c07106e1f6453e2d06923b78dcd70f5b0881449c788b9b",
+  "artifacts": {
+    "vectorizer": "vectorizer.joblib",
+    "model": "model.joblib"
+  }
+}
