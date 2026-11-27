@@ -3,9 +3,9 @@ from pathlib import Path
 # Project paths and local MLflow storage.
 ROOT = Path(__file__).resolve().parents[1]
 DATASET = ROOT / "data" / "dataset.csv"
-REPORT = ROOT / "results" / "model_comparison.csv"
-REPORT_MARKDOWN = REPORT.with_suffix(".md")
+REPORT = ROOT / "results" / "scenario_comparison.csv"
 ARTIFACTS = ROOT / ".artifacts"
+MODEL_DIR = ARTIFACTS / "scenario"
 MLFLOW_URI = f"sqlite:///{(ARTIFACTS / 'mlflow.db').as_posix()}"
 MLFLOW_EXPERIMENT = "divergence-meter"
 MLFLOW_UI_URL = "http://127.0.0.1:5000"
@@ -14,7 +14,7 @@ MLFLOW_UI_URL = "http://127.0.0.1:5000"
 SEED = 2026
 VALIDATION_FRACTION = 0.15
 TEST_FRACTION = 0.15
-SPLIT_POLICY = "template_grouped_v1"
+SPLIT_POLICY = "scenario_grouped_v1"
 NEAR_DUPLICATE_SIMILARITY = 0.90
 SYNTHETIC_COUNT = 5000
 GROUP_TFIDF = {

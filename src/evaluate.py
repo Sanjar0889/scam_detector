@@ -1,3 +1,7 @@
+import os
+from pathlib import Path
+from tempfile import gettempdir
+
 import numpy as np
 import pandas as pd
 from sklearn.metrics import (
@@ -6,9 +10,8 @@ from sklearn.metrics import (
 )
 
 from . import config
-from .dataset import atomic_output
+from .dataset import HF_SOURCE, atomic_output
 
-LEGACY_SPLIT = "legacy_grouped_v0"
 SCORES = {
     "accuracy": "Accuracy", "precision": "Precision", "recall": "Recall",
     "f1": "F1", "roc_auc": "ROC-AUC", "pr_auc": "Average precision",
@@ -16,6 +19,14 @@ SCORES = {
 ERRORS = {
     "true_negatives": "TN", "false_positives": "FP", "false_negatives": "FN",
     "true_positives": "TP", "false_positive_rate": "FPR", "false_negative_rate": "FNR",
+}
+TEST_SOURCES = {"local": "synthetic_programmatic", "hf": HF_SOURCE}
+SHORT_NAMES = {
+    "word_tfidf_lr": "Word TF-IDF + LR",
+    "char_tfidf_lr": "Char TF-IDF + LR",
+    "char_tfidf_mlp": "Char TF-IDF + MLP",
+    "char_cnn": "Character CNN",
+    "sentence_state_lstm": "Sentence-State LSTM",
 }
 
 
@@ -49,16 +60,21 @@ def prefixed_metrics(partition, values):
     return {f"{partition}_{key}": value for key, value in values.items()}
 
 
+def source_test_metrics(sources, labels, probabilities, threshold):
+    values = {}
+    for key, source in TEST_SOURCES.items():
+        take = sources.eq(source).to_numpy()
+        predicted = np.asarray(probabilities[take], dtype=np.float64) >= threshold
+        actual = labels[take]
+        values[f"test_{key}_rows"] = int(take.sum())
+        values[f"test_{key}_scams"] = int(actual.sum())
+        values[f"test_{key}_f1"] = float(f1_score(actual, predicted, zero_division=0)) if actual.any() else None
+    return values
+
+
 def write_comparison(rows, path=config.REPORT):
-    """Keep the original benchmark and replace the rows for the current protocol."""
-    previous = pd.read_csv(path, dtype=str, keep_default_na=False) if path.exists() else pd.DataFrame()
-    if not previous.empty:
-        if "split_policy" not in previous:
-            previous.insert(0, "split_policy", LEGACY_SPLIT)
-            test_columns = {column.removeprefix("test_"): column for column in rows[0] if column.startswith("test_")}
-            previous = previous.rename(columns=test_columns)
-        previous = previous.loc[previous["split_policy"].ne(config.SPLIT_POLICY)]
-    report = pd.concat([previous, pd.DataFrame(rows)], ignore_index=True)
+    """Replace the comparison with the rows from one completed batch."""
+    report = pd.DataFrame(rows)
     order = [
         "split_policy", "model", "data_fingerprint", "training_batch", "mlflow_run_id",
         "threshold", "training_time_seconds",
@@ -70,11 +86,17 @@ def write_comparison(rows, path=config.REPORT):
 
 
 def _report_tables(frame):
-    for partition in ("validation", "test"):
+    for partition in ("train", "validation", "test"):
         title = partition.capitalize()
         for group_title, metrics_names in (("metrics", SCORES), ("confusion counts and error rates", ERRORS)):
             renamed = {f"{partition}_{key}": name for key, name in metrics_names.items()}
             yield f"{title} {group_title}", frame[["model", *renamed]].rename(columns=renamed)
+
+    sources = {
+        "test_local_f1": "Template F1", "test_local_rows": "Template rows", "test_local_scams": "Template scams",
+        "test_hf_f1": "Gemini F1", "test_hf_rows": "Gemini rows", "test_hf_scams": "Gemini scams",
+    }
+    yield "Test by data source", frame[["model", *sources]].rename(columns=sources)
 
     training = {
         "threshold": "Threshold", "training_time_seconds": "Train (s)", "selected_c": "Selected C",
@@ -98,19 +120,129 @@ def _format_table(frame):
     return [[format_value(value) for value in row] for row in frame.itertuples(index=False, name=None)]
 
 
-def report_results(rows):
-    csv_path = write_comparison(rows, config.REPORT)
+def _figure(width, height):
+    # This also works in a headless Windows terminal without Tcl/Tk.
+    os.environ.setdefault("MPLCONFIGDIR", str(Path(gettempdir()) / "divergence-meter-matplotlib"))
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
+    from matplotlib.figure import Figure
+
+    figure = Figure(figsize=(width, height), layout="constrained", facecolor="#f5f7fa")
+    FigureCanvasAgg(figure)
+    return figure
+
+
+def _save_figure(figure, path):
+    with atomic_output(path) as pending:
+        figure.savefig(pending, format="png", dpi=150)
+
+
+def _score_grid(axis, frame, fields, columns, labels, title):
+    scores = frame[fields].to_numpy(dtype=float)
+    axis.imshow(scores, vmin=0, vmax=1, cmap="Blues", aspect="auto")
+    axis.set_xticks(range(len(columns)), columns)
+    axis.set_yticks(range(len(labels)), labels)
+    axis.set_title(title, loc="left", fontweight="bold", pad=10)
+    for row, values in enumerate(scores):
+        for col, value in enumerate(values):
+            axis.text(col, row, f"{value:.4f}" if np.isfinite(value) else "n/a",
+                      ha="center", va="center", color="white" if value > 0.62 else "#10283f")
+
+
+def _summary_plot(frame, path, policy):
+    fig = _figure(14, 8)
+    from matplotlib.ticker import MaxNLocator
+
+    labels = [SHORT_NAMES.get(name, name) for name in frame["model"]]
+    (f1_axis, test_axis), (errors_axis, source_axis) = fig.subplots(2, 2)
+    fig.suptitle(f"Divergence Meter | {policy}", fontsize=18, fontweight="bold")
+    _score_grid(f1_axis, frame, ["train_f1", "validation_f1", "test_f1"],
+                ["Train", "Validation", "Test"], labels, "F1 across data splits")
+    _score_grid(test_axis, frame, ["test_accuracy", "test_precision", "test_recall", "test_roc_auc", "test_pr_auc"],
+                ["Accuracy", "Precision", "Recall", "ROC-AUC", "Avg. precision"], labels, "Test scores")
+    positions = np.arange(len(labels))
+    for key, name, offset, color in (
+        ("test_false_positives", "False positives", -0.17, "#e28147"),
+        ("test_false_negatives", "False negatives", 0.17, "#4074b5"),
+    ):
+        bars = errors_axis.barh(positions + offset, frame[key], height=0.30, color=color, label=name)
+        errors_axis.bar_label(bars, padding=3, fontsize=8)
+    errors_axis.set_yticks(positions, labels)
+    errors_axis.invert_yaxis()
+    errors_axis.margins(x=0.15)
+    errors_axis.xaxis.set_major_locator(MaxNLocator(integer=True))
+    errors_axis.set_xlabel("Number of messages")
+    errors_axis.set_title("Test mistakes", loc="left", fontweight="bold")
+    errors_axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), ncols=2, frameon=False, fontsize=8)
+    first = frame.iloc[0]
+    sources = [
+        f"Templates\n{first.test_local_rows} rows / {first.test_local_scams} scam",
+        f"Gemini (HF)\n{first.test_hf_rows} rows / {first.test_hf_scams} scam",
+    ]
+    _score_grid(source_axis, frame, ["test_local_f1", "test_hf_f1"], sources, labels, "Test F1 by source")
+    _save_figure(fig, path)
+
+
+def _loss_plot(frame, history, path):
+    models = [(name, values) for name, values in history.items() if any(values.values())]
+    if not models:
+        return False
+    fig = _figure(5 * len(models), 4)
+    from matplotlib.ticker import MaxNLocator
+
+    axes = fig.subplots(1, len(models), squeeze=False)[0]
+    fig.suptitle("Neural learning curves | weighted BCE loss", fontsize=16, fontweight="bold")
+    for axis, (name, values) in zip(axes, models, strict=True):
+        for key, label, color in (
+            ("train_loss", "Train", "#4074b5"), ("validation_loss", "Validation", "#e28147"),
+        ):
+            if values.get(key):
+                steps, losses = zip(*sorted(values[key]), strict=True)
+                axis.plot(steps, losses, color=color, marker=".", label=label)
+        best_epoch = frame.loc[frame["model"].eq(name), "best_epoch"].iloc[0]
+        axis.axvline(best_epoch, color="#5d6473", linestyle=":", label=f"Best epoch {int(best_epoch)}")
+        axis.set_title(SHORT_NAMES.get(name, name), fontweight="bold")
+        axis.set_xlabel("Epoch")
+        axis.xaxis.set_major_locator(MaxNLocator(integer=True))
+        axis.set_xlim(left=1)
+        if all(loss > 0 for points in values.values() for _, loss in points):
+            axis.set_yscale("log")
+            axis.set_ylabel("Loss (log scale)")
+        else:
+            axis.set_ylabel("Loss")
+            axis.set_ylim(bottom=0)
+        axis.grid(alpha=0.2)
+        axis.legend(fontsize=8)
+    _save_figure(fig, path)
+    return True
+
+
+def report_results(rows, history):
+    policy = rows[0]["split_policy"]
+    csv_path = write_comparison(rows)
+    markdown_path = csv_path.with_suffix(".md")
+    summary_path = csv_path.with_suffix(".png")
+    loss_path = csv_path.with_name(f"{csv_path.stem}_loss.png")
     frame = pd.DataFrame(rows)
+    _summary_plot(frame, summary_path, policy)
+    has_loss = _loss_plot(frame, history, loss_path)
     best_f1 = max(frame["test_f1"])
     best_names = ", ".join(frame.loc[frame["test_f1"].eq(best_f1), "model"])
     comparison = f"Highest test F1 {best_f1:.4f} by {best_names}."
     batch = rows[0].get("training_batch") or "existing benchmark"
     lines = [
         "# Divergence Meter model comparison", "",
-        f"Training batch `{batch}` on split `{config.SPLIT_POLICY}`.", "",
+        f"Training batch `{batch}` on split `{policy}`.", "",
         comparison, "",
-        "Thresholds come from validation. Test metrics describe the held-out benchmark.", "",
+        f"![Model comparison](./{summary_path.name})", "",
+        "Train classification scores are measured after fitting with the same validation-selected thresholds.",
+        "They describe fit on seen data. The validation and test scores use held-out rows.", "",
+        "Entire scenarios from the local template generator and all existing duplicate groups are held together.",
+        "Validation and test contain different scenarios and class proportions, so their F1 scores can differ in either direction.", "",
+        "The template generator and the [Gemini dataset on Hugging Face](https://huggingface.co/datasets/sukhrobnurali/uzbek_spam_dataset) both produce synthetic data. These scores describe the benchmark; real-world accuracy requires manually labeled messages.", "",
     ]
+    if has_loss:
+        lines.extend([f"![Train and validation loss by epoch](./{loss_path.name})", "",
+                      "Epoch loss is logged for the three neural models.", ""])
     for title, table in _report_tables(frame):
         displayed = _format_table(table)
         header = list(table.columns)
@@ -120,8 +252,7 @@ def report_results(rows):
         lines.append("")
         print(f"\n{title}")
         print(pd.DataFrame(displayed, columns=header).to_string(index=False))
-    lines.extend(["The CSV also retains the two historical baseline rows separately.", ""])
-    with atomic_output(config.REPORT_MARKDOWN) as pending:
+    with atomic_output(markdown_path) as pending:
         pending.write_text("\n".join(lines), encoding="utf-8")
     print(f"\n{comparison}")
-    print(f"CSV: {csv_path}\nMarkdown: {config.REPORT_MARKDOWN}")
+    print(f"CSV: {csv_path}\nMarkdown: {markdown_path}\nChart: {summary_path}")

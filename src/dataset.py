@@ -36,6 +36,7 @@ class Splits:
     validation: pd.DataFrame
     test: pd.DataFrame
     fingerprint: str
+    policy: str = config.SPLIT_POLICY
 
 
 @contextmanager
@@ -177,6 +178,30 @@ def binary_labels(frame):
     return frame["label"].eq("scam").to_numpy(dtype=np.int64)
 
 
+def _scenario_groups(frame):
+    """Group whole generator scenarios, including their Russian equivalents."""
+    russian_families = {
+        "scam": ("fake_bank_payment", "fake_prize", "fake_job", "fake_delivery"),
+        "legit": ("otp_discussion", "delivery", "job", "promotion"),
+    }
+    synthetic = frame["source"].eq("synthetic_programmatic")
+    templates = generate_synthetic(config.SYNTHETIC_COUNT, config.SEED).set_index("id")["template_id"]
+    template_ids = frame.loc[synthetic, "id"].map(templates)
+    if template_ids.isna().any():
+        raise ValueError("The scenario split requires the original generated message IDs.")
+    families = {}
+    for index, template in template_ids.items():
+        parts = template.split(":")
+        families[index] = russian_families[parts[1]][int(parts[2])] if parts[0] == "russian" else parts[0]
+    groups = MessageGroups(len(frame))
+    first = {}
+    for position, (index, group_id) in enumerate(frame["group_id"].items()):
+        groups.merge(position, first.setdefault(("duplicate", group_id), position))
+        if index in families:
+            groups.merge(position, first.setdefault(("scenario", families[index]), position))
+    return np.array([f"scenario-{groups.root(index):06d}" for index in range(len(frame))])
+
+
 def split_dataset(frame):
     """Choose the closest group split with both classes in all three partitions."""
     targets = np.array([
@@ -184,8 +209,8 @@ def split_dataset(frame):
         config.VALIDATION_FRACTION, config.TEST_FRACTION,
     ])
     labels = binary_labels(frame)
-    groups = frame["group_id"].to_numpy()
-    if frame["group_id"].nunique() < 3:
+    groups = _scenario_groups(frame)
+    if len(set(groups)) < 3:
         raise ValueError("At least three distinct groups are required for splitting.")
     indices = np.arange(len(frame))
     scam_rate = labels.mean()

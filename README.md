@@ -36,7 +36,7 @@ Run the tests from the repository root.
 .\.venv\Scripts\python.exe -m unittest discover -s tests
 ```
 
-Training selects CUDA when available and uses CPU otherwise. The project writes one model bundle per architecture and the SQLite database under `.artifacts/`. Load bundles only from your trusted local training runs.
+Training selects CUDA when available and uses CPU otherwise. Model bundles are saved in `.artifacts/scenario/`, and the SQLite tracking database lives in `.artifacts/`. Load bundles only from your trusted local training runs.
 
 ## Dataset and comparison
 
@@ -46,11 +46,15 @@ The team schema contains `id`, `text_raw`, `text_norm`, `label`, `scam_type` and
 
 Normalization harmonizes Unicode and apostrophes, masks links and long numbers, and keeps Uzbek Latin and Cyrillic in their original scripts. For example, `Oʻtkazma https://example.invalid` becomes `o'tkazma <url>`. The raw message is retained.
 
-The in-memory split uses seed 2026 and targets 70% train, 15% validation and 15% test. The current sizes are 3,643 / 805 / 801. Exact matches, variants of a known synthetic template and high-similarity text matches are grouped before assigning partitions. Vectorizers and vocabularies are fitted on train. Hyperparameters, early stopping and probability thresholds use validation. Test metrics use the selected models and thresholds.
+The scenario split uses seed 2026 and targets 70% train, 15% validation and 15% test. The current sizes are 3,672 / 746 / 831. Entire scenarios from the local generator stay together, as do existing duplicate and near-duplicate groups. Vectorizers and vocabularies are fitted on train. Hyperparameters, early stopping and probability thresholds use validation. Test metrics use the selected models and thresholds.
 
-[model_comparison.md](results/model_comparison.md) shows tables for the five latest models. [model_comparison.csv](results/model_comparison.csv) also retains the two historical test rows marked `legacy_grouped_v0`. Both reports include validation and test metrics, confusion counts and error rates, training time and the test F1 difference from word TF-IDF + LR. Average precision is reported as PR-AUC. There are six accepted Hugging Face scam examples in the current test set. The dataset is mostly synthetic, so the scores characterize this benchmark.
+[scenario_comparison.md](results/scenario_comparison.md) embeds Matplotlib figures and tables for the five models. [scenario_comparison.csv](results/scenario_comparison.csv) contains the same batch in machine-readable form. The reports include train, validation and test scores, confusion counts, training time and test F1 relative to word TF-IDF + LR. The plots show test results by source and MLflow learning curves for the three neural models.
+
+Both data sources are synthetic. The upstream examples were generated with Gemini, and four messages from that source in the test are labeled scam by our project. The scenario benchmark measures generalization to unseen generator scenarios. Evaluating real-world scam detection requires an independent, manually labeled test set. [Hugging Face dataset card](https://huggingface.co/datasets/sukhrobnurali/uzbek_spam_dataset)
 
 ## Models and code
+
+Evaluation also writes [test_predictions.csv](results/test_predictions.csv). It contains every test message for all five models, with the true label in `gt`, scam probability in `score`, predicted label in `answer`, the decision threshold and a correctness flag.
 
 1. Word TF-IDF + logistic regression uses word unigrams and bigrams.
 2. Character TF-IDF + logistic regression uses character 3–5 grams.

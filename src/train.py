@@ -4,13 +4,14 @@ from uuid import uuid4
 
 import joblib
 import numpy as np
+import pandas as pd
 import torch
 from torch import nn
 from tqdm import tqdm
 
 from . import config
 from .dataset import atomic_output, binary_labels
-from .evaluate import metrics, prefixed_metrics, report_results, select_threshold
+from .evaluate import metrics, prefixed_metrics, report_results, select_threshold, source_test_metrics
 from .inference import BUNDLE_VERSION, bundle_path, load_bundle, runtime_device
 from .model import TextModel
 
@@ -125,7 +126,7 @@ def train_all(splits):
             ) as run:
                 mlflow.log_params({
                     **options, "model": name, "device": device, "seed": config.SEED,
-                    "data_fingerprint": splits.fingerprint, "split_policy": config.SPLIT_POLICY,
+                    "data_fingerprint": splits.fingerprint, "split_policy": splits.policy,
                     "train_rows": len(splits.train), "validation_rows": len(splits.validation),
                     "test_rows": len(splits.test),
                 })
@@ -150,18 +151,30 @@ def evaluate_all(splits):
     device = runtime_device()
     labels = binary_labels(splits.test)
     rows = []
+    predictions = []
     for name in tqdm(config.MODELS, desc="Evaluate test", unit="model", leave=False, disable=None):
         bundle = load_bundle(name)
         if bundle["data_fingerprint"] != splits.fingerprint:
             raise ValueError(f"{name} was trained on a different dataset or split. Run --mode train first.")
         model = TextModel.from_bundle(bundle, device)
+        train_probs = model.probabilities(model.features(splits.train["text_norm"]))
+        train = metrics(binary_labels(splits.train), train_probs, model.threshold)
         probabilities = model.probabilities(model.features(splits.test["text_norm"]))
         test = metrics(labels, probabilities, model.threshold)
+        answers = splits.test[["id", "text_raw", "label", "source"]].rename(columns={"label": "gt"}).copy()
+        answers["model"] = name
+        answers["score"] = probabilities
+        answers["threshold"] = model.threshold
+        answers["answer"] = np.where(probabilities >= model.threshold, "scam", "legit")
+        answers["correct"] = answers["answer"].eq(answers["gt"])
+        predictions.append(answers)
         rows.append({
-            "split_policy": config.SPLIT_POLICY, "model": name, "data_fingerprint": splits.fingerprint,
+            "split_policy": splits.policy, "model": name, "data_fingerprint": splits.fingerprint,
             "mlflow_run_id": bundle["run_id"], "training_batch": bundle.get("training_batch"),
             "threshold": model.threshold, **bundle["training"],
-            **prefixed_metrics("validation", bundle["validation"]), **prefixed_metrics("test", test),
+            **prefixed_metrics("train", train), **prefixed_metrics("validation", bundle["validation"]),
+            **prefixed_metrics("test", test),
+            **source_test_metrics(splits.test["source"], labels, probabilities, model.threshold),
         })
     if len({row["training_batch"] for row in rows}) != 1:
         raise ValueError("Saved models come from different training batches. Finish --mode train first.")
@@ -169,11 +182,22 @@ def evaluate_all(splits):
     for row in rows:
         row["test_f1_vs_word_lr"] = row["test_f1"] - baseline_f1
     client = _mlflow().MlflowClient()
+    history = {}
     for row in rows:
-        previous = client.get_run(row["mlflow_run_id"]).data.metrics
+        run_id = row["mlflow_run_id"]
+        previous = client.get_run(run_id).data.metrics
         for key, value in row.items():
-            if key.startswith("test_") and previous.get(key) != value:
-                client.log_metric(row["mlflow_run_id"], key, value)
-    report_results(rows)
+            if key.startswith(("train_", "test_")) and value is not None and previous.get(key) != value:
+                client.log_metric(run_id, key, value)
+        if row.get("epochs_completed"):
+            history[row["model"]] = {
+                key: [(point.step, point.value) for point in client.get_metric_history(run_id, key)]
+                for key in ("train_loss", "validation_loss")
+            }
+    report_results(rows, history)
+    prediction_path = config.REPORT.with_name("test_predictions.csv")
+    with atomic_output(prediction_path) as pending:
+        pd.concat(predictions, ignore_index=True).to_csv(pending, index=False)
+    print(f"Test predictions: {prediction_path}")
     experiment = client.get_experiment_by_name(config.MLFLOW_EXPERIMENT)
     print(f"MLflow Runs: {config.MLFLOW_UI_URL}/#/experiments/{experiment.experiment_id}/runs?workflowType=machine_learning")

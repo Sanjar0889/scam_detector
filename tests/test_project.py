@@ -8,9 +8,10 @@ import pandas as pd
 
 from src import config
 from src.dataset import (
-    COLUMNS, binary_labels, generate_synthetic, group_messages, load_dataset, split_dataset, validate_dataset,
+    COLUMNS, _scenario_groups, binary_labels, generate_synthetic, group_messages, load_dataset,
+    split_dataset, validate_dataset,
 )
-from src.evaluate import LEGACY_SPLIT, metrics, select_threshold, write_comparison
+from src.evaluate import metrics, select_threshold, write_comparison
 from src.inference import predict, runtime_device
 from src.model import TextModel
 from src.preprocessing import normalize
@@ -69,6 +70,19 @@ class DatasetTests(unittest.TestCase):
             self.assertTrue(occupied.isdisjoint(current))
             occupied.update(current)
 
+    @unittest.skipUnless(config.DATASET.is_file(), "Run --mode prepare to verify the scenario split")
+    def test_scenario_split_keeps_connected_groups_together(self):
+        frame = load_dataset()
+        groups = pd.Series(_scenario_groups(frame), index=frame["id"])
+        scenario = split_dataset(frame)
+        self.assertEqual(scenario.policy, "scenario_grouped_v1")
+        occupied = set()
+        for part in (scenario.train, scenario.validation, scenario.test):
+            current = set(part["id"].map(groups))
+            self.assertTrue(occupied.isdisjoint(current))
+            self.assertEqual(set(part["label"]), {"legit", "scam"})
+            occupied.update(current)
+
 
 def make_fixture():
     rows = []
@@ -100,21 +114,24 @@ class ExperimentTests(unittest.TestCase):
                 self.assertTrue(np.isfinite(actual).all())
                 self.assertIn("f1", validation)
 
-    def test_metrics_and_report_preserve_legacy_results(self):
+    def test_metrics_and_report_only_keep_current_batch(self):
         labels, probabilities = np.array([0, 1]), np.array([0.05, 0.95])
         threshold = select_threshold(labels, probabilities)
         self.assertEqual(metrics(labels, probabilities, threshold)["f1"], 1.0)
         self.assertEqual(binary_labels(make_fixture()).sum(), 30)
         with tempfile.TemporaryDirectory() as directory:
             report = Path(directory) / "comparison.csv"
-            report.write_text("model,f1\nword_tfidf_lr,0.87\n", encoding="utf-8")
-            row = {"model": "word_tfidf_lr", "split_policy": config.SPLIT_POLICY, "test_f1": 0.9}
-            write_comparison([row], report)
-            write_comparison([row], report)
-            saved = pd.read_csv(report).set_index("split_policy")
-            self.assertEqual(saved.loc[LEGACY_SPLIT, "test_f1"], 0.87)
-            self.assertEqual(saved.loc[config.SPLIT_POLICY, "test_f1"], 0.9)
-            self.assertEqual(len(saved), 2)
+            rows = [
+                {"model": name, "split_policy": config.SPLIT_POLICY, "training_batch": "old", "test_f1": 0.87}
+                for name in config.MODELS
+            ]
+            write_comparison(rows, report)
+            write_comparison([{**row, "training_batch": "new", "test_f1": 0.9} for row in rows], report)
+            saved = pd.read_csv(report)
+            self.assertEqual(set(saved["training_batch"]), {"new"})
+            self.assertEqual(set(saved["split_policy"]), {config.SPLIT_POLICY})
+            self.assertEqual(set(saved["test_f1"]), {0.9})
+            self.assertEqual(saved["model"].tolist(), list(config.MODELS))
 
     def test_invalid_prediction_and_stale_split(self):
         with self.assertRaisesRegex(ValueError, "non-empty"):

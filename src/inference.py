@@ -20,11 +20,11 @@ def runtime_device():
     return device
 
 
-def bundle_path(name, root=config.ARTIFACTS):
+def bundle_path(name, root=config.MODEL_DIR):
     return root / f"{name}.joblib"
 
 
-def load_bundle(name, root=config.ARTIFACTS):
+def load_bundle(name, root=config.MODEL_DIR):
     path = bundle_path(name, root)
     bundle = joblib.load(path)
     if bundle.get("version") != BUNDLE_VERSION or bundle.get("name") != name:
@@ -32,7 +32,7 @@ def load_bundle(name, root=config.ARTIFACTS):
     return bundle
 
 
-def predict(text, root=config.ARTIFACTS):
+def predict(text, root=config.MODEL_DIR):
     """Return results for every available model saved in the local artifact directory."""
     normalized = normalize(text)
     if not normalized:
