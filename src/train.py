@@ -1,37 +1,44 @@
 import random
 from time import perf_counter
+from uuid import uuid4
 
 import joblib
 import numpy as np
 import torch
 from torch import nn
+from tqdm import tqdm
 
 from . import config
-from .dataset import binary_labels
-from .evaluate import metrics, prefixed_metrics, select_threshold, write_comparison
+from .dataset import atomic_output, binary_labels
+from .evaluate import metrics, prefixed_metrics, report_results, select_threshold
 from .inference import BUNDLE_VERSION, bundle_path, load_bundle, runtime_device
 from .model import TextModel
-from .utils import atomic_output
 
 
 def _fit_logistic(model, train_features, train_labels, validation_features, validation_labels):
     best = None
-    for c_value in model.options["c_values"]:
-        model.fit_logistic(train_features, train_labels, c_value, config.SEED)
-        probabilities = model.probabilities(validation_features)
-        threshold = select_threshold(validation_labels, probabilities)
-        score = metrics(validation_labels, probabilities, threshold)["f1"]
-        if best is None or score > best[0]:
-            best = score, model.estimator, threshold, c_value
+    with tqdm(model.options["c_values"], desc="  Validation search", unit="candidate", leave=False, disable=None) as candidates:
+        for c_value in candidates:
+            model.fit_logistic(train_features, train_labels, c_value, config.SEED)
+            probabilities = model.probabilities(validation_features)
+            threshold = select_threshold(validation_labels, probabilities)
+            score = metrics(validation_labels, probabilities, threshold)["f1"]
+            if best is None or score > best[0]:
+                best = score, model.estimator, threshold, c_value
+            candidates.set_postfix(C=c_value, val_f1=f"{score:.4f}", refresh=False)
     _, model.estimator, model.threshold, selected_c = best
     return {"selected_c": selected_c}
 
 
-def _loss_epoch(model, loader, criterion, optimizer=None):
+def _loss_epoch(model, loader, criterion, optimizer=None, *, show_batches=False):
     model.estimator.train(optimizer is not None)
     total = 0.0
-    with torch.set_grad_enabled(optimizer is not None):
-        for features, labels in loader:
+    with (
+        torch.set_grad_enabled(optimizer is not None),
+        tqdm(loader, desc="    Training batches", unit="batch", leave=False,
+             disable=None if show_batches else True) as batches,
+    ):
+        for features, labels in batches:
             if optimizer is not None:
                 optimizer.zero_grad(set_to_none=True)
             loss = criterion(model.logits(features), labels.to(model.device))
@@ -53,19 +60,22 @@ def _fit_neural(model, train_features, train_labels, validation_features, valida
         model.estimator.parameters(), lr=options["learning_rate"], weight_decay=options["weight_decay"],
     )
     best_loss, best_epoch, best_state = float("inf"), 0, None
-    for epoch in range(1, options["epochs"] + 1):
-        train_loss = _loss_epoch(model, train_loader, criterion, optimizer)
-        validation_loss = _loss_epoch(model, validation_loader, criterion)
-        if not np.isfinite([train_loss, validation_loss]).all():
-            raise ValueError(f"{model.name} encountered non-finite loss.")
-        print(f"  epoch {epoch:02d}  train {train_loss:.4f}  validation {validation_loss:.4f}", flush=True)
-        if mlflow is not None:
-            mlflow.log_metrics({"train_loss": train_loss, "validation_loss": validation_loss}, step=epoch)
-        if validation_loss < best_loss - 1e-5:
-            best_loss, best_epoch = validation_loss, epoch
-            best_state = {key: value.detach().cpu().clone() for key, value in model.estimator.state_dict().items()}
-        elif epoch - best_epoch >= options["patience"]:
-            break
+    with tqdm(total=options["epochs"], desc="  Epochs", unit="epoch", leave=False, disable=None) as epochs:
+        for epoch in range(1, options["epochs"] + 1):
+            train_loss = _loss_epoch(model, train_loader, criterion, optimizer, show_batches=mlflow is not None)
+            validation_loss = _loss_epoch(model, validation_loader, criterion)
+            if not np.isfinite([train_loss, validation_loss]).all():
+                raise ValueError(f"{model.name} encountered non-finite loss.")
+            epochs.set_postfix(train=f"{train_loss:.4f}", val=f"{validation_loss:.4f}", refresh=False)
+            epochs.update()
+            if mlflow is not None:
+                mlflow.log_metrics({"train_loss": train_loss, "validation_loss": validation_loss}, step=epoch)
+            if validation_loss < best_loss - 1e-5:
+                best_loss, best_epoch = validation_loss, epoch
+                best_state = {key: value.detach().cpu().clone() for key, value in model.estimator.state_dict().items()}
+            elif epoch - best_epoch >= options["patience"]:
+                tqdm.write(f"  Early stopping at epoch {epoch}. Best validation loss at epoch {best_epoch}.")
+                break
     model.estimator.load_state_dict(best_state)
     probabilities = model.probabilities(validation_features)
     model.threshold = select_threshold(validation_labels, probabilities)
@@ -105,26 +115,32 @@ def train_all(splits):
     mlflow = _mlflow()
     experiment = mlflow.set_experiment(config.MLFLOW_EXPERIMENT)
     device = runtime_device()
-    for name, options in config.MODELS.items():
-        print(f"Training {name} on {device}", flush=True)
-        with mlflow.start_run(experiment_id=experiment.experiment_id, run_name=name) as run:
-            mlflow.log_params({
-                **options, "model": name, "device": device, "seed": config.SEED,
-                "data_fingerprint": splits.fingerprint, "split_policy": config.SPLIT_POLICY,
-                "train_rows": len(splits.train), "validation_rows": len(splits.validation),
-                "test_rows": len(splits.test),
-            })
-            model, training, validation = fit_model(name, options, splits, device, mlflow)
-            mlflow.log_metrics({
-                **training, **prefixed_metrics("validation", validation), "threshold": model.threshold,
-            })
-            bundle = {
-                **model.bundle(), "version": BUNDLE_VERSION, "data_fingerprint": splits.fingerprint,
-                "run_id": run.info.run_id, "training": training, "validation": validation,
-            }
-            with atomic_output(bundle_path(name)) as pending:
-                joblib.dump(bundle, pending, compress=3)
-            print(f"  validation F1 {validation['f1']:.4f}", flush=True)
+    batch = uuid4().hex[:12]
+    print(f"MLflow experiment {experiment.name} | training batch {batch}", flush=True)
+    with tqdm(config.MODELS.items(), desc="Models", unit="model", disable=None) as experiments:
+        for name, options in experiments:
+            tqdm.write(f"Training {name} on {device}")
+            with mlflow.start_run(
+                experiment_id=experiment.experiment_id, run_name=name, tags={"training_batch": batch},
+            ) as run:
+                mlflow.log_params({
+                    **options, "model": name, "device": device, "seed": config.SEED,
+                    "data_fingerprint": splits.fingerprint, "split_policy": config.SPLIT_POLICY,
+                    "train_rows": len(splits.train), "validation_rows": len(splits.validation),
+                    "test_rows": len(splits.test),
+                })
+                model, training, validation = fit_model(name, options, splits, device, mlflow)
+                mlflow.log_metrics({
+                    **training, **prefixed_metrics("validation", validation), "threshold": model.threshold,
+                })
+                bundle = {
+                    **model.bundle(), "version": BUNDLE_VERSION, "data_fingerprint": splits.fingerprint,
+                    "run_id": run.info.run_id, "training_batch": batch, "training": training,
+                    "validation": validation,
+                }
+                with atomic_output(bundle_path(name)) as pending:
+                    joblib.dump(bundle, pending, compress=3)
+                tqdm.write(f"  Validation F1 {validation['f1']:.4f} | run {run.info.run_id}")
 
 
 def evaluate_all(splits):
@@ -134,7 +150,7 @@ def evaluate_all(splits):
     device = runtime_device()
     labels = binary_labels(splits.test)
     rows = []
-    for name in config.MODELS:
+    for name in tqdm(config.MODELS, desc="Evaluate test", unit="model", leave=False, disable=None):
         bundle = load_bundle(name)
         if bundle["data_fingerprint"] != splits.fingerprint:
             raise ValueError(f"{name} was trained on a different dataset or split. Run --mode train first.")
@@ -143,14 +159,21 @@ def evaluate_all(splits):
         test = metrics(labels, probabilities, model.threshold)
         rows.append({
             "split_policy": config.SPLIT_POLICY, "model": name, "data_fingerprint": splits.fingerprint,
-            "mlflow_run_id": bundle["run_id"], "threshold": model.threshold, **bundle["training"],
+            "mlflow_run_id": bundle["run_id"], "training_batch": bundle.get("training_batch"),
+            "threshold": model.threshold, **bundle["training"],
             **prefixed_metrics("validation", bundle["validation"]), **prefixed_metrics("test", test),
         })
-        print(f"{name}: test F1 {test['f1']:.4f}, recall {test['recall']:.4f}", flush=True)
+    if len({row["training_batch"] for row in rows}) != 1:
+        raise ValueError("Saved models come from different training batches. Finish --mode train first.")
+    baseline_f1 = next(row["test_f1"] for row in rows if row["model"] == "word_tfidf_lr")
+    for row in rows:
+        row["test_f1_vs_word_lr"] = row["test_f1"] - baseline_f1
     client = _mlflow().MlflowClient()
     for row in rows:
         previous = client.get_run(row["mlflow_run_id"]).data.metrics
         for key, value in row.items():
             if key.startswith("test_") and previous.get(key) != value:
                 client.log_metric(row["mlflow_run_id"], key, value)
-    return write_comparison(rows)
+    report_results(rows)
+    experiment = client.get_experiment_by_name(config.MLFLOW_EXPERIMENT)
+    print(f"MLflow Runs: {config.MLFLOW_UI_URL}/#/experiments/{experiment.experiment_id}/runs?workflowType=machine_learning")

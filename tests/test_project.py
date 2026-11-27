@@ -7,12 +7,13 @@ import numpy as np
 import pandas as pd
 
 from src import config
-from src.dataset import COLUMNS, binary_labels, group_messages, load_dataset, split_dataset, validate_dataset
+from src.dataset import (
+    COLUMNS, binary_labels, generate_synthetic, group_messages, load_dataset, split_dataset, validate_dataset,
+)
 from src.evaluate import LEGACY_SPLIT, metrics, select_threshold, write_comparison
 from src.inference import predict, runtime_device
 from src.model import TextModel
 from src.preprocessing import normalize
-from src.synthetic import generate_synthetic
 from src.train import evaluate_all, fit_model
 
 

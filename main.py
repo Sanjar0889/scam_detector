@@ -34,7 +34,7 @@ def main():
     if args.mode in ("train", "all"):
         train_all(splits)
     if args.mode in ("evaluate", "all"):
-        print(evaluate_all(splits))
+        evaluate_all(splits)
 
 
 if __name__ == "__main__":
