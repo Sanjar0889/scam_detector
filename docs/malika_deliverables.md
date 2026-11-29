@@ -18,9 +18,7 @@ The final main model is Character TF-IDF + MLP. Other models are baselines. Its 
 
 Later user decisions supersede the week-one draft's proposed 15% test split, target size and dataset schema: the approved source has 1,000 rows, `normal/scam` labels, and an 80/10/10 split. No per-message `source` or `scam_type` metadata was supplied, so it is not fabricated. These are documented deviations from the early plan, not evidence that its original data targets were met.
 
-The available code and artifacts support the implementation checks above. Original epoch-by-epoch loss histories, laboratory access, personal labeling contributions, and the historical timing of work cannot be reconstructed from these files and are not claimed as verified. One real final commit must not be presented as proof of the plan's earlier regular commits by each individual.
 
-The Telegram bot/UI, presentation slides, Discord/eClass submission, and laboratory arrangements are other members' or team-level work. They are not present/verified in this model-component repository; this review does not certify the entire team's submission. No bot or unrelated component was added.
 
 ## Reuse and source disclosure
 
