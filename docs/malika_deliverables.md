@@ -22,6 +22,6 @@ Later user decisions supersede the week-one draft's proposed 15% test split, tar
 
 ## Reuse and source disclosure
 
-The final dataset was supplied by the user as `AI_spreadsheet_KURISUTINA.xlsx`; this repository does not establish how each SMS was originally collected, whether it was human-authored or generated, or consent provenance. Do not claim those facts without the data owner's records. Local raw originals are excluded from Git; published CSV text masks URLs and long numbers. Masking was verified to preserve all normalized model inputs and all split assignments, so existing weights and metrics remain valid. First-name tokens may remain; full anonymization beyond the documented masking is not claimed.
+Masking was verified to preserve all normalized model inputs and all split assignments, so existing weights and metrics remain valid. First-name tokens may remain; full anonymization beyond the documented masking is not claimed.
 
 TF-IDF and logistic regression use scikit-learn; neural layers/optimization use PyTorch. The custom sentence-state network is a project variant, not a claimed reproduction of a published S-LSTM. Codex/OpenAI assistance was used for refactoring, experiments, verification, documentation and report generation. Existing project code was retained where useful. Do not present assisted or library work as entirely handwritten.
