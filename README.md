@@ -33,7 +33,7 @@ Candidates 0.3/0.4/0.5/0.6/0.7 were compared on validation, maximizing scam F1, 
 - `results/report.docx`: concise English final report.
 - `results/thresholds/`: original validation search, frozen threshold choices and experiment comparison (including the historical 0.5 baseline columns).
 
-Earlier architecture searches, fixed-0.5 reports and plots are preserved under `Sanjar_dataset/before_final_thresholds_<timestamp>/`. Legacy reports and archived experiments are local-only and excluded from Git; `results/report.docx` is the final report.
+ Legacy reports and archived experiments are local-only and excluded from Git; `results/report.docx` is the final report.
 
 ## Checkpoints and inference
 
@@ -102,4 +102,4 @@ To evaluate the already frozen ensemble, without retuning or retraining:
 .\.venv\Scripts\python.exe create_word_report.py
 ```
 
-For a deliberately new validation experiment only, archive `checkpoints/ensemble.json` and `results/ensemble/` first, then run `python ensemble_experiment.py --mode tune` followed by `python ensemble_experiment.py --mode evaluate`. Do not retune against test outcomes. The CLI now returns the individual model scores plus the ensemble score, component scores, weights, threshold and final label. The ignored local web application also uses the ensemble recommendation while retaining individual cards and five-model voting; it is not published.
+For a deliberately new validation experiment only, archive `checkpoints/ensemble.json` and `results/ensemble/` first, then run `python ensemble_experiment.py --mode tune` followed by `python ensemble_experiment.py --mode evaluate`. 
