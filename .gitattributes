@@ -1,0 +1,11 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.csv -text
+*.csv whitespace=cr-at-eol
+*.json text eol=lf
+*.pt binary
+*.joblib binary
+*.docx binary
+*.png binary
+*.xlsx binary

@@ -1,65 +1,86 @@
-# Divergence Meter · scam_detector
+# SMS Scam Detection
 
-A course project for classifying Uzbek, Russian and mixed-script messages as `legit` or `scam`. It compares five models on one fixed split and supports local message prediction.
+The final main model is **Character TF-IDF + MLP**. The other four models are baselines.
+No retraining was needed to finalize the threshold results.
 
-## Run on Windows PowerShell
+## Data
 
-From the repository root, create the virtual environment once. Use your existing `.venv` if it is already set up. Run the following commands in order.
+The user-supplied `data/AI_spreadsheet_KURISUTINA.xlsx` is retained locally and excluded from Git because it contains unmasked source text. The published UTF-8 CSV and splits mask URLs and long numbers, preserving every normalized model input and split assignment. There are 1,000 SMS: 400 scam and 600 normal. Seed 2026 fixes the 800/100/100 train/validation/test split, preserving class counts 320/480, 40/60 and 40/60. Identical normalized texts stay within one split. There are 604 unique normalized messages, so repeated rows reduce the effective sample size.
+
+## Final thresholds
+
+| Model | Threshold | Role |
+| --- | ---: | --- |
+| Word TF-IDF + LR | 0.6 | Baseline |
+| Character TF-IDF + LR | 0.5 | Baseline |
+| Character TF-IDF + MLP | 0.5 | Main |
+| Character CNN | 0.4 | Baseline |
+| Sentence-State LSTM | 0.3 | Baseline |
+
+Candidates 0.3/0.4/0.5/0.6/0.7 were compared on validation, maximizing scam F1, then Recall, then proximity to 0.5. Test was evaluated using frozen choices. This test has already been inspected; the comparison is descriptive rather than a fresh independent confirmation.
+
+## Results
+
+- `results/comparison.csv`: train/validation/test metrics, thresholds and model roles.
+- `results/test_predictions.csv`: final threshold-based test predictions.
+- `results/configurations.csv`: the five selected architectures evaluated at their final thresholds.
+- `results/metrics.png`, `confusion_matrices.png`: final test comparison.
+- `results/threshold_comparison.png`: all validation threshold candidates.
+- `results/architecture_experiments.csv`: actual historical architecture-search rows at threshold 0.5, including depth/width changes; distinct from final threshold results.
+- `docs/malika_deliverables.md`: assigned-scope review, evidence, limitations and reuse disclosure.
+- `docs/experiment_log_template.csv`: experiment-log template.
+- `results/report.docx`: concise English final report.
+- `results/thresholds/`: original validation search, frozen threshold choices and experiment comparison (including the historical 0.5 baseline columns).
+
+Earlier architecture searches, fixed-0.5 reports and plots are preserved under `Sanjar_dataset/before_final_thresholds_<timestamp>/`. Legacy reports and archived experiments are local-only and excluded from Git; `results/report.docx` is the final report.
+
+## Checkpoints and inference
+
+All five models have complete `checkpoints/<model>.pt` bundles created with `torch.save`. Neural bundles include tensor weights; LR bundles include fitted coefficients/intercepts through their sklearn estimator. Each includes its fitted TF-IDF or vocabulary, architecture options, final threshold and data fingerprint. Existing `.joblib` checkpoints are preserved unchanged so the threshold experiment's recorded hashes remain valid.
+
+The application loads original checkpoints and applies the verified final threshold selections. `src.inference.load_pt_bundle(path)` loads a trusted exported bundle; pass it to `TextModel.from_bundle(bundle, device)` for inference. Complete bundles contain sklearn objects and require `torch.load(..., weights_only=False)`; load only trusted local artifacts.
+
+## Refresh final artifacts without training
+
+Run from `D:\ai_project_spam_detector`:
 
 ```powershell
-py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe main.py --mode prepare
-.\.venv\Scripts\python.exe -u main.py --mode train
-.\.venv\Scripts\python.exe main.py --mode predict --text "Iltimos, xabarni tekshiring."
 .\.venv\Scripts\python.exe main.py --mode evaluate
-```
-
-`--mode all` runs preparation, training and evaluation together. In an interactive terminal, training bars show overall model progress, logistic-regression candidates, and neural-network epochs and batches.
-
-| Mode | Action |
-| --- | --- |
-| `prepare` | Build the dataset if missing, validate it and print the split sizes. |
-| `train` | Train five models and save one inference bundle per model. |
-| `evaluate` | Evaluate the saved models on the fixed test split, print the metrics, update MLflow and refresh both reports. |
-| `predict --text "…"` | Print the scam probability and label for each available model. Logistic models also list contributing features. |
-
-To view the five runs, start MLflow from the repository root in a second terminal. Open [localhost:5000](http://127.0.0.1:5000), switch to **Model training**, select **divergence-meter** and open **Runs**. Filter on the `training_batch` tag printed in the terminal to find the five runs from your training session.
-
-```powershell
-.\.venv\Scripts\python.exe -m mlflow ui --backend-store-uri sqlite:///.artifacts/mlflow.db --host 127.0.0.1 --port 5000
-```
-
-Run the tests from the repository root.
-
-```powershell
+.\.venv\Scripts\python.exe main.py --mode export
+.\.venv\Scripts\python.exe compare_models.py
+.\.venv\Scripts\python.exe create_word_report.py
 .\.venv\Scripts\python.exe -m unittest discover -s tests
 ```
 
-Training selects CUDA when available and uses CPU otherwise. Model bundles are saved in `.artifacts/scenario/`, and the SQLite tracking database lives in `.artifacts/`. Load bundles only from your trusted local training runs.
+Predict with the final thresholds (the main model is marked `role=main`):
 
-## Dataset and comparison
+```powershell
+.\.venv\Scripts\python.exe main.py --mode predict --text "Iltimos, xabarni tekshiring."
+```
 
-[dataset.csv](data/dataset.csv) is generated locally. The builder reads 2,000 messages from [Hugging Face](https://huggingface.co/datasets/sukhrobnurali/uzbek_spam_dataset) and generates 5,000 programmatic examples in memory. It checks the upstream file hashes against the version used for the project. The accepted dataset contains 5,249 messages after filtering and deduplication.
+`src/config.py` contains shared settings, `FINAL_MODEL`, and each model's parameters. `src/model.py` retains all five implementations. The MLP architecture search compared `[16]`, `[32]` and `[32,16]`; CNN compared filter/kernel choices and 1/2/3 sequential layers. The selected models were fixed before threshold tuning. Retraining invalidates frozen thresholds and requires a new validation threshold experiment; archive the prior threshold experiment before starting a new training cycle.
 
-The team schema contains `id`, `text_raw`, `text_norm`, `label`, `scam_type` and `source`. The additional `orig_label` preserves the upstream `normal` or `spam` label. The `group_id` keeps related messages together. Source `normal` becomes `legit`. Source `spam` enters as `scam` only when the project risk heuristic accepts it. Ambiguous records and groups with conflicting labels are excluded. The synthetic source is marked explicitly.
+## Training commands (Malika's component)
 
-Normalization harmonizes Unicode and apostrophes, masks links and long numbers, and keeps Uzbek Latin and Cyrillic in their original scripts. For example, `Oʻtkazma https://example.invalid` becomes `o'tkazma <url>`. The raw message is retained.
+The main model trains with one command:
 
-The scenario split uses seed 2026 and targets 70% train, 15% validation and 15% test. The current sizes are 3,672 / 746 / 831. Entire scenarios from the local generator stay together, as do existing duplicate and near-duplicate groups. Vectorizers and vocabularies are fitted on train. Hyperparameters, early stopping and probability thresholds use validation. Test metrics use the selected models and thresholds.
+```powershell
+.\.venv\Scripts\python.exe -u main.py --mode train --model char_tfidf_mlp
+```
 
-[scenario_comparison.md](results/scenario_comparison.md) embeds Matplotlib figures and tables for the five models. [scenario_comparison.csv](results/scenario_comparison.csv) contains the same batch in machine-readable form. The reports include train, validation and test scores, confusion counts, training time and test F1 relative to word TF-IDF + LR. The plots show test results by source and MLflow learning curves for the three neural models.
+To reproduce all five models and their configured searches:
 
-Both data sources are synthetic. The upstream examples were generated with Gemini, and four messages from that source in the test are labeled scam by our project. The scenario benchmark measures generalization to unseen generator scenarios. Evaluating real-world scam detection requires an independent, manually labeled test set. [Hugging Face dataset card](https://huggingface.co/datasets/sukhrobnurali/uzbek_spam_dataset)
+```powershell
+.\.venv\Scripts\python.exe -u main.py --mode train
+.\.venv\Scripts\python.exe threshold_experiment.py --mode tune
+.\.venv\Scripts\python.exe threshold_experiment.py --mode test
+.\.venv\Scripts\python.exe main.py --mode evaluate
+.\.venv\Scripts\python.exe main.py --mode export
+.\.venv\Scripts\python.exe compare_models.py
+.\.venv\Scripts\python.exe create_word_report.py
+```
 
-## Models and code
+Starting training archives the previous results/thresholds and `.pt` exports locally before changing weights. A single-model run only repeats that model's architecture search; the other existing models remain baselines. Retune thresholds after retraining. Results can vary across software/hardware despite fixed seeds. To prepare/verify the saved dataset splits, use `python main.py --mode prepare`.
 
-Evaluation also writes [test_predictions.csv](results/test_predictions.csv). It contains every test message for all five models, with the true label in `gt`, scam probability in `score`, predicted label in `answer`, the decision threshold and a correctness flag.
-
-1. Word TF-IDF + logistic regression uses word unigrams and bigrams.
-2. Character TF-IDF + logistic regression uses character 3–5 grams.
-3. Character TF-IDF + MLP learns nonlinear combinations of the same type of features.
-4. Character CNN learns local patterns from character sequences.
-5. Sentence-State LSTM combines neighboring word states and a global sentence state. The course requirements and the Week 1 plan give no specific S-LSTM definition, so this is the project's documented architecture choice.
-
-Each model has its own commented settings in [config.py](src/config.py). [dataset.py](src/dataset.py) holds data preparation, the synthetic generator and splitting. [preprocessing.py](src/preprocessing.py) handles normalization and features. [model.py](src/model.py), [train.py](src/train.py), [evaluate.py](src/evaluate.py) and [inference.py](src/inference.py) implement the model workflow. `main.py` runs each mode.
+This repository is Malika's model/evaluation component, not a complete Telegram application. The bot/UI and team presentation remain team integration work. See the deliverable review for items that could not be independently verified. The user-supplied dataset's original collection/consent provenance is not established here; do not infer provenance from the spreadsheet filename. Library reuse and Codex assistance are disclosed in the review. Cyrillic is retained without transliteration. The normalizer covers Unicode, apostrophes, URLs and long numbers; no complete Uzbek-alphabet or homoglyph conversion is claimed.

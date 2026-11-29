@@ -22,18 +22,26 @@ class SparseFeatureMLP(nn.Module):
 
 
 class CharacterCNN(nn.Module):
-    def __init__(self, vocab_size, embedding_dim, channels, kernel_sizes, dropout):
+    def __init__(self, vocab_size, embedding_dim, channels, kernel_sizes, dropout, conv_layers=1):
         super().__init__()
         self.embedding = nn.Embedding(vocab_size, embedding_dim, padding_idx=0)
         self.convolutions = nn.ModuleList(
             nn.Conv1d(embedding_dim, channels, kernel) for kernel in kernel_sizes
+        )
+        # Each branch has conv_layers sequential convolutions. Parallel kernels are not depth.
+        self.extra_convolutions = nn.ModuleList(
+            nn.Sequential(*[layer for _ in range(conv_layers - 1)
+                            for layer in (nn.Conv1d(channels, channels, kernel, padding=kernel // 2),
+                                          nn.ReLU(), nn.Dropout(dropout))])
+            for kernel in kernel_sizes
         )
         self.dropout = nn.Dropout(dropout)
         self.classifier = nn.Linear(channels * len(kernel_sizes), 1)
 
     def forward(self, tokens):
         embedded = self.embedding(tokens).transpose(1, 2)
-        pooled = [F.relu(convolution(embedded)).amax(dim=2) for convolution in self.convolutions]
+        pooled = [extra(F.relu(convolution(embedded))).amax(dim=2)
+                  for convolution, extra in zip(self.convolutions, self.extra_convolutions)]
         return self.classifier(self.dropout(torch.cat(pooled, dim=1))).squeeze(-1)
 
 
@@ -131,7 +139,7 @@ class TextModel:
         elif self.name == "char_cnn":
             model = CharacterCNN(
                 len(self.vocabulary) + 2, options["embedding_dim"], options["channels"],
-                options["kernel_sizes"], options["dropout"],
+                options["kernel_sizes"], options["dropout"], options.get("conv_layers", 1),
             )
         elif self.name == "sentence_state_lstm":
             model = SentenceStateLSTM(
@@ -193,7 +201,7 @@ class TextModel:
     def from_bundle(cls, bundle, device):
         model = cls(bundle["name"], bundle["options"], device, bundle["vectorizer"], bundle["vocabulary"])
         if model.neural:
-            weights = {key: torch.from_numpy(value) for key, value in bundle["estimator"].items()}
+            weights = {key: torch.as_tensor(value) for key, value in bundle["estimator"].items()}
             model.estimator.load_state_dict(weights)
         else:
             model.estimator = bundle["estimator"]

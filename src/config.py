@@ -1,109 +1,62 @@
 from pathlib import Path
 
-# Project paths and local MLflow storage.
+# Shared paths and reproducibility. Feature extractors are fitted on train only.
 ROOT = Path(__file__).resolve().parents[1]
-DATASET = ROOT / "data" / "dataset.csv"
-REPORT = ROOT / "results" / "scenario_comparison.csv"
-ARTIFACTS = ROOT / ".artifacts"
-MODEL_DIR = ARTIFACTS / "scenario"
-MLFLOW_URI = f"sqlite:///{(ARTIFACTS / 'mlflow.db').as_posix()}"
-MLFLOW_EXPERIMENT = "divergence-meter"
-MLFLOW_UI_URL = "http://127.0.0.1:5000"
-
-# Reproducible preparation and split. Train receives the remaining 70%.
+DATASET = ROOT / "data" / "AI_spreadsheet_KURISUTINA.csv"
+DATA_DIR = ROOT / "data"
+MODEL_DIR = ROOT / "checkpoints"
+REPORT = ROOT / "results" / "comparison.csv"
 SEED = 2026
-VALIDATION_FRACTION = 0.15
-TEST_FRACTION = 0.15
-SPLIT_POLICY = "scenario_grouped_v1"
-NEAR_DUPLICATE_SIMILARITY = 0.90
-SYNTHETIC_COUNT = 5000
-GROUP_TFIDF = {
-    "analyzer": "char_wb",
-    "ngram_range": (3, 5),
-    "min_df": 2,
-    "max_features": 60000,
-    "sublinear_tf": False,
-}
-
-# Runtime settings. "auto" selects CUDA when available, otherwise CPU.
+FINAL_MODEL = "char_tfidf_mlp"  # Project-selected main model; remaining models are baselines.
+SPLIT_POLICY = "stratified_duplicate_grouped_80_10_10_v1"
+SPLIT_COUNTS = {"train": {"scam": 320, "normal": 480},
+                "val": {"scam": 40, "normal": 60},
+                "test": {"scam": 40, "normal": 60}}
 DEVICE = "auto"
 CPU_THREADS = 4
 
 MODELS = {
-    # 1. Word TF-IDF + LR. Unigrams and bigrams retain short phrases.
     "word_tfidf_lr": {
-        "analyzer": "word",
-        "ngram_range": (1, 2),
-        "min_df": 2,                 # Minimum number of training documents per feature.
-        "max_features": 80000,
-        "sublinear_tf": True,
-        "c_values": (0.25, 0.5, 1.0, 2.0, 4.0),  # Larger C means weaker regularization.
-        "max_iter": 2000,
-        "class_weight": "balanced",
+        # Word unigrams/bigrams; min_df removes singleton features.
+        "analyzer": "word", "ngram_range": (1, 2), "min_df": 2,
+        "max_features": 3000, "sublinear_tf": True,
+        # Smaller C means stronger L2 regularization. Balance using train labels.
+        "c_values": (0.1, 1.0, 10.0), "max_iter": 2000, "class_weight": "balanced",
     },
-
-    # 2. Character TF-IDF + LR. Character n-grams capture spelling variants.
     "char_tfidf_lr": {
-        "analyzer": "char_wb",       # Character n-grams within word boundaries.
-        "ngram_range": (3, 5),
-        "min_df": 2,
-        "max_features": 120000,
-        "sublinear_tf": True,
-        "c_values": (0.25, 0.5, 1.0, 2.0, 4.0),
-        "max_iter": 2000,
-        "class_weight": "balanced",
+        # Within-word character patterns tolerate spelling variation.
+        "analyzer": "char_wb", "ngram_range": (3, 5), "min_df": 2,
+        "max_features": 5000, "sublinear_tf": True,
+        "c_values": (0.1, 1.0, 10.0), "max_iter": 2000, "class_weight": "balanced",
     },
-
-    # 3. Character TF-IDF + MLP. Two fully connected hidden layers.
     "char_tfidf_mlp": {
-        "analyzer": "char_wb",
-        "ngram_range": (3, 5),
-        "min_df": 2,
-        "max_features": 40000,
-        "sublinear_tf": True,
-        "hidden_dims": (256, 128),
-        "dropout": 0.35,
-        "batch_size": 64,
-        "learning_rate": 0.001,
-        "weight_decay": 0.0001,      # AdamW regularization.
-        "epochs": 30,
-        "patience": 5,              # Stop after this many epochs without better validation loss.
+        "analyzer": "char_wb", "ngram_range": (3, 5), "min_df": 2,
+        "max_features": 3000, "sublinear_tf": True,
+        "hidden_dims": (16,), "dropout": 0.5,  # Small dense network; dropout limits co-adaptation.
+        "learning_rate": 0.001, "batch_size": 16,
+        "weight_decay": 0.01,  # AdamW L2-like regularization.
+        "epochs": 60, "patience": 8,  # Restore minimum validation-loss epoch.
+        "configurations": ({"hidden_dims": (16,)}, {"hidden_dims": (32,)},
+                           {"hidden_dims": (32, 16)}),
     },
-
-    # 4. Character CNN. Each kernel detects patterns across nearby characters.
     "char_cnn": {
-        "level": "char",
-        "max_length": 500,          # Maximum characters per message.
-        "embedding_dim": 64,
-        "channels": 128,            # Number of filters per kernel size.
-        "kernel_sizes": (3, 5, 7),
-        "dropout": 0.35,
-        "batch_size": 64,
-        "learning_rate": 0.001,
-        "weight_decay": 0.0001,
-        "epochs": 30,
-        "patience": 5,
+        "level": "char", "max_length": 400, "embedding_dim": 16,
+        "channels": 8, "kernel_sizes": (3, 5), "conv_layers": 1, "dropout": 0.5,
+        "learning_rate": 0.001, "batch_size": 16,
+        "weight_decay": 0.01, "epochs": 60, "patience": 8,
+        # Parallel convolution filters followed by global max pooling.
+        "configurations": ({"channels": 8, "kernel_sizes": (3,)},
+                           {"channels": 8, "kernel_sizes": (3, 5)},
+                           {"channels": 16, "kernel_sizes": (3, 5)},
+                           # Controlled depth comparison: same 8 filters and kernel size 3.
+                           {"channels": 8, "kernel_sizes": (3,), "conv_layers": 2},
+                           {"channels": 8, "kernel_sizes": (3,), "conv_layers": 3}),
     },
-
-    # 5. Sentence-State LSTM. Word states exchange information with the sentence state.
     "sentence_state_lstm": {
-        "level": "word",
-        "max_length": 160,          # Maximum tokens per message.
-        "embedding_dim": 96,
-        "hidden_dim": 128,
-        "state_steps": 4,           # Exchanges of information within one forward pass.
-        "dropout": 0.35,
-        "batch_size": 48,
-        "learning_rate": 0.001,
-        "weight_decay": 0.0001,
-        "epochs": 30,
-        "patience": 5,
+        # Word nodes exchange gated states with neighbors and a global sentence node.
+        "level": "word", "max_length": 80, "embedding_dim": 24,
+        "hidden_dim": 24, "state_steps": 2, "dropout": 0.5,
+        "learning_rate": 0.001, "batch_size": 16,
+        "weight_decay": 0.01, "epochs": 60, "patience": 8,
     },
-}
-
-# Verify downloaded source files against the data used for the fixed benchmark.
-HF_ROOT = "https://huggingface.co/datasets/sukhrobnurali/uzbek_spam_dataset/resolve/main"
-HF_SHA256 = {
-    "train": "a84c568d30a9976dddd62768d0361f122306ba7922263a7f632ef339495e02f1",
-    "test": "699eab74b9eaf65865d865f12d85b2cc467807217f51e6ef683b837cb14f41ef",
 }

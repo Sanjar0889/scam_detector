@@ -1,6 +1,5 @@
 import random
 from time import perf_counter
-from uuid import uuid4
 
 import joblib
 import numpy as np
@@ -11,7 +10,7 @@ from tqdm import tqdm
 
 from . import config
 from .dataset import atomic_output, binary_labels
-from .evaluate import metrics, prefixed_metrics, report_results, select_threshold, source_test_metrics
+from .evaluate import metrics, prefixed_metrics, select_threshold
 from .inference import BUNDLE_VERSION, bundle_path, load_bundle, runtime_device
 from .model import TextModel
 
@@ -51,7 +50,7 @@ def _loss_epoch(model, loader, criterion, optimizer=None, *, show_batches=False)
     return total / len(loader.dataset)
 
 
-def _fit_neural(model, train_features, train_labels, validation_features, validation_labels, mlflow):
+def _fit_neural(model, train_features, train_labels, validation_features, validation_labels):
     options = model.options
     train_loader = model.loader(train_features, train_labels, shuffle=True)
     validation_loader = model.loader(validation_features, validation_labels)
@@ -63,14 +62,12 @@ def _fit_neural(model, train_features, train_labels, validation_features, valida
     best_loss, best_epoch, best_state = float("inf"), 0, None
     with tqdm(total=options["epochs"], desc="  Epochs", unit="epoch", leave=False, disable=None) as epochs:
         for epoch in range(1, options["epochs"] + 1):
-            train_loss = _loss_epoch(model, train_loader, criterion, optimizer, show_batches=mlflow is not None)
+            train_loss = _loss_epoch(model, train_loader, criterion, optimizer, show_batches=True)
             validation_loss = _loss_epoch(model, validation_loader, criterion)
             if not np.isfinite([train_loss, validation_loss]).all():
                 raise ValueError(f"{model.name} encountered non-finite loss.")
             epochs.set_postfix(train=f"{train_loss:.4f}", val=f"{validation_loss:.4f}", refresh=False)
             epochs.update()
-            if mlflow is not None:
-                mlflow.log_metrics({"train_loss": train_loss, "validation_loss": validation_loss}, step=epoch)
             if validation_loss < best_loss - 1e-5:
                 best_loss, best_epoch = validation_loss, epoch
                 best_state = {key: value.detach().cpu().clone() for key, value in model.estimator.state_dict().items()}
@@ -83,7 +80,7 @@ def _fit_neural(model, train_features, train_labels, validation_features, valida
     return {"best_epoch": best_epoch, "epochs_completed": epoch, "best_validation_loss": best_loss}
 
 
-def fit_model(name, options, splits, device, mlflow=None):
+def fit_model(name, options, splits, device):
     random.seed(config.SEED)
     np.random.seed(config.SEED)
     torch.manual_seed(config.SEED)
@@ -96,7 +93,7 @@ def fit_model(name, options, splits, device, mlflow=None):
     validation_labels = binary_labels(splits.validation)
     args = (model, train_features, train_labels, validation_features, validation_labels)
     if model.neural:
-        training = _fit_neural(*args, mlflow)
+        training = _fit_neural(*args)
     else:
         training = _fit_logistic(*args)
     training["training_time_seconds"] = perf_counter() - started
@@ -104,100 +101,110 @@ def fit_model(name, options, splits, device, mlflow=None):
     return model, training, validation
 
 
-def _mlflow():
-    import mlflow
 
-    config.ARTIFACTS.mkdir(parents=True, exist_ok=True)
-    mlflow.set_tracking_uri(config.MLFLOW_URI)
-    return mlflow
-
-
-def train_all(splits):
-    mlflow = _mlflow()
-    experiment = mlflow.set_experiment(config.MLFLOW_EXPERIMENT)
+def train_all(splits, names=None):
+    """Search train/validation only; test is never transformed here."""
+    import json
+    # Retraining invalidates the frozen threshold experiment. Preserve it before any weights change.
+    selection = config.REPORT.parent / "thresholds" / "selected_thresholds.json"
+    if selection.exists():
+        from datetime import datetime, timezone
+        archive = config.ROOT / "Sanjar_dataset" / ("before_retraining_" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
+        archive.mkdir(parents=True)
+        config.REPORT.parent.rename(archive / "results")
+        config.REPORT.parent.mkdir()
+        # The .pt exports describe the previous completed experiment; retain them in history.
+        for name in config.MODELS:
+            exported = config.MODEL_DIR / f"{name}.pt"
+            if exported.exists():
+                exported.rename(archive / exported.name)
+        print(f"Previous final results and thresholds archived in {archive}")
+    names = list(config.MODELS) if names is None else names
     device = runtime_device()
-    batch = uuid4().hex[:12]
-    print(f"MLflow experiment {experiment.name} | training batch {batch}", flush=True)
-    with tqdm(config.MODELS.items(), desc="Models", unit="model", disable=None) as experiments:
-        for name, options in experiments:
-            tqdm.write(f"Training {name} on {device}")
-            with mlflow.start_run(
-                experiment_id=experiment.experiment_id, run_name=name, tags={"training_batch": batch},
-            ) as run:
-                mlflow.log_params({
-                    **options, "model": name, "device": device, "seed": config.SEED,
-                    "data_fingerprint": splits.fingerprint, "split_policy": splits.policy,
-                    "train_rows": len(splits.train), "validation_rows": len(splits.validation),
-                    "test_rows": len(splits.test),
-                })
-                model, training, validation = fit_model(name, options, splits, device, mlflow)
-                mlflow.log_metrics({
-                    **training, **prefixed_metrics("validation", validation), "threshold": model.threshold,
-                })
-                bundle = {
-                    **model.bundle(), "version": BUNDLE_VERSION, "data_fingerprint": splits.fingerprint,
-                    "run_id": run.info.run_id, "training_batch": batch, "training": training,
-                    "validation": validation,
-                }
-                with atomic_output(bundle_path(name)) as pending:
-                    joblib.dump(bundle, pending, compress=3)
-                tqdm.write(f"  Validation F1 {validation['f1']:.4f} | run {run.info.run_id}")
+    for name in names:
+        original = config.MODELS[name]
+        base = {key: value for key, value in original.items() if key != "configurations"}
+        candidates = original.get("configurations", ({},))
+        records, best, best_key = [], None, None
+        for index, override in enumerate(candidates, 1):
+            options = {**base, **override}
+            print(f"Training {name} configuration {index}/{len(candidates)} on {device}", flush=True)
+            model, training, validation = fit_model(name, options, splits, device)
+            # Validation F1, then recall; equal scores retain the earlier/smaller candidate.
+            key = (validation["f1"], validation["recall"])
+            records.append({"model": name, "configuration": index,
+                            "options": json.dumps(options), "data_fingerprint": splits.fingerprint,
+                            **training, **prefixed_metrics("validation", validation)})
+            if best_key is None or key > best_key:
+                best, best_key = (model.bundle(), training, validation, index), key
+        bundle, training, validation, selected = best
+        bundle.update(version=BUNDLE_VERSION, data_fingerprint=splits.fingerprint,
+                      training=training, validation=validation, configuration=selected)
+        # Retain the previous completed experiment rather than silently overwriting it.
+        path = bundle_path(name)
+        if path.exists():
+            from datetime import datetime, timezone
+            destination = config.MODEL_DIR / "history" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ") / path.name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            path.replace(destination)
+            for filename in ("comparison.csv", "test_predictions.csv", "configurations.csv",
+                             "metrics.png", "confusion_matrices.png", "configurations.png", "analysis.txt"):
+                result_path = config.REPORT.with_name(filename)
+                if result_path.exists():
+                    result_path.replace(destination.parent / result_path.name)
+        for record in records:
+            record["selected"] = record["configuration"] == selected
+        # Candidate records travel with their selected checkpoint, avoiding stale search reports.
+        bundle["search"] = records
+        with atomic_output(path) as pending:
+            joblib.dump(bundle, pending, compress=3)
+        print(f"Selected {name} configuration {selected}: validation F1={validation['f1']:.3f}")
+    search = []
+    for name in config.MODELS:
+        if bundle_path(name).exists():
+            bundle = load_bundle(name)
+            if bundle["data_fingerprint"] == splits.fingerprint:
+                search.extend(bundle["search"])
+    with atomic_output(config.REPORT.with_name("configurations.csv")) as pending:
+        pd.DataFrame(search).to_csv(pending, index=False)
 
 
 def evaluate_all(splits):
     missing = [name for name in config.MODELS if not bundle_path(name).is_file()]
     if missing:
-        raise FileNotFoundError(f"Missing trained models: {', '.join(missing)}. Run --mode train first.")
+        raise FileNotFoundError(f"Missing trained models: {', '.join(missing)}")
+    rows, predictions, configurations = [], [], []
     device = runtime_device()
-    labels = binary_labels(splits.test)
-    rows = []
-    predictions = []
-    for name in tqdm(config.MODELS, desc="Evaluate test", unit="model", leave=False, disable=None):
+    for name in config.MODELS:
         bundle = load_bundle(name)
         if bundle["data_fingerprint"] != splits.fingerprint:
-            raise ValueError(f"{name} was trained on a different dataset or split. Run --mode train first.")
+            raise ValueError(f"{name} was trained on a different dataset or split.")
         model = TextModel.from_bundle(bundle, device)
-        train_probs = model.probabilities(model.features(splits.train["text_norm"]))
-        train = metrics(binary_labels(splits.train), train_probs, model.threshold)
-        probabilities = model.probabilities(model.features(splits.test["text_norm"]))
-        test = metrics(labels, probabilities, model.threshold)
-        answers = splits.test[["id", "text_raw", "label", "source"]].rename(columns={"label": "gt"}).copy()
-        answers["model"] = name
-        answers["score"] = probabilities
-        answers["threshold"] = model.threshold
-        answers["answer"] = np.where(probabilities >= model.threshold, "scam", "legit")
-        answers["correct"] = answers["answer"].eq(answers["gt"])
-        predictions.append(answers)
-        rows.append({
-            "split_policy": splits.policy, "model": name, "data_fingerprint": splits.fingerprint,
-            "mlflow_run_id": bundle["run_id"], "training_batch": bundle.get("training_batch"),
-            "threshold": model.threshold, **bundle["training"],
-            **prefixed_metrics("train", train), **prefixed_metrics("validation", bundle["validation"]),
-            **prefixed_metrics("test", test),
-            **source_test_metrics(splits.test["source"], labels, probabilities, model.threshold),
-        })
-    if len({row["training_batch"] for row in rows}) != 1:
-        raise ValueError("Saved models come from different training batches. Finish --mode train first.")
-    baseline_f1 = next(row["test_f1"] for row in rows if row["model"] == "word_tfidf_lr")
-    for row in rows:
-        row["test_f1_vs_word_lr"] = row["test_f1"] - baseline_f1
-    client = _mlflow().MlflowClient()
-    history = {}
-    for row in rows:
-        run_id = row["mlflow_run_id"]
-        previous = client.get_run(run_id).data.metrics
-        for key, value in row.items():
-            if key.startswith(("train_", "test_")) and value is not None and previous.get(key) != value:
-                client.log_metric(run_id, key, value)
-        if row.get("epochs_completed"):
-            history[row["model"]] = {
-                key: [(point.step, point.value) for point in client.get_metric_history(run_id, key)]
-                for key in ("train_loss", "validation_loss")
-            }
-    report_results(rows, history)
-    prediction_path = config.REPORT.with_name("test_predictions.csv")
-    with atomic_output(prediction_path) as pending:
-        pd.concat(predictions, ignore_index=True).to_csv(pending, index=False)
-    print(f"Test predictions: {prediction_path}")
-    experiment = client.get_experiment_by_name(config.MLFLOW_EXPERIMENT)
-    print(f"MLflow Runs: {config.MLFLOW_UI_URL}/#/experiments/{experiment.experiment_id}/runs?workflowType=machine_learning")
+        import json
+        configurations.append({"model": name, "configuration": bundle["configuration"],
+                               "options": json.dumps(bundle["options"]),
+                               "data_fingerprint": splits.fingerprint,
+                               "threshold": model.threshold, "selected": True,
+                               "role": "main" if name == config.FINAL_MODEL else "baseline",
+                               **prefixed_metrics("validation", bundle["validation"])})
+        row = {"model": name, "configuration": bundle["configuration"],
+               "role": "main" if name == config.FINAL_MODEL else "baseline",
+               "data_fingerprint": splits.fingerprint, "threshold": model.threshold,
+               **bundle["training"], **prefixed_metrics("validation", bundle["validation"])}
+        for split_name, frame in (("train", splits.train), ("validation", splits.validation), ("test", splits.test)):
+            scores = model.probabilities(model.features(frame.text_norm))
+            row.update(prefixed_metrics(split_name, metrics(binary_labels(frame), scores, model.threshold)))
+            if split_name == "test":
+                answers = frame[["id", "text_raw", "label"]].copy()
+                answers["model"] = name
+                answers["score"] = scores
+                answers["threshold"] = model.threshold
+                answers["answer"] = np.where(scores >= model.threshold, "scam", "normal")
+                predictions.append(answers)
+        rows.append(row)
+    for path, frame in ((config.REPORT, pd.DataFrame(rows)),
+                        (config.REPORT.with_name("configurations.csv"), pd.DataFrame(configurations)),
+                        (config.REPORT.with_name("test_predictions.csv"), pd.concat(predictions))):
+        with atomic_output(path) as pending:
+            frame.to_csv(pending, index=False)
+    print(pd.DataFrame(rows)[["model", "validation_f1", "test_accuracy", "test_precision", "test_recall", "test_f1"]].to_string(index=False))

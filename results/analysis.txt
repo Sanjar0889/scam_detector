@@ -1,0 +1,7 @@
+Final model: Character TF-IDF + MLP. The other models are baselines.
+Thresholds selected on validation: maximize F1, then Recall, then proximity to 0.5.
+Word TF-IDF + LR: threshold=0.6, test Accuracy=0.850, Precision=0.903, Recall=0.700, F1=0.789; FP=3, FN=12.
+Char TF-IDF + LR: threshold=0.5, test Accuracy=0.800, Precision=0.692, Recall=0.900, F1=0.783; FP=16, FN=4.
+Char TF-IDF + MLP: threshold=0.5, test Accuracy=0.900, Precision=0.812, Recall=0.975, F1=0.886; FP=9, FN=1.
+Character CNN: threshold=0.4, test Accuracy=0.600, Precision=0.500, Recall=0.825, F1=0.623; FP=33, FN=7.
+Sentence-State LSTM: threshold=0.3, test Accuracy=0.890, Precision=0.872, Recall=0.850, F1=0.861; FP=5, FN=6.
