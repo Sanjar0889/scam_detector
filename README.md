@@ -83,4 +83,4 @@ To reproduce all five models and their configured searches:
 
 Starting training archives the previous results/thresholds and `.pt` exports locally before changing weights. A single-model run only repeats that model's architecture search; the other existing models remain baselines. Retune thresholds after retraining. Results can vary across software/hardware despite fixed seeds. To prepare/verify the saved dataset splits, use `python main.py --mode prepare`.
 
-This repository is Malika's model/evaluation component, not a complete Telegram application. The bot/UI and team presentation remain team integration work. See the deliverable review for items that could not be independently verified. The user-supplied dataset's original collection/consent provenance is not established here; do not infer provenance from the spreadsheet filename. Library reuse and Codex assistance are disclosed in the review. Cyrillic is retained without transliteration. The normalizer covers Unicode, apostrophes, URLs and long numbers; no complete Uzbek-alphabet or homoglyph conversion is claimed.
+
