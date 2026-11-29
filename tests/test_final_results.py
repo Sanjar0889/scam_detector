@@ -56,7 +56,7 @@ class FinalResultsTests(unittest.TestCase):
                         if split != "train":
                             self.assertAlmostEqual(threshold_comparison.loc[name, f"{split}_{key}"], value, places=7)
                 cells = report_rows[names[name]]
-                self.assertEqual(cells[2], f"{threshold:.1f}")
+                self.assertEqual(cells[2], f"{threshold:.2f}")
                 for index, metric in enumerate(("accuracy", "precision", "recall", "f1"), 3):
                     self.assertEqual(cells[index], f"{comparison.loc[name, 'test_' + metric]:.1%}")
         self.assertEqual(comparison[comparison.role.eq("main")].index.tolist(), [config.FINAL_MODEL])

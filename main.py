@@ -34,6 +34,10 @@ def main():
         train_all(splits, [args.model] if args.model else None)
     if args.mode in ("evaluate", "all"):
         evaluate_all(splits)
+        from src.ensemble import SPEC
+        if SPEC.exists():
+            from ensemble_experiment import evaluate
+            evaluate(splits)
 
 
 if __name__ == "__main__":

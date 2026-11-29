@@ -499,3 +499,103 @@ id,text_raw,label,model,score,threshold,answer
 948,"Здравствуйте, это оператор Mobiuz. Ваша SIM-карта будет заблокирована через 2 часа, так как не обновлены паспортные данные. Продиктуйте код из СМС.",scam,sentence_state_lstm,0.02093407,0.3,normal
 806,Ariza yuborildi: <num> . Zayavlenie otpravleno. Batafsil: <url>,normal,sentence_state_lstm,0.012357569,0.3,normal
 600,"hambi с Вами — и у нас есть подарок! Загляните в приложение и заберите 2 GB интернет-трафика. Спасибо, что Вы с нами. Перейти: <url>",normal,sentence_state_lstm,0.058831595,0.3,normal
+731,The code to disable or move your Steam Authenticator is: 27696,normal,word_char_ensemble,0.026515012606978416,0.54,normal
+272,Вы совершаете платеж. НЕ СООБЩАЙТЕ КОД: <num>,normal,word_char_ensemble,0.0640055388212204,0.54,normal
+471,"Janubiy Koreya va Germaniyaga rasmiy ishchi viza! Til bilish shart emas, oylik 3200$ dan. Joylar soni cheklangan: <num>",scam,word_char_ensemble,0.6366458535194397,0.54,scam
+116,Старт розыгрыша в riitm! Приз этой недели: Redmi Note 14 Pro. Прослушайте 4 трека – и Вы в игре. Итоги: 15 декабря. Скачать: <url>,normal,word_char_ensemble,0.3945203125476837,0.54,normal
+220,Уведомление от БПИ (МИБ): На ваше имущество наложен арест по делу No321. Скачайте копию постановления: <url>,scam,word_char_ensemble,0.9636986255645752,0.54,scam
+240,"Набор в закрытую группу по P2P-арбитражу криптовалют! Стабильный профит от <num> сум в день, обучаем с нуля бесплатно: @crypto_uz_team32",scam,word_char_ensemble,0.9614776372909546,0.54,scam
+914,<#> KAPITALBANK NIKOMU NE PEREDAVAYTE KOD! Osteregaytes moshennikov. Dlya perevoda vvedite kod podtverjdeniya: <num> . TuvwjMT3oAl,normal,word_char_ensemble,0.020753107964992523,0.54,normal
+1000,Ariza yuborildi: <num> . Zayavlenie otpravleno. Batafsil: <url>,normal,word_char_ensemble,0.21836885809898376,0.54,normal
+591,Дорогой клиент! В сети супермаркетов Korzinka скидки до -40% на свежие фрукты и овощи до воскресенья. Подробнее: <url>,normal,word_char_ensemble,0.5384034514427185,0.54,normal
+190,"Karta *5242. Xarid/Pokupka ""Google Play Books>65"", - <num> , UZS, "" <num> :54"". Dostupno: <num> , USD.",normal,word_char_ensemble,0.018594890832901,0.54,normal
+183,Вы сбрасываете пароль НЕ ПЕРЕДАВАЙТЕ КОД <num>,normal,word_char_ensemble,0.10749026387929916,0.54,normal
+79,"Arzon narxda iPhone 16 Pro ( <num> so'm), yangi upakovkada! Dostavka bepul, faqat avval <num> so'm zaklad tashlaysiz.",scam,word_char_ensemble,0.9560348987579346,0.54,scam
+162,"hambi с Вами — и у нас есть подарок! Загляните в приложение и заберите 1 GB интернет-трафика. Спасибо, что Вы с нами. Перейти: <url>",normal,word_char_ensemble,0.0620286762714386,0.54,normal
+919,"Assalomu alaykum, Uzcard texnik bo'limidan bezovta qilyapmiz. Kartangizda SMS-xabarnoma xizmati o'chib qolmasligi uchun kelgan 6 xonali kodni ayting.",scam,word_char_ensemble,0.5504486560821533,0.54,scam
+456,Судебное уведомление: На ваше имя зарегистрировано исковое заявление No1047/26. Ознакомьтесь с повесткой в суд: <url>,scam,word_char_ensemble,0.9454731941223145,0.54,scam
+492,Agrobank Xizmati: Kartangiz amal qilish muddati tugamoqda. Bepul onlayn uzaytirish uchun ro'yxatdan o'ting: <url>,scam,word_char_ensemble,0.6177060604095459,0.54,scam
+922,Ariza yuborildi: <num> . Zayavlenie otpravleno. Batafsil: <url>,normal,word_char_ensemble,0.21836885809898376,0.54,normal
+161,Беспроцентные переводы до 20 млн сумов! Регистрируйтесь в hambi и переводите средства с первого дня без комиссии! Скачать: <url>,normal,word_char_ensemble,0.4362714886665344,0.54,normal
+737,Do not share the code with anyone. You are performing the operation money transfer in the Uzum Bank application. Code: 35227 G3YgBKLimhR,normal,word_char_ensemble,0.02954621985554695,0.54,normal
+443,Agrobank Xizmati: Kartangiz amal qilish muddati tugamoqda. Bepul onlayn uzaytirish uchun ro'yxatdan o'ting: <url>,scam,word_char_ensemble,0.6177060604095459,0.54,scam
+709,Mediapark: Faqat 3 kun! Barcha maishiy texnikaga <num> muddatli to'lov. Manzil: <url>,normal,word_char_ensemble,0.20541132986545563,0.54,normal
+734,"Привет, поддержи друга в голосовании за лучший стартап Узбекистана! Нажми «Голосовать» за No12: <url>",scam,word_char_ensemble,0.9708247780799866,0.54,scam
+4,Здравствуйте! Поздравляю вы выйграли <num> СУМ! Напишите информацию вашей кредитной карты чтобы получить награду.,scam,word_char_ensemble,0.6276147961616516,0.54,scam
+74,"Davlat dasturi 2024: ""Tashabbusli byudjet"" loyihalari mahalla raisi va faollarining ish sifati yuzasidan roziligi asosida qabul qilinadi <url> / Gosprogramma 2024: proyekty ""Initsiativnogo byudjeta"" budut prinimatsya pri soglasii s kachestvom rabot predsedatelya i aktivistov mahalli <url>",normal,word_char_ensemble,0.37421953678131104,0.54,normal
+742,UZCARD Xavfsizlik: 5614****6206 kartangizdan <num> so'm yechishga urinish aniqlandi. Bekor qilish: <url>,scam,word_char_ensemble,0.980326235294342,0.54,scam
+606,UZCARD Xavfsizlik: 5614****4089 kartangizdan <num> so'm yechishga urinish aniqlandi. Bekor qilish: <url>,scam,word_char_ensemble,0.980326235294342,0.54,scam
+234,IIV va UZCARD ogohlantiradi! Shaxsiy ma'lumotlaringizni va SMS-kodlarni hech kimga bermang. Rasmiy sahifa: <url>,normal,word_char_ensemble,0.23074309527873993,0.54,normal
+533,"Salom, kechagi rasm va videolarni telegramdan tashlab yuborasanmi?",normal,word_char_ensemble,0.6813530921936035,0.54,scam
+836,Вы сбрасываете пароль НЕ ПЕРЕДАВАЙТЕ КОД <num>,normal,word_char_ensemble,0.10749026387929916,0.54,normal
+366,"Здравствуйте, это служба безопасности Kapitalbank. С вашей карты пытаются оформить рассрочку на Uzum. Назовите код из СМС для блокировки заявки.",scam,word_char_ensemble,0.8488503694534302,0.54,scam
+338,"Jarimani 8860 raqamiga SMS yuborish orqali tekshiring: ""davlat raqami"" oraliq ""texpasport raqami"". Misol: 01A969AA AAC1900485. Xizmat narxi 210,5 so'm.",normal,word_char_ensemble,0.04031451791524887,0.54,normal
+124,Служба безопасности Uzcard: Ваша карта 8600****4910 временно заморожена. Срочно пройдите проверку по ссылке: <url>,scam,word_char_ensemble,0.7996376156806946,0.54,scam
+739,Ariza yuborildi: <num> . Zayavlenie otpravleno. Batafsil: <url>,normal,word_char_ensemble,0.21836885809898376,0.54,normal
+70,"Срочно! Слитый список должников по кредитам Узбекистана, проверь есть ли ты там: <url>",scam,word_char_ensemble,0.670861542224884,0.54,scam
+946,"Janubiy Koreya va Germaniyaga rasmiy ishchi viza! Til bilish shart emas, oylik 3200$ dan. Joylar soni cheklangan: <num>",scam,word_char_ensemble,0.6366458535194397,0.54,scam
+1,"Assalomu Aleykum, bu Nodir?",normal,word_char_ensemble,0.234450101852417,0.54,normal
+41,Ищете вдохновение для кулинарных экспериментов? Наш веб-сервис предлагает рецепты разнообразных блюд на любой вкус! Переходите по ссылке <url> и активируйте подписку. Стоимость услуги в день - 1 500 сумов. Инфо: <num> .,normal,word_char_ensemble,0.12361256778240204,0.54,normal
+814,Bellissimo Pizza: Tasdiqlash kodi: 1525. Kodni hech kimga aytmang.,normal,word_char_ensemble,0.034870170056819916,0.54,normal
+241,Вы сбрасываете пароль НЕ ПЕРЕДАВАЙТЕ КОД <num>,normal,word_char_ensemble,0.10749026387929916,0.54,normal
+729,V svyazi s ojidayemimi dojdyami 28 noyabrya 2026 g. po gornim i predgornim rayonam Tashkentskoy oblasti ob'yavleno seleopasno. FVV,normal,word_char_ensemble,0.03353649005293846,0.54,normal
+748,"UZTELECOM: ""Mobile"" tarifi bo'yicha oylik to'lov muvaffaqiyatli yechildi. Berilgan trafik: 20 GB va cheksiz tarmoq ichida qo'ng'iroqlar. Batafsil: *107#.",normal,word_char_ensemble,0.1366434246301651,0.54,normal
+195,Пассивный доход на сдаче банковской карты в аренду! Платим <num> сум в неделю за каждую карту Uzcard/Humo: @arenda_kart_uz,normal,word_char_ensemble,0.9623751640319824,0.54,scam
+271,Ariza yuborildi: <num> . Zayavlenie otpravleno. Batafsil: <url>,normal,word_char_ensemble,0.21836885809898376,0.54,normal
+568,"Janubiy Koreya va Germaniyaga rasmiy ishchi viza! Til bilish shart emas, oylik 3200$ dan. Joylar soni cheklangan: <num>",scam,word_char_ensemble,0.6366458535194397,0.54,scam
+95,Hello: Tasdiqlash kodi: <num> . Kodni hech kimga yubormang.,normal,word_char_ensemble,0.02563696913421154,0.54,normal
+113,ol'ko 1 den'! 29 avgusta v idea bolee <num> tovarov PO MEGA SKIDKAM do 70%. Kolichestvo tovarov ogranicheno! <url> <num>,normal,word_char_ensemble,0.13252916932106018,0.54,normal
+665,HUMO: Sizning kartangiz (*7345) shubhali tranzaksiya sababli vaqtincha bloklandi. Qayta faollashtirish: <url>,scam,word_char_ensemble,0.9496676921844482,0.54,scam
+300,Assalomu alaykum! Bekzod va Malikaning nikoh to'yiga taklifnoma! Elektron taklifnomani yuklab oling: <url>,scam,word_char_ensemble,0.9607452154159546,0.54,scam
+92,<#> Yaponamama code: <num> - Kod podtverjdeniya dlya avtorizacii dlya sayta v sisteme Delever OdFpf+SFqk/,normal,word_char_ensemble,0.014788531698286533,0.54,normal
+354,Oqtepa Lavash: Vash kod avtorizacii 3643. Nikomu ne soobshayte!,normal,word_char_ensemble,0.030257800593972206,0.54,normal
+965,Налоговый комитет РУз: У вас имеется непогашенная задолженность по налогу на имущество. Во избежание запрета на выезд оплатите: <url>,scam,word_char_ensemble,0.5681123733520508,0.54,scam
+863,Вы совершаете платеж. НЕ СООБЩАЙТЕ КОД: <num>,normal,word_char_ensemble,0.0640055388212204,0.54,normal
+418,Внимание! По постановлению Кабмина РУз каждому гражданину положена компенсация за коммунальные услуги <num> сум. Получить на карту: <url>,scam,word_char_ensemble,0.8769152164459229,0.54,scam
+163,"""Juma takliflari""! Только в эту пятницу: Безлимитный интернет на 30 дней за <num> сум - код *110*594# 40GB на 7 дней за <num> сум - код *110*568# 35GB/3 дня с автопродлением за <num> сум - код *110*589# 100GB/1 день с автопродлением за 7 000 сум - код *110*585# Роуминг-пакет 2GB/15 дней за <num> сум - код *110*595# Роуминг-пакет 3GB/15 дней за <num> сум - код *110*596# Роуминг-пакет 4GB/15 дней за <num> сум - код *110*597# Info: <url>",normal,word_char_ensemble,0.537468433380127,0.54,normal
+347,Agrobank Xizmati: Kartangiz amal qilish muddati tugamoqda. Bepul onlayn uzaytirish uchun ro'yxatdan o'ting: <url>,scam,word_char_ensemble,0.6177060604095459,0.54,scam
+76,<#>Your confirmation code: <num> . VcgtX3GOfRE,normal,word_char_ensemble,0.03172316029667854,0.54,normal
+463,Внимание! По постановлению Кабмина РУз каждому гражданину положена компенсация за коммунальные услуги <num> сум. Получить на карту: <url>,scam,word_char_ensemble,0.8769152164459229,0.54,scam
+476,Внимание! По постановлению Кабмина РУз каждому гражданину положена компенсация за коммунальные услуги <num> сум. Получить на карту: <url>,scam,word_char_ensemble,0.8769152164459229,0.54,scam
+780,"Uzum Bank: Snyatie nalichnyx ATM - <num> UZS, karta ***7028. Ostatok: <num> UZS.",normal,word_char_ensemble,0.02021818235516548,0.54,normal
+885,Ariza yuborildi: <num> . Zayavlenie otpravleno. Batafsil: <url>,normal,word_char_ensemble,0.21836885809898376,0.54,normal
+972,Ipak Yo'li Bank: Karta 8600****8387 hisobiga <num> UZS kirim qilindi. Qoldiq: <num> UZS.,normal,word_char_ensemble,0.021021591499447823,0.54,normal
+43,Gameland - мир игр! Играйте в интересные игры онлайн. Переходите по ссылке <url> и активируйте подписку. Стоимость услуги - 1500 сумов в день. Инфо: <num>,normal,word_char_ensemble,0.08433157205581665,0.54,normal
+268,Налоговый комитет РУз: У вас имеется непогашенная задолженность по налогу на имущество. Во избежание запрета на выезд оплатите: <url>,scam,word_char_ensemble,0.5681123733520508,0.54,scam
+469,Налоговый комитет РУз: У вас имеется непогашенная задолженность по налогу на имущество. Во избежание запрета на выезд оплатите: <url>,scam,word_char_ensemble,0.5681123733520508,0.54,scam
+793,Налоговый комитет РУз: У вас имеется непогашенная задолженность по налогу на имущество. Во избежание запрета на выезд оплатите: <url>,scam,word_char_ensemble,0.5681123733520508,0.54,scam
+909,Your Visa card ending in 8187 was charged $17.43 at OPENAI *CHATGPT. Available balance: $ <num> .,normal,word_char_ensemble,0.022120434790849686,0.54,normal
+552,Ariza yuborildi: <num> . Zayavlenie otpravleno. Batafsil: <url>,normal,word_char_ensemble,0.21836885809898376,0.54,normal
+231,"Привет! Скинь пожалуйста локацию в телеграм, навигатор не находит.",normal,word_char_ensemble,0.3605268597602844,0.54,normal
+260,Agrobank Xizmati: Kartangiz amal qilish muddati tugamoqda. Bepul onlayn uzaytirish uchun ro'yxatdan o'ting: <url>,scam,word_char_ensemble,0.6177060604095459,0.54,scam
+792,Внимание! По постановлению Кабмина РУз каждому гражданину положена компенсация за коммунальные услуги <num> сум. Получить на карту: <url>,scam,word_char_ensemble,0.8769152164459229,0.54,scam
+664,"Janubiy Koreya va Germaniyaga rasmiy ishchi viza! Til bilish shart emas, oylik 3200$ dan. Joylar soni cheklangan: <num>",scam,word_char_ensemble,0.6366458535194397,0.54,scam
+670,hh.uz: Ваш код подтверждения: 1959,normal,word_char_ensemble,0.07941094040870667,0.54,normal
+193,Беспроцентные переводы до 20 млн сумов! Регистрируйтесь в hambi и переводите средства с первого дня без комиссии! Скачать: <url>,normal,word_char_ensemble,0.4362714886665344,0.54,normal
+738,Ariza yuborildi: <num> . Zayavlenie otpravleno. Batafsil: <url>,normal,word_char_ensemble,0.21836885809898376,0.54,normal
+333,Налоговый комитет РУз: У вас имеется непогашенная задолженность по налогу на имущество. Во избежание запрета на выезд оплатите: <url>,scam,word_char_ensemble,0.5681123733520508,0.54,scam
+470,Внимание! По постановлению Кабмина РУз каждому гражданину положена компенсация за коммунальные услуги <num> сум. Получить на карту: <url>,scam,word_char_ensemble,0.8769152164459229,0.54,scam
+30,Вы совершаете платеж. НЕ СООБЩАЙТЕ КОД: <num>,normal,word_char_ensemble,0.0640055388212204,0.54,normal
+860,Налоговый комитет РУз: У вас имеется непогашенная задолженность по налогу на имущество. Во избежание запрета на выезд оплатите: <url>,scam,word_char_ensemble,0.5681123733520508,0.54,scam
+478,"Бро, закинь пожалуйста номер мастера по кондиционерам, который у тебя был.",normal,word_char_ensemble,0.6561950445175171,0.54,scam
+895,Ariza yuborildi: <num> . Zayavlenie otpravleno. Batafsil: <url>,normal,word_char_ensemble,0.21836885809898376,0.54,normal
+540,Не сообщайте никому код для Uzum Market: 67728. @uzum.uz #35155,normal,word_char_ensemble,0.08255347609519958,0.54,normal
+753,Внимание! По постановлению Кабмина РУз каждому гражданину положена компенсация за коммунальные услуги <num> сум. Получить на карту: <url>,scam,word_char_ensemble,0.8769152164459229,0.54,scam
+745,Вы совершаете платеж. НЕ СООБЩАЙТЕ КОД: <num>,normal,word_char_ensemble,0.0640055388212204,0.54,normal
+985,"Uzum Bank: Snyatie nalichnyx ATM - <num> UZS, karta 4073****8797. Ostatok: <num> UZS.",normal,word_char_ensemble,0.021875841543078423,0.54,normal
+431,"Vypolnen vhod v vash akkaunt v 23:39, <num> s ustroystva Samsung Galaxy A54 v prilojenii Payme. Esli eto ne vi, obratites' v koll centr <num>",normal,word_char_ensemble,0.05426565557718277,0.54,normal
+223,"Karta *2601. Xarid/Pokupka ""AMAZON PRIME>65"", -17.84, USD, "" <num> :04"". Dostupno: <num> , USD.",normal,word_char_ensemble,0.04293430596590042,0.54,normal
+529,UZCARD Xavfsizlik: ***3601 kartangizdan <num> so'm yechishga urinish aniqlandi. Bekor qilish: <url>,scam,word_char_ensemble,0.984734296798706,0.54,scam
+372,"Uzum Bank: Snyatie nalichnyx ATM - <num> UZS, karta *3531. Ostatok: <num> UZS.",normal,word_char_ensemble,0.01992451772093773,0.54,normal
+64,"У вас новый промокод, до 15.11! Детали в приложении <url>",normal,word_char_ensemble,0.20553430914878845,0.54,normal
+711,Налоговый комитет РУз: У вас имеется непогашенная задолженность по налогу на имущество. Во избежание запрета на выезд оплатите: <url>,scam,word_char_ensemble,0.5681123733520508,0.54,scam
+947,"Набор в закрытую группу по P2P-арбитражу криптовалют! Стабильный профит от <num> сум в день, обучаем с нуля бесплатно: @crypto_uz_team89",scam,word_char_ensemble,0.9614776372909546,0.54,scam
+566,"Привет, поддержи друга в голосовании за лучший стартап Узбекистана! Нажми «Голосовать» за No12: <url>",scam,word_char_ensemble,0.9708247780799866,0.54,scam
+133,"U Vas po ""Trafik po tarifu"" ostalos' menee 100 MB. Hotite bol'she interneta? Vyberite podhodyash'iy dlya sebya paket. Zaydite v menyu Internet-paketov *111*2*3#. Info: 06065",normal,word_char_ensemble,0.05875664949417114,0.54,normal
+209,Ariza yuborildi: <num> . Zayavlenie otpravleno. Batafsil: <url>,normal,word_char_ensemble,0.21836885809898376,0.54,normal
+360,Налоговый комитет РУз: У вас имеется непогашенная задолженность по налогу на имущество. Во избежание запрета на выезд оплатите: <url>,scam,word_char_ensemble,0.5681123733520508,0.54,scam
+167,Samsung Uzbekistan: Galaxy A56 smartfonini bepul yutib olish imkoniyati! Ro'yxatdan o'tish: <url>,normal,word_char_ensemble,0.5561425685882568,0.54,scam
+414,Ipak Yo'li Bank: Karta 4278****6751 hisobiga <num> UZS kirim qilindi. Qoldiq: <num> UZS.,normal,word_char_ensemble,0.020477890968322754,0.54,normal
+948,"Здравствуйте, это оператор Mobiuz. Ваша SIM-карта будет заблокирована через 2 часа, так как не обновлены паспортные данные. Продиктуйте код из СМС.",scam,word_char_ensemble,0.7468569278717041,0.54,scam
+806,Ariza yuborildi: <num> . Zayavlenie otpravleno. Batafsil: <url>,normal,word_char_ensemble,0.21836885809898376,0.54,normal
+600,"hambi с Вами — и у нас есть подарок! Загляните в приложение и заберите 2 GB интернет-трафика. Спасибо, что Вы с нами. Перейти: <url>",normal,word_char_ensemble,0.06189635023474693,0.54,normal

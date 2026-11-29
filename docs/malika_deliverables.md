@@ -14,7 +14,7 @@ Reviewed against *KURISUTINA_week1_plan.pdf*, page 4, and the experiment/evidenc
 | One-command training | `python main.py --mode train --model char_tfidf_mlp`; README explains archiving and threshold regeneration |
 | Final report and figures | `results/report.docx`, including all five confusion matrices; metrics and threshold plots |
 
-The final main model is Character TF-IDF + MLP. Other models are baselines. Its test F1 is 0.8864 with threshold 0.5; thresholds were selected on validation. Historical architecture results used a fixed 0.5 threshold and are explicitly separate from final threshold results.
+The final main model is the validation-selected Word LR / Character MLP ensemble (80% / 20%, threshold 0.54); original models remain unchanged as baselines. Its test F1 is 0.9524. The ensemble reduced validation FP from 1 to 0 without reducing Recall, so it was adopted before test evaluation. See README and results/ensemble for the selection constraints and exact measurements. Historical architecture results used a fixed 0.5 threshold and are explicitly separate from final threshold results.
 
 Later user decisions supersede the week-one draft's proposed 15% test split, target size and dataset schema: the approved source has 1,000 rows, `normal/scam` labels, and an 80/10/10 split. No per-message `source` or `scam_type` metadata was supplied, so it is not fabricated. These are documented deviations from the early plan, not evidence that its original data targets were met.
 

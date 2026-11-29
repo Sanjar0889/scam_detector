@@ -1,6 +1,6 @@
 # SMS Scam Detection
 
-The final main model is **Character TF-IDF + MLP**. The other four models are baselines.
+The final main model is a **Word TF-IDF + LR / Character TF-IDF + MLP ensemble** (80% / 20%, threshold 0.54). All five original trained models remain unchanged as baselines.
 No retraining was needed to finalize the threshold results.
 
 ## Data
@@ -13,9 +13,10 @@ The user-supplied `data/AI_spreadsheet_KURISUTINA.xlsx` is retained locally and 
 | --- | ---: | --- |
 | Word TF-IDF + LR | 0.6 | Baseline |
 | Character TF-IDF + LR | 0.5 | Baseline |
-| Character TF-IDF + MLP | 0.5 | Main |
+| Character TF-IDF + MLP | 0.5 | Baseline |
 | Character CNN | 0.4 | Baseline |
 | Sentence-State LSTM | 0.3 | Baseline |
+| Word + Character Ensemble | 0.54 | Main |
 
 Candidates 0.3/0.4/0.5/0.6/0.7 were compared on validation, maximizing scam F1, then Recall, then proximity to 0.5. Test was evaluated using frozen choices. This test has already been inspected; the comparison is descriptive rather than a fresh independent confirmation.
 
@@ -63,7 +64,7 @@ Predict with the final thresholds (the main model is marked `role=main`):
 
 ## Training commands (Malika's component)
 
-The main model trains with one command:
+The MLP component trains with one command (the ensemble itself only requires validation tuning):
 
 ```powershell
 .\.venv\Scripts\python.exe -u main.py --mode train --model char_tfidf_mlp
@@ -83,4 +84,22 @@ To reproduce all five models and their configured searches:
 
 Starting training archives the previous results/thresholds and `.pt` exports locally before changing weights. A single-model run only repeats that model's architecture search; the other existing models remain baselines. Retune thresholds after retraining. Results can vary across software/hardware despite fixed seeds. To prepare/verify the saved dataset splits, use `python main.py --mode prepare`.
 
+## Validation-selected ensemble
 
+The weighted score combines Word LR probabilities (80%) and Character MLP probabilities (20%). It uses threshold **0.54**, not the individual thresholds 0.6/0.5. No models were retrained and no original checkpoint was modified.
+
+Search used validation only: 19 positive word weights from 0.05 to 0.95 (step 0.05), character weight = 1 minus word weight, and 81 thresholds from 0.10 to 0.90 (step 0.01). To address false positives, eligible candidates could not increase validation FP or reduce Recall relative to MLP. Among eligible candidates, select maximum F1, then fewer FP, higher Recall, threshold nearest 0.5 and weight nearest 0.5. The initial unconstrained F1 optimum increased FP to 6 and was rejected before test evaluation. Both choices are recorded in the ensemble specification.
+
+Validation: FP fell from MLP's 1 to 0, Recall remained 0.85 and F1 improved from 0.9067 to 0.9189. This met the validation adoption rule before test was evaluated. On the already-inspected test, the frozen ensemble achieved Accuracy 0.96, Precision 0.9091, Recall 1.0 and F1 0.9524 (FP=4, FN=0). MLP had FP=9/FN=1; Word LR at its selected threshold had FP=3/FN=12. Thus the ensemble improves the trade-off versus MLP, but does not produce fewer FP than Word LR alone. The test is descriptive, not independent confirmation.
+
+Artifacts: `checkpoints/ensemble.json` (weights, threshold, adoption decision, checkpoint hashes); `results/ensemble/validation_search.csv`, `comparison.csv`, `test_predictions.csv`, `metrics.png`, and `confusion_matrices.png`. The main results and English Word report include the ensemble alongside all five original baselines. Original architecture/threshold logs retain their historical criteria.
+
+To evaluate the already frozen ensemble, without retuning or retraining:
+
+```powershell
+.\.venv\Scripts\python.exe main.py --mode evaluate
+.\.venv\Scripts\python.exe compare_models.py
+.\.venv\Scripts\python.exe create_word_report.py
+```
+
+For a deliberately new validation experiment only, archive `checkpoints/ensemble.json` and `results/ensemble/` first, then run `python ensemble_experiment.py --mode tune` followed by `python ensemble_experiment.py --mode evaluate`. Do not retune against test outcomes. The CLI now returns the individual model scores plus the ensemble score, component scores, weights, threshold and final label. The ignored local web application also uses the ensemble recommendation while retaining individual cards and five-model voting; it is not published.

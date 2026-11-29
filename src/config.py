@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 
 # Shared paths and reproducibility. Feature extractors are fitted on train only.
 ROOT = Path(__file__).resolve().parents[1]
@@ -7,7 +8,9 @@ DATA_DIR = ROOT / "data"
 MODEL_DIR = ROOT / "checkpoints"
 REPORT = ROOT / "results" / "comparison.csv"
 SEED = 2026
-FINAL_MODEL = "char_tfidf_mlp"  # Project-selected main model; remaining models are baselines.
+ENSEMBLE_SPEC = MODEL_DIR / "ensemble.json"
+FINAL_MODEL = ("word_char_ensemble" if ENSEMBLE_SPEC.exists() and
+               json.loads(ENSEMBLE_SPEC.read_text(encoding="utf-8")).get("adopted") else "char_tfidf_mlp")
 SPLIT_POLICY = "stratified_duplicate_grouped_80_10_10_v1"
 SPLIT_COUNTS = {"train": {"scam": 320, "normal": 480},
                 "val": {"scam": 40, "normal": 60},

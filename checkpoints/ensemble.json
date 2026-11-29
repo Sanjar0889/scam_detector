@@ -1,0 +1,51 @@
+{
+  "name": "word_char_ensemble",
+  "data_fingerprint": "100d5b27b4c4800547879411be71f04047ff6f70cdbf5ace18c7a7b84662dc90",
+  "weights": {
+    "word_tfidf_lr": 0.8,
+    "char_tfidf_mlp": 0.19999999999999996
+  },
+  "threshold": 0.54,
+  "validation": {
+    "word_weight": 0.8,
+    "char_weight": 0.19999999999999996,
+    "threshold": 0.54,
+    "accuracy": 0.94,
+    "precision": 1.0,
+    "recall": 0.85,
+    "f1": 0.918918918918919,
+    "roc_auc": 0.985,
+    "pr_auc": 0.9804347826086958,
+    "true_negatives": 60,
+    "false_positives": 0,
+    "false_negatives": 6,
+    "true_positives": 34,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.15
+  },
+  "adopted": true,
+  "unconstrained_validation_best": {
+    "word_weight": 0.5,
+    "char_weight": 0.5,
+    "threshold": 0.23,
+    "accuracy": 0.94,
+    "precision": 0.8695652173913043,
+    "recall": 1.0,
+    "f1": 0.9302325581395349,
+    "roc_auc": 0.985,
+    "pr_auc": 0.9804347826086957,
+    "true_negatives": 54,
+    "false_positives": 6,
+    "false_negatives": 0,
+    "true_positives": 40,
+    "false_positive_rate": 0.1,
+    "false_negative_rate": 0.0
+  },
+  "search": "Word weight 0.05..0.95 step 0.05; char weight=1-word; threshold 0.10..0.90 step 0.01",
+  "criterion": "Require FP <= MLP and recall >= MLP on validation; maximize F1, fewer FP, higher recall, threshold nearest 0.5, weight nearest 0.5. Fallback: unconstrained best (not adopted).",
+  "adoption_rule": "Validation F1 strictly exceeds MLP, FP no higher, recall no lower",
+  "checkpoint_sha256": {
+    "word_tfidf_lr": "d0c8851be5b28c6d1bc30248d044e57e83437828c709fe4da120e5d5e8db8ff6",
+    "char_tfidf_mlp": "64f866ed4832b4c25424cbc58e3c2e8e283ac81f5fb1b95aa26c8b8ecfb0d506"
+  }
+}

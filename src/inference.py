@@ -96,4 +96,7 @@ def predict(text, root=config.MODEL_DIR):
         results.append(result)
     if not results:
         raise FileNotFoundError("No trained models available. Run --mode train first.")
+    from .ensemble import MEMBERS, SPEC, load_spec, result_from_individuals
+    if root.resolve() == config.MODEL_DIR.resolve() and SPEC.exists() and set(MEMBERS).issubset({row["model"] for row in results}):
+        results.append(result_from_individuals(results, load_spec()))
     return results

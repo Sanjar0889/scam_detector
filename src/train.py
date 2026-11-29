@@ -118,6 +118,10 @@ def train_all(splits, names=None):
             exported = config.MODEL_DIR / f"{name}.pt"
             if exported.exists():
                 exported.rename(archive / exported.name)
+        ensemble_spec = config.MODEL_DIR / "ensemble.json"
+        if ensemble_spec.exists():
+            ensemble_spec.rename(archive / ensemble_spec.name)
+        config.FINAL_MODEL = "char_tfidf_mlp"
         print(f"Previous final results and thresholds archived in {archive}")
     names = list(config.MODELS) if names is None else names
     device = runtime_device()
