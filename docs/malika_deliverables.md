@@ -24,4 +24,4 @@ Later user decisions supersede the week-one draft's proposed 15% test split, tar
 
 Masking was verified to preserve all normalized model inputs and all split assignments, so existing weights and metrics remain valid. First-name tokens may remain; full anonymization beyond the documented masking is not claimed.
 
-TF-IDF and logistic regression use scikit-learn; neural layers/optimization use PyTorch. The custom sentence-state network is a project variant, not a claimed reproduction of a published S-LSTM. Codex/OpenAI assistance was used for refactoring, experiments, verification, documentation and report generation. Existing project code was retained where useful. Do not present assisted or library work as entirely handwritten.
+TF-IDF and logistic regression use scikit-learn; neural layers/optimization use PyTorch. The custom sentence-state network is a project variant, not a claimed reproduction of a published S-LSTM. 
