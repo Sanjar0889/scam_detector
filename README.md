@@ -31,20 +31,6 @@ Individual threshold candidates are 0.3/0.4/0.5/0.6/0.7, selected by validation 
 
 `results/architecture_experiments.csv` records all selected and rejected architecture candidates from the fresh training run, at their original training threshold of 0.5. `results/configurations.csv` records final configurations and thresholds. The CSVs, plots, test predictions and Word report describe the same dataset fingerprint. Complete `.joblib` and `.pt` bundles are provided; load only trusted serialized artifacts.
 
-## Inference and missing normalizer
-
-The supplier identifies a v2 normalizer with masking, transliteration and lookalike correction but did not include its implementation. Training and evaluation use the supplied `text_norm` unchanged. For an exact known raw message, inference looks up its supplied normalization. Unseen raw input raises an error until the original normalizer is available. The local web app likewise needs that normalizer for arbitrary new raw messages.
-
-For text already processed by the supplier's v2 normalizer:
-
-```powershell
-.\.venv\Scripts\python.exe main.py --mode predict --normalized --text "assalomu aleykum, bu nodir?"
-```
-
-Python: `predict(text, normalized=True)`. The caller is responsible for v2 normalization; this flag does not normalize text. No alternative normalization is silently substituted.
-
-Scores on a partly synthetic dataset do not establish accuracy on independent real SMS. See `docs/malika_deliverables.md` for implementation details.
-
 ## Prediction files and ground truth
 
 `results/test_result.csv` and `results/test_predictions.csv` contain one row per message and model, including every supplied column plus:
