@@ -28,3 +28,7 @@ credentials*
 data/*.xlsx
 
 data.zip
+
+!checkpoints/main_checkpoint/
+checkpoints/main_checkpoint/*
+!checkpoints/main_checkpoint/*.pt
