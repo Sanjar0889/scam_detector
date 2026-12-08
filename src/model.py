@@ -99,15 +99,16 @@ class SentenceStateLSTM(nn.Module):
 
 
 class _SparseRows(Dataset):
-    def __init__(self, matrix, labels):
+    def __init__(self, matrix, labels, weights):
         self.matrix = matrix.tocsr()
         self.labels = labels
+        self.weights = weights
 
     def __len__(self):
         return self.matrix.shape[0]
 
     def __getitem__(self, index):
-        return torch.from_numpy(self.matrix[index].toarray()[0]), self.labels[index]
+        return torch.from_numpy(self.matrix[index].toarray()[0]), self.labels[index], self.weights[index]
 
 
 class TextModel:
@@ -150,25 +151,26 @@ class TextModel:
             raise ValueError(f"Unknown neural model: {self.name}")
         return model.to(self.device)
 
-    def fit_logistic(self, matrix, labels, c_value, seed):
+    def fit_logistic(self, matrix, labels, c_value, seed, sample_weight=None):
         self.estimator = LogisticRegression(
             C=c_value, class_weight=self.options["class_weight"], max_iter=self.options["max_iter"],
             random_state=seed,
-        ).fit(matrix, labels)
+        ).fit(matrix, labels, sample_weight=sample_weight)
 
     def features(self, texts):
         if self.vectorizer is not None:
             return self.vectorizer.transform(texts)
         return encode_sequences(texts, self.vocabulary, self.options["level"], self.options["max_length"])
 
-    def loader(self, features, labels=None, *, shuffle=False):
+    def loader(self, features, labels=None, *, shuffle=False, weights=None):
         if labels is None:
             labels = np.zeros(features.shape[0], dtype=np.float32)
         targets = torch.as_tensor(labels, dtype=torch.float32)
+        weights = torch.ones(len(targets)) if weights is None else torch.as_tensor(weights, dtype=torch.float32)
         if self.vectorizer is not None:
-            dataset = _SparseRows(features, targets)
+            dataset = _SparseRows(features, targets, weights)
         else:
-            dataset = TensorDataset(torch.from_numpy(features), targets)
+            dataset = TensorDataset(torch.from_numpy(features), targets, weights)
         return DataLoader(dataset, batch_size=self.options["batch_size"], shuffle=shuffle)
 
     def logits(self, features):
@@ -185,7 +187,7 @@ class TextModel:
             return self.estimator.predict_proba(features)[:, 1]
         self.estimator.eval()
         return np.concatenate([
-            torch.sigmoid(self.logits(batch)).cpu().numpy() for batch, _ in self.loader(features)
+            torch.sigmoid(self.logits(batch)).cpu().numpy() for batch, _, _ in self.loader(features)
         ])
 
     def bundle(self):

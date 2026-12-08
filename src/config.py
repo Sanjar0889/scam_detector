@@ -9,9 +9,9 @@ MODEL_DIR = ROOT / "checkpoints"
 REPORT = ROOT / "results" / "comparison.csv"
 SEED = 2026
 ENSEMBLE_SPEC = MODEL_DIR / "ensemble.json"
-FINAL_MODEL = ("word_char_ensemble" if ENSEMBLE_SPEC.exists() and
-               json.loads(ENSEMBLE_SPEC.read_text(encoding="utf-8")).get("adopted") else "char_tfidf_mlp")
-SPLIT_POLICY = "provided_v2_similarity_grouped_70_15_15_seed42"
+FINAL_MODEL = (json.loads(ENSEMBLE_SPEC.read_text(encoding="utf-8")).get("selected_model", "char_tfidf_mlp")
+               if ENSEMBLE_SPEC.exists() else "char_tfidf_mlp")
+SPLIT_POLICY = "provided_v2_all_columns_inverse_group_weighted_70_15_15_seed42"
 SPLIT_COUNTS = {"train": {"scam": 840, "normal": 1260},
                 "val": {"scam": 180, "normal": 270},
                 "test": {"scam": 180, "normal": 270}}

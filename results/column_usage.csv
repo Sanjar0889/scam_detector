@@ -1,0 +1,14 @@
+column,role,empty_rows,unique_values
+id,Row identity; joins and ground-truth alignment,0,3000
+text_raw,"Source text, normalization lookup and readable predictions",0,2995
+text_norm,Only model input; supplied normalization preserved,0,1404
+label,Training target and evaluation ground truth; never an input feature,0,2
+scam_type,Per-type error audit; never input because it discloses the target,1800,19
+source,Real/unknown versus synthetic slice audit; not an input shortcut,0,2
+language,Per-language performance audit,0,7
+template_id,Template coverage and cross-split diagnostic,0,1099
+group_id,Similarity-group isolation across splits,0,935
+group_size,Group-size consistency and weighted-training verification,0,27
+weight,Inverse-group-size sample weight in LR fit and neural loss,0,27
+lookalikes_found,Normalizer diagnostic and per-slice performance audit,0,2
+split,Supplier's fixed train/validation/test assignment; never a feature,0,3

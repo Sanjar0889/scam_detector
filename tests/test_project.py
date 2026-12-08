@@ -76,6 +76,34 @@ class ProjectTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "V2 normalizer source was not supplied"):
             predict("unseen raw input sentinel 888123123")
 
+    def test_all_metadata_and_weights_survive_splitting(self):
+        from src.dataset import sample_weights
+        import pandas as pd
+        frame = load_dataset()
+        combined = pd.concat((load_splits().train, load_splits().validation, load_splits().test)).sort_values("id").reset_index(drop=True)
+        pd.testing.assert_frame_equal(combined, frame.sort_values("id").reset_index(drop=True))
+        self.assertEqual(len(combined.columns), 13)
+        weights = sample_weights(frame)
+        np.testing.assert_allclose(weights / weights.max(), 1 / frame.group_size.astype(float), rtol=1e-5)
+        invalid = frame.copy()
+        invalid.loc[0, "weight"] = "0"
+        with self.assertRaisesRegex(ValueError, "Weights"):
+            split_dataset(invalid)
+
+    def test_neural_loss_uses_each_sample_weight(self):
+        from types import SimpleNamespace
+        import torch
+        from torch.utils.data import DataLoader, TensorDataset
+        from src.train import _loss_epoch
+        logits = torch.tensor([0.0, 2.0])
+        labels = torch.tensor([0.0, 1.0])
+        weights = torch.tensor([1.0, 3.0])
+        model = SimpleNamespace(estimator=torch.nn.Identity(), logits=lambda x: x, device="cpu")
+        criterion = torch.nn.BCEWithLogitsLoss(reduction="none")
+        expected = float((criterion(logits, labels) * weights).sum() / weights.sum())
+        loader = DataLoader(TensorDataset(logits, labels, weights), batch_size=1)
+        self.assertAlmostEqual(_loss_epoch(model, loader, criterion), expected, places=6)
+
     def test_imbalance_metrics(self):
         result = metrics(np.array([0] * 18 + [1] * 2), np.zeros(20), 0.5)
         self.assertEqual(result["accuracy"], 0.9)

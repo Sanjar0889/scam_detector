@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 from src import config
-from src.dataset import atomic_output, binary_labels, load_splits
+from src.dataset import atomic_output, binary_labels, load_splits, prediction_frame
 from src.evaluate import metrics, prefixed_metrics
 from src.inference import bundle_path, load_bundle, runtime_device
 from src.model import TextModel
@@ -84,11 +84,7 @@ def evaluate(splits, device):
                      **prefixed_metrics("validation", selected["validation"]),
                      **prefixed_metrics("test", metrics(labels, scores, threshold)),
                      **prefixed_metrics("baseline_05_test", metrics(labels, scores, 0.5))})
-        answers = splits.test[["id", "text_raw", "label"]].copy()
-        answers["model"] = name
-        answers["score"] = scores
-        answers["threshold"] = threshold
-        answers["answer"] = np.where(scores >= threshold, "scam", "normal")
+        answers = prediction_frame(splits.test, name, scores, threshold)
         predictions.append(answers)
     comparison = pd.DataFrame(rows)
     save_csv(comparison, "comparison.csv")

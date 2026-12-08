@@ -7,8 +7,8 @@ import pandas as pd
 import numpy as np
 
 from src import config
-from src.dataset import atomic_output, binary_labels, load_splits
-from src.ensemble import MEMBERS, NAME, SPEC, combine, load_spec, optimize
+from src.dataset import atomic_output, binary_labels, load_splits, prediction_frame
+from src.ensemble import MEMBERS, NAME, SPEC, combine, load_spec, optimize, select_main_model
 from src.evaluate import metrics, prefixed_metrics
 from src.inference import bundle_path, load_bundle, runtime_device
 from src.model import TextModel
@@ -38,13 +38,26 @@ def tune(validation, fingerprint):
     # Set the adoption rule before accessing test: improve F1 without more false alarms or lost recall.
     adopted = (best["f1"] > baseline["f1"] and best["false_positives"] <= baseline["false_positives"]
                and best["recall"] >= baseline["recall"])
+    eligible = adopted
+    main_candidates = []
+    for name in config.MODELS:
+        model = TextModel.from_bundle(load_bundle(name), runtime_device())
+        probabilities = model.probabilities(model.features(validation.text_norm))
+        main_candidates.append({"model": name, "threshold": model.threshold, **metrics(labels, probabilities, model.threshold)})
+    if eligible:
+        main_candidates.append({"model": NAME, **best})
+    selected_model = select_main_model(main_candidates)
+    adopted = selected_model == NAME
     spec = {"name": NAME, "data_fingerprint": fingerprint,
             "weights": {MEMBERS[0]: best["word_weight"], MEMBERS[1]: best["char_weight"]},
             "threshold": best["threshold"], "validation": best, "adopted": adopted,
             "unconstrained_validation_best": unconstrained,
+            "eligible_against_mlp": eligible, "selected_model": selected_model,
+            "main_selection_rule": "Highest validation F1, fewer FP, higher recall; prefer single model on exact ties. Ensemble must also improve F1 without more FP or lower recall than MLP.",
+            "validation_model_candidates": main_candidates,
             "search": "Word weight 0.05..0.95 step 0.05; char weight=1-word; threshold 0.10..0.90 step 0.01",
             "criterion": "Require FP <= MLP and recall >= MLP on validation; maximize F1, fewer FP, higher recall, threshold nearest 0.5, weight nearest 0.5. Fallback: unconstrained best (not adopted).",
-            "adoption_rule": "Validation F1 strictly exceeds MLP, FP no higher, recall no lower",
+            "adoption_rule": "Validation F1 strictly exceeds MLP, FP no higher, recall no lower; then win main selection against all five individual models",
             "checkpoint_sha256": {name: hashlib.sha256(bundle_path(name).read_bytes()).hexdigest() for name in MEMBERS}}
     with atomic_output(OUTPUT / "validation_search.csv") as pending:
         pd.DataFrame(candidates).to_csv(pending, index=False)
@@ -70,9 +83,7 @@ def evaluate(splits):
             row.update(prefixed_metrics(split, metrics(binary_labels(frame), probabilities, row["threshold"])))
             row.update(data_fingerprint=splits.fingerprint, role="main" if name == config.FINAL_MODEL else "experimental" if name == NAME else "baseline")
             if split == "test":
-                answer = frame[["id", "text_raw", "label"]].copy()
-                answer["model"], answer["score"], answer["threshold"] = name, probabilities, row["threshold"]
-                answer["answer"] = np.where(probabilities >= row["threshold"], "scam", "normal")
+                answer = prediction_frame(frame, name, probabilities, row["threshold"])
                 predictions.append(answer)
     comparison = pd.DataFrame(rows.values())
     for name, frame in (("comparison.csv", comparison), ("test_predictions.csv", pd.concat(predictions))):
@@ -94,10 +105,13 @@ def evaluate(splits):
                               **{key: value for key, value in rows[NAME].items() if key.startswith("validation_")}}
     with atomic_output(config.REPORT.with_name("configurations.csv")) as pending:
         pd.concat([configurations, pd.DataFrame([ensemble_configuration])], ignore_index=True).to_csv(pending, index=False)
-    old_predictions = pd.read_csv(config.REPORT.with_name("test_predictions.csv"))
+    old_predictions = pd.read_csv(config.REPORT.with_name("test_predictions.csv"),
+                                  dtype={column: str for column in splits.test.columns}, keep_default_na=False)
     old_predictions = old_predictions[~old_predictions.model.eq(NAME)]
     with atomic_output(config.REPORT.with_name("test_predictions.csv")) as pending:
         pd.concat([old_predictions, predictions[-1]], ignore_index=True).to_csv(pending, index=False)
+    with atomic_output(config.REPORT.with_name("test_result.csv")) as pending:
+        pending.write_bytes(config.REPORT.with_name("test_predictions.csv").read_bytes())
     plot(comparison)
     print(comparison[["model", "threshold", "test_accuracy", "test_precision", "test_recall", "test_f1", "test_false_positives", "test_false_negatives"]].to_string(index=False))
 

@@ -9,7 +9,8 @@ import pandas as pd
 
 from . import config
 
-COLUMNS = ["id", "text_raw", "text_norm", "label", "group_id"]
+COLUMNS = ["id", "text_raw", "text_norm", "label", "scam_type", "source", "language",
+           "template_id", "group_id", "group_size", "weight", "lookalikes_found", "split"]
 
 @dataclass(frozen=True)
 class Splits:
@@ -46,6 +47,15 @@ def load_dataset(path=None):
 
 
 def validate_dataset(frame):
+    weights = pd.to_numeric(frame.weight, errors="coerce").to_numpy()
+    sizes = pd.to_numeric(frame.group_size, errors="coerce").to_numpy()
+    if not np.isfinite(weights).all() or (weights <= 0).any():
+        raise ValueError("Weights must be finite and positive.")
+    actual_sizes = frame.groupby("group_id").id.transform("size").to_numpy()
+    if not np.array_equal(sizes, actual_sizes) or not np.allclose(weights, 1 / sizes, rtol=1e-5):
+        raise ValueError("Group size or inverse-group weight mismatch.")
+    if not set(frame.lookalikes_found).issubset({"0", "1"}):
+        raise ValueError("Invalid lookalike indicator.")
     if frame.id.duplicated().any() or frame.text_norm.str.strip().eq("").any():
         raise ValueError("Duplicate IDs or empty normalized text.")
     if frame.groupby("text_norm").label.nunique().gt(1).any():
@@ -63,12 +73,12 @@ def split_dataset(frame):
     parts = []
     digest = hashlib.sha256(config.SPLIT_POLICY.encode())
     for name, key in (("train", "train"), ("validation", "val"), ("test", "test")):
-        part = frame.loc[frame.split.eq(name), COLUMNS].reset_index(drop=True)
+        part = frame.loc[frame.split.eq(name)].reset_index(drop=True)
         if part.label.value_counts().to_dict() != config.SPLIT_COUNTS[key]:
             raise ValueError(f"Unexpected class counts: {name}")
         reference = pd.read_csv(config.ROOT / "data/v2" / f"{name}.csv", dtype=str, keep_default_na=False)
         reference["label"] = reference.label.map({"0": "normal", "1": "scam"})
-        if not reference[COLUMNS].equals(part):
+        if not reference.equals(part):
             raise ValueError(f"Supplied split mismatch: {name}")
         parts.append(part)
         digest.update(part.to_csv(index=False, lineterminator="\n").encode())
@@ -94,3 +104,23 @@ def load_splits():
         if not saved.equals(part):
             raise ValueError(f"{name}.csv differs from the reproducible source split.")
     return expected
+
+
+def sample_weights(frame):
+    """Relative inverse-group weights, normalized for comparable optimization scale."""
+    values = pd.to_numeric(frame.weight).to_numpy(dtype=np.float32)
+    return values / values.mean()
+
+
+def prediction_frame(frame, model, scores, threshold):
+    """Keep every supplied field and explicit ground truth/prediction codes."""
+    result = frame.copy()
+    result["gt"] = binary_labels(frame)
+    result["gt_label"] = frame.label
+    result["model"] = model
+    result["score"] = scores
+    result["threshold"] = threshold
+    result["pred"] = (np.asarray(scores) >= threshold).astype(np.int64)
+    result["answer"] = np.where(result.pred.eq(1), "scam", "normal")
+    result["correct"] = result.pred.eq(result["gt"])
+    return result

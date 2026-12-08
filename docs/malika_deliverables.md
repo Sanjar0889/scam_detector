@@ -1,9 +1,9 @@
-# Current deliverables: v2 retraining
+# Current deliverables
 
-All five models are freshly initialized and trained using supplied v2 normalized strings and fixed train/validation/test assignments. Architecture search and threshold selection use train/validation only. Actual evidence is in results/architecture_experiments.csv, results/thresholds/ and results/ensemble/.
+All five models are initialized and trained on supplied normalized text with inverse-group-size sample weights. All 13 source columns are retained. Architecture search and threshold/main-model selection use validation; test is evaluated only after choices are frozen.
 
-The source has 3,000 rows, including 2,000 marked synthetic. Exact normalized duplicates and similarity groups cannot cross splits. Supplied row weights are metadata and are not used as sample weights; existing class weighting is retained. One mixed-label similarity group is allowed because exact normalized texts have consistent labels.
+Evidence: results/architecture_experiments.csv, results/thresholds/, results/ensemble/validation_search.csv, checkpoints/ensemble.json, results/column_usage.csv, results/dataset_audit.json, results/test_slices.csv, and results/report.docx.
 
-The v2 normalizer implementation is absent from the archive. Known raw messages resolve to supplied normalized strings; unseen input requires externally normalized v2 text.
+Prediction records include explicit gt and gt_label, predicted pred and answer, score, threshold and all supplied metadata. See docs/dataset_schema.md for field roles and leakage prevention.
 
-TF-IDF/logistic regression use scikit-learn; neural models use PyTorch. The sentence-state network is a project variant.
+TF-IDF/logistic regression use scikit-learn; neural models use PyTorch. The sentence-state network is a project variant. The supplier's v2 normalizer implementation is absent; unseen raw messages require external v2 normalization.

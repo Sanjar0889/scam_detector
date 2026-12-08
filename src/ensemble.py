@@ -1,4 +1,4 @@
-"""Frozen validation-selected soft-voting ensemble; original models are unchanged."""
+"""Frozen validation-selected soft-voting ensemble; all candidates are compared on validation."""
 import hashlib
 import json
 
@@ -46,5 +46,10 @@ def result_from_individuals(results, spec):
     score = float(combine(scores, spec))
     return {"model": NAME, "scam_probability": score, "threshold": spec["threshold"],
             "predicted_label": "scam" if score >= spec["threshold"] else "normal",
-            "role": "main" if spec["adopted"] else "experimental",
+            "role": "main" if config.FINAL_MODEL == NAME else "experimental",
             "component_scores": {name: scores[name] for name in MEMBERS}, "weights": spec["weights"]}
+
+
+def select_main_model(candidates):
+    """Frozen ordering: validation F1, fewer FP, higher recall, prefer a single model on ties."""
+    return max(candidates, key=lambda row: (row["f1"], -row["false_positives"], row["recall"], row["model"] != NAME))["model"]

@@ -14,11 +14,11 @@ def metrics(labels, probabilities, threshold):
         "precision": float(precision_score(labels, predicted, zero_division=0)),
         "recall": float(recall_score(labels, predicted, zero_division=0)),
         "f1": float(f1_score(labels, predicted, zero_division=0)),
-        "roc_auc": float(roc_auc_score(labels, probabilities)),
-        "pr_auc": float(average_precision_score(labels, probabilities)),
+        "roc_auc": float(roc_auc_score(labels, probabilities)) if len(np.unique(labels)) == 2 else float("nan"),
+        "pr_auc": float(average_precision_score(labels, probabilities)) if np.any(np.asarray(labels) == 1) else float("nan"),
         "true_negatives": int(tn), "false_positives": int(fp),
         "false_negatives": int(fn), "true_positives": int(tp),
-        "false_positive_rate": float(fp / (fp + tn)), "false_negative_rate": float(fn / (fn + tp)),
+        "false_positive_rate": float(fp / (fp + tn)) if fp + tn else float("nan"), "false_negative_rate": float(fn / (fn + tp)) if fn + tp else float("nan"),
     }
 
 

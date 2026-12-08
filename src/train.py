@@ -9,17 +9,17 @@ from torch import nn
 from tqdm import tqdm
 
 from . import config
-from .dataset import atomic_output, binary_labels
+from .dataset import atomic_output, binary_labels, sample_weights, prediction_frame
 from .evaluate import metrics, prefixed_metrics, select_threshold
 from .inference import BUNDLE_VERSION, bundle_path, load_bundle, runtime_device
 from .model import TextModel
 
 
-def _fit_logistic(model, train_features, train_labels, validation_features, validation_labels):
+def _fit_logistic(model, train_features, train_labels, validation_features, validation_labels, train_weights, validation_weights):
     best = None
     with tqdm(model.options["c_values"], desc="  Validation search", unit="candidate", leave=False, disable=None) as candidates:
         for c_value in candidates:
-            model.fit_logistic(train_features, train_labels, c_value, config.SEED)
+            model.fit_logistic(train_features, train_labels, c_value, config.SEED, sample_weight=train_weights)
             probabilities = model.probabilities(validation_features)
             threshold = select_threshold(validation_labels, probabilities)
             score = metrics(validation_labels, probabilities, threshold)["f1"]
@@ -32,30 +32,33 @@ def _fit_logistic(model, train_features, train_labels, validation_features, vali
 
 def _loss_epoch(model, loader, criterion, optimizer=None, *, show_batches=False):
     model.estimator.train(optimizer is not None)
-    total = 0.0
+    total, total_weight = 0.0, 0.0
     with (
         torch.set_grad_enabled(optimizer is not None),
         tqdm(loader, desc="    Training batches", unit="batch", leave=False,
              disable=None if show_batches else True) as batches,
     ):
-        for features, labels in batches:
+        for features, labels, weights in batches:
             if optimizer is not None:
                 optimizer.zero_grad(set_to_none=True)
-            loss = criterion(model.logits(features), labels.to(model.device))
+            weights = weights.to(model.device)
+            weighted_losses = criterion(model.logits(features), labels.to(model.device)) * weights
+            loss = weighted_losses.sum() / weights.sum()
             if optimizer is not None:
                 loss.backward()
                 nn.utils.clip_grad_norm_(model.estimator.parameters(), max_norm=5.0)
                 optimizer.step()
-            total += float(loss.detach()) * len(labels)
-    return total / len(loader.dataset)
+            total += float(weighted_losses.detach().sum())
+            total_weight += float(weights.sum())
+    return total / total_weight
 
 
-def _fit_neural(model, train_features, train_labels, validation_features, validation_labels):
+def _fit_neural(model, train_features, train_labels, validation_features, validation_labels, train_weights, validation_weights):
     options = model.options
-    train_loader = model.loader(train_features, train_labels, shuffle=True)
-    validation_loader = model.loader(validation_features, validation_labels)
-    positive_weight = (len(train_labels) - train_labels.sum()) / train_labels.sum()
-    criterion = nn.BCEWithLogitsLoss(pos_weight=torch.tensor([positive_weight], dtype=torch.float32, device=model.device))
+    train_loader = model.loader(train_features, train_labels, shuffle=True, weights=train_weights)
+    validation_loader = model.loader(validation_features, validation_labels, weights=validation_weights)
+    positive_weight = train_weights[train_labels == 0].sum() / train_weights[train_labels == 1].sum()
+    criterion = nn.BCEWithLogitsLoss(pos_weight=torch.tensor([positive_weight], dtype=torch.float32, device=model.device), reduction="none")
     optimizer = torch.optim.AdamW(
         model.estimator.parameters(), lr=options["learning_rate"], weight_decay=options["weight_decay"],
     )
@@ -91,11 +94,12 @@ def fit_model(name, options, splits, device):
     train_features, train_labels = model.features(splits.train["text_norm"]), binary_labels(splits.train)
     validation_features = model.features(splits.validation["text_norm"])
     validation_labels = binary_labels(splits.validation)
-    args = (model, train_features, train_labels, validation_features, validation_labels)
+    args = (model, train_features, train_labels, validation_features, validation_labels, sample_weights(splits.train), sample_weights(splits.validation))
     if model.neural:
         training = _fit_neural(*args)
     else:
         training = _fit_logistic(*args)
+    training["sample_weight_policy"] = "inverse_group_size_mean_normalized"
     training["training_time_seconds"] = perf_counter() - started
     validation = metrics(validation_labels, model.probabilities(validation_features), model.threshold)
     return model, training, validation
@@ -169,8 +173,9 @@ def train_all(splits, names=None):
             bundle = load_bundle(name)
             if bundle["data_fingerprint"] == splits.fingerprint:
                 search.extend(bundle["search"])
-    with atomic_output(config.REPORT.with_name("configurations.csv")) as pending:
-        pd.DataFrame(search).to_csv(pending, index=False)
+    for filename in ("configurations.csv", "architecture_experiments.csv"):
+        with atomic_output(config.REPORT.with_name(filename)) as pending:
+            pd.DataFrame(search).to_csv(pending, index=False)
 
 
 def evaluate_all(splits):
@@ -199,16 +204,13 @@ def evaluate_all(splits):
             scores = model.probabilities(model.features(frame.text_norm))
             row.update(prefixed_metrics(split_name, metrics(binary_labels(frame), scores, model.threshold)))
             if split_name == "test":
-                answers = frame[["id", "text_raw", "label"]].copy()
-                answers["model"] = name
-                answers["score"] = scores
-                answers["threshold"] = model.threshold
-                answers["answer"] = np.where(scores >= model.threshold, "scam", "normal")
+                answers = prediction_frame(frame, name, scores, model.threshold)
                 predictions.append(answers)
         rows.append(row)
     for path, frame in ((config.REPORT, pd.DataFrame(rows)),
                         (config.REPORT.with_name("configurations.csv"), pd.DataFrame(configurations)),
-                        (config.REPORT.with_name("test_predictions.csv"), pd.concat(predictions))):
+                        (config.REPORT.with_name("test_predictions.csv"), pd.concat(predictions)),
+                        (config.REPORT.with_name("test_result.csv"), pd.concat(predictions))):
         with atomic_output(path) as pending:
             frame.to_csv(pending, index=False)
     print(pd.DataFrame(rows)[["model", "validation_f1", "test_accuracy", "test_precision", "test_recall", "test_f1"]].to_string(index=False))

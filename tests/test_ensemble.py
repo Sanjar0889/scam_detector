@@ -7,7 +7,7 @@ import pandas as pd
 
 from src import config
 from src.dataset import load_splits, binary_labels
-from src.ensemble import MEMBERS, NAME, SPEC, combine, load_spec
+from src.ensemble import MEMBERS, NAME, SPEC, combine, load_spec, select_main_model
 from src.evaluate import metrics
 from src.inference import load_bundle, predict, runtime_device
 from src.model import TextModel
@@ -32,11 +32,21 @@ class EnsembleTests(unittest.TestCase):
             fn = int((~predicted & (labels == 1)).sum())
             self.assertEqual((tp, fp, fn), (row.true_positives, row.false_positives, row.false_negatives))
         feasible = search[(search.false_positives <= baseline["false_positives"]) & (search.recall >= baseline["recall"])]
-        best = max(feasible.to_dict("records"), key=lambda row: (row['f1'], -row['false_positives'], row['recall'], -abs(row['threshold']-.5), -abs(row['word_weight']-.5)))
+        best = max((feasible if len(feasible) else search).to_dict("records"), key=lambda row: (row['f1'], -row['false_positives'], row['recall'], -abs(row['threshold']-.5), -abs(row['word_weight']-.5)))
         self.assertAlmostEqual(best['word_weight'], spec['weights'][MEMBERS[0]])
         self.assertEqual(best['threshold'], spec['threshold'])
-        self.assertTrue(spec['adopted'])
-        self.assertEqual(config.FINAL_MODEL, NAME)
+        individual_candidates = []
+        for name in config.MODELS:
+            model = TextModel.from_bundle(load_bundle(name), device)
+            actual_validation = metrics(labels, model.probabilities(model.features(splits.validation.text_norm)), model.threshold)
+            individual_candidates.append({"model": name, **actual_validation})
+        eligible = (best['f1'] > baseline['f1'] and best['false_positives'] <= baseline['false_positives'] and best['recall'] >= baseline['recall'])
+        self.assertEqual(spec['eligible_against_mlp'], eligible)
+        if eligible:
+            individual_candidates.append({"model": NAME, **best})
+        self.assertEqual(config.FINAL_MODEL, select_main_model(individual_candidates))
+        self.assertEqual(config.FINAL_MODEL, select_main_model(spec['validation_model_candidates']))
+        self.assertEqual(spec['adopted'], config.FINAL_MODEL == NAME)
         scores = {name: model.probabilities(model.features(splits.test.text_norm)) for name, model in models.items()}
         actual = metrics(binary_labels(splits.test), combine(scores, spec), spec['threshold'])
         for path in (config.REPORT, config.REPORT.parent / 'ensemble/comparison.csv'):
@@ -54,7 +64,7 @@ class EnsembleTests(unittest.TestCase):
         spec = load_spec()
         expected = sum(spec['weights'][name] * rows[name]['scam_probability'] for name in MEMBERS)
         self.assertAlmostEqual(expected, ensemble['scam_probability'], places=12)
-        self.assertEqual(ensemble['role'], 'main')
+        self.assertEqual(ensemble['role'], 'main' if config.FINAL_MODEL == NAME else 'experimental')
         self.assertEqual(ensemble['component_scores'], {name: rows[name]['scam_probability'] for name in MEMBERS})
         self.assertEqual(ensemble['predicted_label'], 'scam' if expected >= spec['threshold'] else 'normal')
 

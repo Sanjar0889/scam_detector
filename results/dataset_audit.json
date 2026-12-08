@@ -1,0 +1,76 @@
+{
+  "rows": 3000,
+  "columns": [
+    "id",
+    "text_raw",
+    "text_norm",
+    "label",
+    "scam_type",
+    "source",
+    "language",
+    "template_id",
+    "group_id",
+    "group_size",
+    "weight",
+    "lookalikes_found",
+    "split"
+  ],
+  "data_fingerprint": "95c2d324998fdafab315f46c303e0fb36e6554651980224859d8427fd0c704eb",
+  "cross_split_groups": 0,
+  "cross_split_normalized_texts": 0,
+  "cross_split_template_ids": 0,
+  "template_note": "Diagnostic only: template IDs are not model features or extra grouping constraints.",
+  "sample_weight_policy": "Supplier inverse group size, normalized to mean 1 within each split",
+  "evaluation_policy": "Unweighted message-level metrics and validation threshold/model selection",
+  "splits": {
+    "train": {
+      "rows": 2100,
+      "groups": 441,
+      "source_counts": {
+        "synthetic": 1389,
+        "unknown": 711
+      },
+      "language_counts": {
+        "ru_cyrl": 872,
+        "uz_latn": 813,
+        "en": 276,
+        "ru_latn": 110,
+        "mixed_uz_ru": 28,
+        "unknown": 1
+      }
+    },
+    "validation": {
+      "rows": 450,
+      "groups": 246,
+      "source_counts": {
+        "synthetic": 280,
+        "unknown": 170
+      },
+      "language_counts": {
+        "uz_latn": 162,
+        "ru_cyrl": 158,
+        "mixed_uz_ru": 66,
+        "en": 42,
+        "ru_latn": 17,
+        "uz_cyrl": 3,
+        "unknown": 2
+      }
+    },
+    "test": {
+      "rows": 450,
+      "groups": 248,
+      "source_counts": {
+        "synthetic": 331,
+        "unknown": 119
+      },
+      "language_counts": {
+        "uz_latn": 187,
+        "ru_cyrl": 147,
+        "en": 99,
+        "ru_latn": 11,
+        "unknown": 5,
+        "mixed_uz_ru": 1
+      }
+    }
+  }
+}

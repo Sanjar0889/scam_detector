@@ -43,6 +43,11 @@ class FinalResultsTests(unittest.TestCase):
                 np.testing.assert_allclose(scores, exported.probabilities(exported.features(splits.test.text_norm)), atol=1e-7)
                 saved = predictions[predictions.model.eq(name)]
                 self.assertEqual(list(saved.id), list(splits.test.id))
+                np.testing.assert_array_equal(saved["gt"], binary_labels(splits.test))
+                np.testing.assert_array_equal(saved.gt_label, splits.test.label)
+                np.testing.assert_array_equal(saved.pred, (scores >= threshold).astype(int))
+                self.assertTrue(set(splits.test.columns).issubset(saved.columns))
+                np.testing.assert_array_equal(saved.correct, saved.pred.eq(saved["gt"]))
                 np.testing.assert_allclose(scores, saved.score, atol=1e-7)
                 self.assertTrue(saved.threshold.eq(threshold).all())
                 np.testing.assert_array_equal(saved.answer, np.where(scores >= threshold, "scam", "normal"))
@@ -60,6 +65,14 @@ class FinalResultsTests(unittest.TestCase):
                 for index, metric in enumerate(("accuracy", "precision", "recall", "f1"), 3):
                     self.assertEqual(cells[index], f"{comparison.loc[name, 'test_' + metric]:.1%}")
         self.assertEqual(comparison[comparison.role.eq("main")].index.tolist(), [config.FINAL_MODEL])
+        complete = pd.read_csv(config.REPORT.with_name("test_predictions.csv"), dtype=str, keep_default_na=False)
+        for name, part in complete.groupby("model", sort=False):
+            pd.testing.assert_frame_equal(part[list(splits.test.columns)].reset_index(drop=True), splits.test.reset_index(drop=True))
+        alias = pd.read_csv(config.REPORT.with_name("test_result.csv"), dtype={"id": str})
+        pd.testing.assert_frame_equal(alias, predictions)
+        for name, part in predictions.groupby("model"):
+            self.assertEqual(len(part), len(splits.test))
+            np.testing.assert_array_equal(part["gt"], binary_labels(splits.test))
 
 
 if __name__ == "__main__":
