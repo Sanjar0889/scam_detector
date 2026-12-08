@@ -115,15 +115,15 @@ def plot(frame):
     x = np.arange(len(frame))
     for i, metric in enumerate(("accuracy", "precision", "recall", "f1")):
         ax.bar(x + (i-1.5)*.2, frame[f"test_{metric}"], .2, label=metric.title())
-    ax.set(xticks=x, xticklabels=labels, ylim=(0, 1.1), ylabel="Test score", title="Two-model ensemble vs unchanged components")
+    ax.set(xticks=x, xticklabels=labels, ylim=(0, 1.1), ylabel="Test score", title="Ensemble vs freshly trained components")
     ax.legend(ncol=4)
     fig.tight_layout(); fig.savefig(OUTPUT / "metrics.png", dpi=160); plt.close(fig)
     fig, axes = plt.subplots(1, 3, figsize=(11, 4))
     for ax, row in zip(axes, frame.itertuples()):
         matrix = np.array([[row.test_true_negatives, row.test_false_positives], [row.test_false_negatives, row.test_true_positives]], dtype=int)
-        ax.imshow(matrix, cmap="Blues", vmin=0, vmax=100)
+        ax.imshow(matrix, cmap="Blues", vmin=0, vmax=int(matrix.sum()))
         for (y, x), value in np.ndenumerate(matrix):
-            ax.text(x, y, str(value), ha="center", va="center", color="white" if value > 50 else "black")
+            ax.text(x, y, str(value), ha="center", va="center", color="white" if value > matrix.sum() / 2 else "black")
         ax.set(xticks=[0,1], yticks=[0,1], xticklabels=["Normal","Scam"], yticklabels=["Normal","Scam"],
                xlabel="Predicted", ylabel="Actual", title=f"{row.model}\nt={row.threshold:.2f}")
     fig.tight_layout(); fig.savefig(OUTPUT / "confusion_matrices.png", dpi=160); plt.close(fig)

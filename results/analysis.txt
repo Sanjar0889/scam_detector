@@ -1,8 +1,8 @@
 Final model: Word + Char Ensemble. Other models are baselines or experimental candidates.
 Individual thresholds: validation F1/Recall. Ensemble: validation F1 subject to no more FP/no lost recall versus MLP.
-Word TF-IDF + LR: threshold=0.60, test Accuracy=0.850, Precision=0.903, Recall=0.700, F1=0.789; FP=3, FN=12.
-Char TF-IDF + LR: threshold=0.50, test Accuracy=0.800, Precision=0.692, Recall=0.900, F1=0.783; FP=16, FN=4.
-Char TF-IDF + MLP: threshold=0.50, test Accuracy=0.900, Precision=0.812, Recall=0.975, F1=0.886; FP=9, FN=1.
-Character CNN: threshold=0.40, test Accuracy=0.600, Precision=0.500, Recall=0.825, F1=0.623; FP=33, FN=7.
-Sentence-State LSTM: threshold=0.30, test Accuracy=0.890, Precision=0.872, Recall=0.850, F1=0.861; FP=5, FN=6.
-Word + Char Ensemble: threshold=0.54, test Accuracy=0.960, Precision=0.909, Recall=1.000, F1=0.952; FP=4, FN=0.
+Word TF-IDF + LR: threshold=0.60, test Accuracy=0.956, Precision=0.960, Recall=0.928, F1=0.944; FP=7, FN=13.
+Char TF-IDF + LR: threshold=0.60, test Accuracy=0.949, Precision=0.964, Recall=0.906, F1=0.934; FP=6, FN=17.
+Char TF-IDF + MLP: threshold=0.70, test Accuracy=0.927, Precision=0.957, Recall=0.856, F1=0.903; FP=7, FN=26.
+Character CNN: threshold=0.50, test Accuracy=0.940, Precision=0.932, Recall=0.917, F1=0.924; FP=12, FN=15.
+Sentence-State LSTM: threshold=0.30, test Accuracy=0.920, Precision=0.875, Recall=0.933, F1=0.903; FP=24, FN=12.
+Word + Char Ensemble: threshold=0.62, test Accuracy=0.953, Precision=0.960, Recall=0.922, F1=0.941; FP=7, FN=14.

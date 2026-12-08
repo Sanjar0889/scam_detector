@@ -8,7 +8,6 @@ import torch
 
 from . import config
 from .model import TextModel
-from .preprocessing import normalize
 
 BUNDLE_VERSION = 2
 
@@ -68,10 +67,17 @@ def export_checkpoints():
         print(f"Exported {output}")
 
 
-def predict(text, root=config.MODEL_DIR):
+def predict(text, root=config.MODEL_DIR, *, normalized=False):
     """Return results for every available model saved in the local artifact directory."""
-    normalized = normalize(text)
-    if not normalized:
+    if normalized:
+        normalized_text = text.strip()
+    else:
+        from .dataset import load_dataset
+        matches = load_dataset().loc[lambda f: f.text_raw.eq(text), "text_norm"].unique()
+        if len(matches) != 1:
+            raise ValueError("V2 normalizer source was not supplied. Pass v2-normalized text with --normalized (Python: normalized=True).")
+        normalized_text = str(matches[0])
+    if not normalized_text:
         raise ValueError("Enter a non-empty message.")
     device = runtime_device()
     results = []
@@ -79,7 +85,7 @@ def predict(text, root=config.MODEL_DIR):
         if not bundle_path(name, root).is_file():
             continue
         model = TextModel.from_bundle(load_bundle(name, root), device)
-        features = model.features([normalized])
+        features = model.features([normalized_text])
         score = float(model.probabilities(features)[0])
         result = {
             "model": name, "scam_probability": score,

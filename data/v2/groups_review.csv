@@ -1,0 +1,432 @@
+﻿group_id,size,reasons,max_cosine,row_indexes,example_norm
+g00023,57,exact_v2+near_dup+skeleton+template_id,1.0,23 27 273 297 352 436 489 506 520 543 574 582 602 611 645 696 709 757 799 800,"tolov: payme edin qr, uz, <DATE> <TIME> ,karta <CARD> . miqdor: <NUM> uzs qoldiq: <NUM> uzs"
+g00055,56,exact_v2+near_dup+skeleton+template_id,1.0,56 210 231 255 263 277 279 281 293 296 312 314 338 354 364 367 409 495 643 677,siz qongiroq qilmoqchi bolgan raqam/nabrannyi ranee nomer <phone number> hozir mavjud/dostupen dlya zvonka.
+g00015,49,exact_v2+near_dup+skeleton+template_id,1.0,15 266 286 304 326 390 481 485 497 518 544 652 734 788 823 906 908 926 1006 1009,your visa card ending in <NUM> was charged $ <NUM> at spotify. available balance: $ <NUM> .
+g00127,38,exact_v2+near_dup+skeleton+template_id,1.0,133 272 274 278 280 328 351 356 366 460 494 540 552 554 579 587 650 656 691 697,balans popolnen na <NUM> sumov. balans: <NUM> sumov.
+g00042,34,exact_v2+near_dup+skeleton+template_id,1.0,43 128 193 196 197 260 292 309 324 376 421 451 454 503 576 648 867 898 1176 1263,your chatgpt verification code is: <NUM>
+g00224,34,exact_v2+near_dup+skeleton+template_id,1.0,257 319 341 413 433 478 527 589 651 658 812 863 897 971 1146 1217 1320 1375 1514 1657,ipak yoli bank: karta <CARD> hisobiga <NUM> uzs kirim qilindi. qoldiq: <NUM> uzs.
+g00080,22,exact_v2+near_dup+skeleton+template_id,1.0,81 224 487 524 570 660 730 1363 1427 1524 1690 1856 1883 2299 2335 2475 2563 2620 2707 2782,the code to disable or move your steam authenticator is: <NUM>
+g00069,21,exact_v2+near_dup+skeleton+template_id,1.0,70 206 330 381 419 426 456 558 1026 1235 1316 1339 1561 1672 1968 2041 2185 2193 2521 2737,<NUM> is your verification code for telegram.
+g00079,20,exact_v2+near_dup+skeleton+template_id,1.0,80 308 347 560 654 881 943 958 1447 1522 1550 1699 1736 2205 2380 2522 2713 2796 2902 2953,tap to reset your instagram password: <URL>
+g00130,20,exact_v2+near_dup+skeleton+template_id,1.0,136 414 772 923 1000 1022 1418 1429 1462 1574 1627 1644 1704 1990 2419 2535 2536 2575 2839 2882,<#> proverka dlya vxoda v sistemu urbandrive kod: <NUM> <HASH>
+g00199,20,exact_v2+near_dup+skeleton+template_id,1.0,222 236 237 285 294 435 610 1097 1285 1345 1378 1525 1870 2180 2244 2395 2583 2592 2730 2766,"karta <CARD> . xarid/pokupka ""amazon prime> <NUM> "", - <NUM> , usd, "" <DATE> <TIME> "". dostupno: <NUM> , usd."
+g00211,20,exact_v2+near_dup+skeleton+template_id,1.0,242 282 400 447 671 780 785 804 891 900 928 1166 1200 1530 2369 2465 2562 2649 2807 2818,payme: oplata uslug svyazi + <PHONE> na summu <NUM> sum vipolnena uspeshno. chek v prilojenii.
+g00058,19,exact_v2+near_dup+skeleton+template_id,1.0,59 215 344 573 627 639 653 711 722 740 1313 1505 1633 1680 1813 2005 2312 2325 2432,vash zakaz nomer <NUM> ojidaet v punkte vidachi. pri poluchenii zakaza nazovite sleduyushiy kod: <NUM> . punkt vidachi u
+g00088,19,exact_v2+near_dup+skeleton+template_id,1.0,89 1119 1240 1371 1417 1595 1617 1700 1937 1970 2255 2408 2487 2543 2617 2631 2634 2664 2717,your discord security code is: <NUM> <HASH>
+g00230,19,exact_v2+near_dup+skeleton+template_id,1.0,269 287 408 412 458 565 695 726 733 774 871 990 1374 1584 1600 2172 2374 2393 2533,"privet, podderji druga v golosovanii za luchshiy startap uzbekistana! najmi ""golosovat"" za nomer <NUM> : <URL>"
+g00244,19,exact_v2+near_dup+skeleton+template_id,1.0,315 380 484 581 914 1065 1163 1191 1231 1433 1440 1508 2251 2259 2294 2806 2846 2863 2921,<CODE> raqamli buyurtmangiz tujjor expressning chilonzor filialiga yetib keldi. tel: <PHONE>
+g00032,18,exact_v2+near_dup+skeleton+template_id,1.0,33 208 270 551 737 738 805 884 894 921 999 1428 1707 2333 2355 2540 2749 2993,ariza yuborildi: <NUM> . zayavlenie otpravleno: <NUM> . batafsil: <URL>
+g00364,17,exact_v2+near_dup+skeleton+template_id,1.0,1037 1203 1306 1479 1529 1548 1618 1637 1757 1911 1979 2232 2545 2743 2772 2837 2916,"hamkorbank: bankomatdan naqd pul yechildi - <NUM> uzs, karta <CARD> . qoldiq: <NUM> uzs."
+g00006,16,exact_v2+near_dup+skeleton+template_id,1.0,6 666 801 1054 1118 1338 1831 1834 2034 2100 2158 2323 2612 2653 2677 2957,telegram code: <NUM> . you can also tap on this link to log in: <URL>
+g00206,16,exact_v2+near_dup+skeleton+template_id,1.0,232 234 335 473 667 751 786 846 920 975 980 1359 1454 2098 2168 2658,uzum market <NUM> yoshda! har bir mijozga <NUM> som sovga vaucheri berilmoqda. tekshirish: <URL>
+g00595,16,exact_v2+near_dup+skeleton+template_id,1.0,1511 1538 1835 1894 2023 2141 2236 2266 2302 2403 2497 2684 2790 2822 2925 2936,<NUM> is your telegram code. dont share it with anyone.
+g00203,15,exact_v2+near_dup+skeleton+template_id,1.0,228 525 528 535 562 605 629 741 782 833 834 838 844 883 940,uzcard xavfsizlik: <CARD> kartangizdan <NUM> som yechishga urinish aniqlandi. bekor qilish: <URL>
+g00349,15,exact_v2+near_dup+skeleton+template_id,1.0,1018 1043 1173 1267 1404 1520 1993 2092 2111 2126 2152 2310 2356 2464 2557,your uzum bank card ending in <NUM> has been topped up with <NUM> uzs. balance: <NUM> uzs.
+g00061,14,exact_v2+near_dup+skeleton+template_id,1.0,62 93 188 466 566 640 736 802 1056 1239 1923 2288 2387 2785,do not share the code with anyone. you are performing the operation money transfer in the uzum bank application. code: <
+g00192,14,exact_v2+near_dup+skeleton+template_id,1.0,212 317 337 343 970 1698 1732 2015 2088 2342 2519 2697 2871 2913,"jarimani <NUM> raqamiga sms yuborish orqali tekshiring: ""davlat raqami"" oraliq ""texpasport raqami"". misol: <CODE> <CODE>"
+g00269,14,exact_v2+near_dup+skeleton+template_id,1.0,416 420 817 869 907 978 987 1100 2336 2398 2602 2753 2894 2908,uzcard: tolovni tasdiqlash kodi <NUM> . kodni begona shaxslarga bermang!
+g00273,14,exact_v2+near_dup+skeleton+template_id,1.0,434 465 586 606 698 713 729 755 860 919 982 1204 2642 2704,kapitalbank: p2p perevod + <NUM> uzs na kartu <CARD> . dostupno: <NUM> uzs.
+g00570,14,exact_v2+near_dup+skeleton+template_id,1.0,1456 1632 1654 1664 1853 2080 2188 2311 2384 2422 2500 2705 2792 2844,"universal bank: vasha zayavka na kredit <NUM> sum odobrena. esli vi ne podavali zayavku, otmenite po ssilke: <URL>"
+g00005,13,exact_v2+near_dup+skeleton+template_id,1.0,5 583 669 1096 1108 1503 1512 1854 2033 2135 2247 2722 2804,<URL> : vash kod podtverjdeniya: <NUM>
+g00008,13,exact_v2+near_dup+skeleton+template_id,1.0,8 372 449 714 763 1055 1150 1855 1897 2224 2261 2396 2758,uzpost: sizning nomingizga xalqaro jonatma keldi (trek: <CODE> ). yaqin pochta bolimiga murojaat qiling.
+g00190,13,exact_v2+near_dup+skeleton+template_id,1.0,209 727 836 1099 1455 1658 1836 2472 2594 2723 2735 2854 2934,evos telegram boti uchun tasdiqlash kodi - <NUM> . boshqalar bilan ulashmang.
+g00197,13,exact_v2+near_dup+skeleton+template_id,1.0,220 676 813 998 1137 1502 1639 2058 2201 2239 2405 2605 2754,bellissimo pizza: tasdiqlash kodi: <NUM> . kodni hech kimga aytmang.
+g00217,13,exact_v2+near_dup+skeleton+template_id,1.0,249 439 725 753 822 949 1024 1112 1259 1628 1956 2699 2742,hamkorbank: kartangizga <NUM> som xato otkazma kelib tushdi. qaytarish tasdigi uchun oting: <URL>
+g00262,13,exact_v2+near_dup+skeleton+template_id,1.0,387 437 529 679 841 850 878 989 997 1091 1333 2160 2438,bonus <NUM> sum za registratsiyu na novoy kriptobirje! vivod na lyubuyu kartu uzbekistana bez verifikatsii: <URL>
+g00286,13,exact_v2+near_dup+skeleton+template_id,1.0,474 507 522 621 746 754 939 1393 1645 2150 2456 2496 2857,izvestniy bloger iz tashkenta darit po <NUM> sum kajdomu podpischiku pryamo seychas! uspey zabrat: <URL>
+g00357,13,exact_v2+near_dup+skeleton+template_id,1.0,1029 1236 1350 1387 1586 1611 1881 1991 2125 2147 2286 2886 2964,"payme: hisobingizdan <NUM> som yechishga urinish aniqlandi. agar bu siz bolmasangiz, bekor qiling: <URL>"
+g00376,13,exact_v2+near_dup+skeleton+template_id,1.0,1051 1066 1178 1389 1430 1760 1998 2017 2207 2415 2440 2956 2973,"hamkorbank: snyatie nalichnix v bankomate - <NUM> uzs, karta <CARD> . ostatok: <NUM> uzs."
+g00016,12,exact_v2+near_dup+skeleton+template_id,1.0,16 427 625 861 957 1693 1809 1822 1901 2096 2234 2718,"tbc bank: popolnenie scheta na <NUM> uzs cherez bankomat. spasibo, chto vy s nami!"
+g00188,12,exact_v2+near_dup+skeleton+template_id,1.0,205 368 441 548 569 613 630 668 688 762 831 874,agrobank: karta <CARD> orqali kommunal tolov - <NUM> uzs muvaffaqiyatli amalga oshirildi.
+g00152,11,exact_v1+exact_v2+near_dup+skeleton+template_id,1.0,160 192 1299 1449 1571 1659 1848 1961 2556 2655 2701,besprotsentnie perevodi do <NUM> mln sumov! registriruytes v hambi i perevodite sredstva s pervogo dnya bez komissii! sk
+g00184,11,exact_v2+near_dup+skeleton+template_id,1.0,200 865 889 1122 1189 1255 1321 1368 1888 2301 2856,tsentralniy bank ruz: v svyazi s obnovleniem sistemi uzcard/humo vsem derjatelyam kart neobxodimo proyti pereregistratsi
+g00209,11,exact_v2+near_dup+skeleton+template_id,1.0,239 339 355 385 519 585 717 750 811 946 979,"nabor v zakrituyu gruppu po p2p-arbitraju kriptovalyut! stabilniy profit ot <NUM> sum v den, obuchaem s nulya besplatno:"
+g00227,11,exact_v2+near_dup+skeleton+template_id,1.0,265 382 448 499 681 685 703 749 864 901 960,"tbc bank uz: vasha zayavka na onlayn-kredit <NUM> sum odobrena. esli vi ne podavali zayavku, otmenite po ssilke: <URL>"
+g00019,10,exact_v2+near_dup+skeleton+template_id,1.0,19 375 692 728 842 880 1523 1716 1851 2337,v svyazi s ojidayemimi dojdyami <DATE> po gornim i predgornim rayonam tashkentskoy oblasti obyavleno seleopasno.
+g00097,10,exact_v2+near_dup+skeleton+template_id,1.0,100 490 575 642 905 968 1073 1453 2793 2794,use <NUM> as microsoft account security code. go passwordless with microsoft authenticator <URL>
+g00222,10,exact_v2+near_dup+skeleton+template_id,1.0,254 261 479 521 644 699 781 789 820 903,toshkent shahar hokimligi: aholini qollab-quvvatlash aksiyasi doirasida <NUM> som vaucher yutib oldingiz: <URL>
+g00243,10,exact_v2+near_dup+skeleton+template_id,1.0,313 361 453 600 689 1560 1773 1783 2196 2573,tabriklaymiz! siz <URL> yubiley oyinida <NUM> som pul yutugi egasi boldingiz! sovrinni olish: <URL>
+g00257,10,exact_v2+near_dup+skeleton+template_id,1.0,371 401 428 756 779 845 912 934 966 984,"uzum bank: snyatie nalichnyx atm - <NUM> uzs, karta <CARD> . ostatok: <NUM> uzs."
+g00281,10,exact_v2+near_dup+skeleton+template_id,1.0,463 486 704 790 1075 1080 1301 1995 2142 2402,"dodo pizza: zakaz nomer <NUM> prinyat! gotovim vashu pitstsu, dostavim v techenie <NUM> minut. status v prilojenii <URL>"
+g00339,10,exact_v2+near_dup+skeleton+template_id,1.0,1003 1015 1425 1545 1610 1668 1847 1960 2476 2904,yandex go: kirish uchun tasdiqlash kodi: <NUM> .
+g00348,10,exact_v2+near_dup+skeleton+template_id,1.0,1016 1293 1493 1589 1741 1810 1838 2115 2693 2996,"skuchno? muzikalnie novinki, svejie anekdoti i chat znakomstv. zvonite na <NUM> . stoimost odnoy uslugi - <NUM> sumov v "
+g00430,10,exact_v2+near_dup+skeleton+template_id,1.0,1144 1151 1234 1527 1605 1724 1746 1756 1930 2412,mediapark aksiyasi: telefon raqamingiz <NUM> somlik sertifikat golibi boldi! olish uchun bosing: <URL>
+g00437,10,exact_v2+near_dup+skeleton+template_id,1.0,1164 1174 1325 1590 1743 2417 2578 2644 2691 2912,your mastercard card ending in <NUM> was charged $ <NUM> at github. available balance: $ <NUM> .
+g00630,10,exact_v2+near_dup+skeleton+template_id,1.0,1625 1830 2121 2134 2175 2645 2680 2726 2789 2963,podarok ot click! proydite opros iz <NUM> voprosov i poluchite <NUM> sum na kartu mgnovenno: <URL>
+g00052,9,exact_v2+near_dup+skeleton+template_id,1.0,53 264 541 580 633 637 1468 2226 2842,vash kod <NUM> dlya vhoda v lk. nikomu ego ne govorite! wildberries.
+g00201,9,exact_v2+near_dup+skeleton+template_id,1.0,225 302 480 537 547 561 616 773 775,<URL> xabarnoma: sizga <NUM> -yil uchun <NUM> som soliq keshbeki hisoblandi. <NUM> soat ichida yechib oling: <URL>
+g00259,9,exact_v2+near_dup+skeleton+template_id,1.0,374 405 422 720 875 948 1298 2550 2696,"hududiy elektr tarmoqlari: hurmatli istemolchi, elektr energiyasi uchun qarzdorlik yuzaga kelmasligi uchun tolovni oz va"
+g00261,9,exact_v2+near_dup+skeleton+template_id,1.0,384 514 631 715 1192 1692 2002 2198 2313,privet! eto ti na etix fotkax so vcherashnego vechera?? posmotri srochno: <URL>
+g00301,9,exact_v2+near_dup+skeleton+template_id,1.0,592 1138 1252 1275 1564 1719 2059 2509 2648,napominaem o zapisi na to avtomobilya zavtra v <TIME> v servisnom tsentre. tel: <PHONE> .
+g00351,9,exact_v2+near_dup+skeleton+template_id,1.0,1020 1060 1149 1604 1702 1814 1958 2673 2917,your order # <NUM> from ozon has been shipped. track it in the app.
+g00365,9,exact_v2+near_dup+skeleton+template_id,1.0,1038 1077 1161 1439 1619 2024 2079 2327 2532,"zvonite na <NUM> dlya golosovogo chata, znakomstva s novimi druzyami i muzikalnogo servisa! stoimost uslugi - <NUM> sumo"
+g00468,9,exact_v2+near_dup+skeleton+template_id,1.0,1219 1466 1612 1695 1972 1974 2447 2492 2861,"sizga oldindan tasdiqlangan <NUM> som kredit! bir kunda, garovsiz. ariza: <URL>"
+g00518,9,exact_v2+near_dup+skeleton+template_id,1.0,1319 1737 1850 2494 2568 2906 2910 2967 2983,"arenduem bankovskie karti uzcard i humo! platim <NUM> sum v nedelyu, vsyo legalno: <USER>"
+g00657,9,exact_v2+near_dup+skeleton+template_id,1.0,1710 1712 1852 2016 2162 2410 2584 2694 2909,vnimanie! po vashey karte <CARD> obnarujena podozritelnaya operatsiya na <NUM> sum. otmena: <URL>
+g00007,8,exact_v2+near_dup+skeleton+template_id,1.0,7 246 379 603 1242 1691 2542 2876,humo: karta <CARD> ni ulash uchun tasdiqlash kodi: <NUM> . kodni hech kimga aytmang.
+g00011,8,exact_v2+near_dup+skeleton+template_id,1.0,11 1194 1861 1873 1984 2012 2204 2940,pozdravlyaem! vi viigrali v loteree green card & denejniy priz <NUM> $. oplatite gosposhlinu <NUM> sum dlya polucheniya.
+g00030,8,exact_v2+near_dup+skeleton+template_id,1.0,31 202 218 391 392 550 553 872,tolash uchun invoys: <NUM> . invoys na oplatu: <NUM> . batafsil: <URL>
+g00043,8,exact_v2+near_dup+skeleton+template_id,1.0,44 431 555 854 1061 1323 2155 2308,g- <NUM> is your google verification code. dont share your code with anyone.
+g00071,8,exact_v2+near_dup+skeleton+template_id,1.0,72 1113 1172 1470 1476 2246 2709 2952,yangi dostlar va zavqli suhbatlar! qiziqarli tanishuvlar uchun <NUM> raqamiga qongiroq qiling! bir kunlik obuna narxi - 
+g00106,8,exact_v1+exact_v2+near_dup+skeleton+template_id,1.0,109 111 183 1287 1377 1395 1549 2667,uchastvuyte v oprose o potrebitelskix nastroeniyax v uzbekistane. vashe mnenie vajno dlya nas! <URL> . <HASH>
+g00143,8,exact_v2+near_dup+skeleton+template_id,1.0,150 227 327 539 1059 1155 2322 2443,ne soobshayte nikomu kod dlya uzum market: <NUM> . @ <URL> # <NUM>
+g00172,8,exact_v2+near_dup+skeleton+template_id,1.0,182 240 835 1214 1230 1322 1926 2498,vi sbrasivaete parol ne peredavayte kod <NUM>
+g00200,8,exact_v2+near_dup+skeleton+template_id,1.0,223 288 395 445 694 700 1785 2107,vi viigrali <NUM> $ v mejdunarodnom rozigrishe telegram premium! dlya vivoda sredstv oplatite konvertatsiyu <NUM> sum: <
+g00204,8,exact_v2+near_dup+skeleton+template_id,1.0,229 378 394 578 758 767 877 895,ipak yoli mobile: hisobingizdan <NUM> som otkazma tasdiqlanishini kutmoqda. rad etish: <URL>
+g00228,8,exact_v2+near_dup+skeleton+template_id,1.0,267 332 359 468 710 792 859 964,nalogoviy komitet ruz: u vas imeetsya nepogashennaya zadoljennost po nalogu na imushestvo. vo izbejanie zapreta na viezd
+g00248,8,exact_v2+near_dup+skeleton+template_id,1.0,342 386 571 601 678 702 777 1169,investitsionniy proekt pri podderjke neftegazovoy otrasli uzbekistana! vloji <NUM> sum i poluchay ot <NUM> sum v nedelyu
+g00260,8,exact_v2+near_dup+skeleton+template_id,1.0,377 388 425 504 549 739 784 935,mahalla jamgarmasi: oilaviy subsidiya dasturi doirasida sizga <NUM> som ajratildi. ariza tasdiqlash: <URL>
+g00264,8,exact_v2+near_dup+skeleton+template_id,1.0,399 423 512 568 659 706 724 771,"pokupaem/arenduem bankovskie karti uzcard i humo dlya protsessinga! platim <NUM> sum kajduyu nedelyu, vse legalno: <USER"
+g00316,8,exact_v2+near_dup+skeleton+template_id,1.0,769 1238 1394 1507 2087 2143 2285 2357,kapitalbank ilovasida keshbek! hamkor dokonlarda xarid qiling va <NUM> % gacha keshbek oling. batafsil: <URL>
+g00352,8,exact_v2+near_dup+skeleton+template_id,1.0,1021 1206 1284 1513 1641 1676 1875 2441,"zakaz <NUM> - <NUM> priexal i jdyot vas v punkte vidachi po adresu: g. tashkent, mirabadskiy r-n, ul. fidokor, <NUM>"
+g00443,8,exact_v2+near_dup+skeleton+template_id,1.0,1180 1685 2030 2070 2110 2124 2695 2901,davlat xizmatlari agentligi: haydovchilik guvohnomangiz muddati tugamoqda. onlayn almashtirish: <URL>
+g00474,8,exact_v2+near_dup+skeleton+template_id,1.0,1232 1314 1744 1803 2072 2219 2588 2601,"srochno nabor na skladi amazon v evrope! projivanie i bilet za schyot kompanii, oplatit nujno tolko straxovku <NUM> sum:"
+g00492,8,exact_v2+near_dup+skeleton+template_id,1.0,1266 1276 1448 2056 2137 2263 2428 2727,hududiy elektr tarmoqlari: <NUM> -fevral kuni uchtepa tumanida profilaktika ishlari sababli elektr uzilishi boladi. uzr 
+g00588,8,template_id,0.0,1489 1497 1669 1967 2031 2361 2703 2762,"karta <CARD> . xarid/pokupka ""max way"", - <NUM> , uzs, "" <DATE> <TIME> "". dostupno: <NUM> , uzs."
+g00656,8,exact_v2+near_dup+skeleton+template_id,1.0,1709 1909 2332 2381 2619 2625 2652 2747,"emaktab: hurmatli ota-ona, <NUM> -dekabr kuni soat <TIME> da ota-onalar yigilishi boladi."
+g00009,7,exact_v2+near_dup+skeleton+template_id,1.0,9 262 276 291 783 853 890,"uzum tezkor: kurer podezhaet k vashemu domu. pozhaluysta, budte na svyazi po nomeru <PHONE> ."
+g00119,7,exact_v2+near_dup+skeleton+template_id,1.0,124 238 360 467 655 913 985,<#> kapitalbank nikomu ne peredavayte kod! osteregaytes moshennikov. dlya perevoda vvedite kod podtverjdeniya: <NUM> . <
+g00186,7,exact_v2+near_dup+skeleton+template_id,1.0,203 219 418 516 526 533 618,uvedomlenie ot bpi (mib): na vashe imushestvo nalojen arest po delu nomer <NUM> . skachayte kopiyu postanovleniya: <URL>
+g00196,7,exact_v2+near_dup+skeleton+template_id,1.0,217 623 657 847 849 953 972,sqb mobile: obnarujen nesanktsionirovanniy vxod v lichniy kabinet. srochno smenite parol i podtverdite kartu: <URL>
+g00223,7,exact_v2+near_dup+skeleton+template_id,1.0,256 513 536 819 1381 1776 1906,<URL> : vash proverochniy kod: <NUM> . nikomu ego ne peredavayte.
+g00231,7,exact_v2+near_dup+skeleton+template_id,1.0,275 323 415 429 684 807 1880,hududgaztaminot: tabiiy gaz hisoblagich korsatkichlari avtomatik tarzda qabul qilindi. joriy balans: + <NUM> som.
+g00241,7,exact_v2+near_dup+skeleton+template_id,1.0,310 396 542 649 981 994 2659,"video s kameri nablyudeniya u tvoego podezda, posmotri kto tam xodil nochyu: <URL>"
+g00288,7,exact_v2+near_dup+skeleton+template_id,1.0,482 680 857 931 976 986 996,beeline <NUM> gb bepul internet aksiyasi! maxsus ilovani ornating va <NUM> kunga <NUM> gb oling: <URL>
+g00319,7,exact_v2+near_dup+skeleton+template_id,1.0,793 938 969 1655 1882 1890 2184,express24: buyurtmangiz # <NUM> tayyorlanmoqda. kuryer tayinlangandan song sizga xabar beramiz.
+g00327,7,exact_v2+near_dup+skeleton+template_id,1.0,896 1218 1278 1365 1406 2279 2341,"ovozli chatga kiring, yangi dostlar orttiring! <NUM> raqamiga qongiroq qiling! kunlik tolov <NUM> som. ochirish: <USSD> "
+g00346,7,exact_v2+near_dup+skeleton+template_id,1.0,1013 1274 1346 1521 1860 2330 2610,tolko <NUM> den! havas: bolee <NUM> tovarov po skidkam do <NUM> %. kolichestvo ogranicheno! <URL>
+g00353,7,exact_v2+near_dup+skeleton+template_id,1.0,1023 1367 1723 2055 2105 2174 2805,"xotite zarabotat na stavkax? privatniy kanal s proxodnimi prognozami, stavka <NUM> sum prinosit <NUM> sum: <USER>"
+g00386,7,exact_v2+near_dup+skeleton+template_id,1.0,1069 1177 1407 1599 2117 2316 2449,hisobingiz <NUM> somga toldirildi. balans: <NUM> som. rahmat!
+g00387,7,exact_v2+near_dup+skeleton+template_id,1.0,1070 1195 1437 1895 2165 2427 2995,eslatma: bugun soat <TIME> da avtomobilingiz texnik xizmat korsatishga yozilgan. tel: <PHONE> .
+g00398,7,exact_v2+near_dup+skeleton+template_id,1.0,1087 1279 1640 2077 2114 2214 2980,instagram: vash akkaunt budet udalyon za narushenie pravil v techenie <NUM> chasov. podat apellyatsiyu: <URL>
+g00410,7,exact_v2+near_dup+skeleton+template_id,1.0,1109 1663 1739 1951 1962 2382 2989,"assalomu alaykum, uzum kuryeri. eshik oldidaman, telefonga kelgan <NUM> xonali kodni ayting."
+g00415,7,exact_v2+near_dup+skeleton+template_id,1.0,1116 1383 1541 1616 2052 2231 2955,xududgaz: obnarujena pereplata za gaz <NUM> sum. vernut na kartu uzcard/humo: <URL>
+g00422,7,exact_v2+near_dup+skeleton+template_id,1.0,1130 1312 1401 1426 1539 1823 2622,octobank bezopasnost: srok deystviya vashey karti istekaet. besplatnoe prodlenie onlayn: <URL>
+g00427,7,exact_v2+near_dup+skeleton+template_id,1.0,1136 1566 2144 2252 2406 2685 2816,your package is out for delivery today. delivered by uzpost. tel: <PHONE>
+g00498,7,exact_v2+near_dup+skeleton+template_id,1.0,1282 1491 2048 2376 2729 2738 2763,"olx dostavka: pokupatel oplatil tovar na summu <NUM> sum. chtobi poluchit dengi na kartu, pereydite: <URL>"
+g00510,7,near_dup+template_id,0.9082,1305 1486 1533 2512 2746 2850 2930,havas: har kuni arzon narxlar va yangi mahsulotlar sizni kutmoqda. <DATE> muddatli tolov mavjud. manzil: <URL>
+g00521,7,near_dup+template_id,0.9095,1327 1484 1986 2146 2229 2514 2776,"click: zafiksirovana popitka spisaniya <NUM> sum s vashey karti. esli eto ne vi, otmenite operatsiyu: <URL>"
+g00531,7,exact_v2+near_dup+skeleton+template_id,1.0,1351 1450 1787 1966 2282 2825 2984,yoshlar agentligi: <NUM> som miqdorida startap granti ajratildi. ariza: <URL>
+g00563,7,exact_v2+near_dup+skeleton+template_id,1.0,1432 1717 1824 1867 2377 2834 2870,slujba ispolneniya: po vashemu imeni zadoljennost <NUM> sum. vo izbejanie zapreta na viezd oplatite: <URL>
+g00028,6,exact_v2+near_dup+skeleton+template_id,1.0,29 271 744 862 2820 2828,vi sovershaete platej. ne soobshayte kod: <NUM>
+g00029,6,exact_v1+exact_v2+near_dup+skeleton+template_id,1.0,30 122 1725 1939 2663 2672,ctr chiken telegram boti uchun tasdiqlash kodi - <NUM> . boshqalar bilan ulashmang.
+g00031,6,exact_v2+near_dup+skeleton+template_id,1.0,32 1687 1779 1935 2420 2593,vnimanie! izvestniy avtobloger razdaet po <NUM> sum pervim <NUM> napisavshim! zabiray svoy priz: <URL>
+g00045,6,exact_v2+near_dup+skeleton+template_id,1.0,46 1125 1558 1893 2439 2675,login code for uzum bank: <NUM> . do not share it <HASH>
+g00047,6,exact_v2+near_dup+skeleton+template_id,1.0,48 1153 1159 1622 2183 2507,vnimanie! s vashey karti humo spisivaetsya <NUM> sum v polzu wildberries. dlya otmeni plateja pereydite po ssilke: <URL>
+g00081,6,exact_v2+near_dup+skeleton+template_id,1.0,82 1158 2320 2383 2528 2866,[honor]use verification code <NUM> to associate with current phone number.
+g00185,6,exact_v2+near_dup+skeleton+template_id,1.0,201 325 363 588 598 870,"assalomu alaykum! qizim maktablararo olimpiadada qatnashyapti, iltimos shu havola orqali ovoz berib yuboring, <NUM> seku"
+g00194,6,exact_v2+near_dup+skeleton+template_id,1.0,214 397 455 523 693 732,sudebnoe uvedomlenie: na vashe imya zaregistrirovano iskovoe zayavlenie nomer <NUM> / <NUM> . oznakomtes s povestkoy v s
+g00208,6,exact_v2+near_dup+skeleton+template_id,1.0,235 591 596 614 615 1436,nbu milliy: sizning nomingizga <NUM> som kredit rasmiylashtirilmoqda. bekor qilish uchun ariza qoldiring: <URL>
+g00213,6,exact_v2+near_dup+skeleton+template_id,1.0,244 634 760 797 911 1248,uzauto motors aksiyasi! mustaqillik bayrami munosabati bilan <NUM> ta chevrolet cobalt oynalmoqda. ishtirok etish bepul:
+g00215,6,exact_v2+near_dup+skeleton+template_id,1.0,247 531 626 887 967 974,uzum bank: vash schet vremenno ogranichen iz-za neproydennoy biometricheskoy proverki. podtverdite dannie do <TIME> : <U
+g00218,6,exact_v2+near_dup+skeleton+template_id,1.0,250 305 515 607 843 930,xalq banki: pensiya va nafaqa oluvchilar uchun qoshimcha <NUM> som bayram puli tushirildi. kartani tasdiqlang: <URL>
+g00220,6,exact_v2+near_dup+skeleton+template_id,1.0,252 298 530 624 803 879,"privet! skin pojaluysta <NUM> sum v dolg do vechera, telefon razryajaetsya ne mogu zayti v bank, potom srazu perevedu."
+g00221,6,exact_v2+near_dup+skeleton+template_id,1.0,253 443 690 830 899 955,"arzon narxda macbook air m2 sotiladi ( <NUM> som), bugun olishga ulguring! boshqa odam olib ketmasligi uchun <NUM> som z"
+g00232,6,exact_v2+near_dup+skeleton+template_id,1.0,283 320 389 577 612 2371,"zdravstvuyte, otpravlyayu vam kvitantsiyu ob oplate i akt sverki za noyabr. otkroyte fayl: <URL>"
+g00235,6,exact_v2+near_dup+skeleton+template_id,1.0,290 488 534 563 705 873,yhxx / gai: vash avtomobil zafiksirovan kameroy za previshenie skorosti. shtraf <NUM> sum. oplatite so skidkoy <NUM> % s
+g00240,6,exact_v2+near_dup+skeleton+template_id,1.0,307 701 795 1465 1864 2349,pozdravlyaem! vash nomer vibran pobeditelem rozigrisha ot texnomart - smartfon samsung galaxy s25 ultra! oformite dostav
+g00242,6,exact_v2+near_dup+skeleton+template_id,1.0,311 597 743 761 915 916,"talabalar va uy bekalari uchun onlayn ish! telegram kanalga obunachi yigish, kuniga <NUM> som tolaymiz: <USER>"
+g00256,6,exact_v2+near_dup+skeleton+template_id,1.0,370 661 742 745 848 941,vash zakaz v oqtepa lavash prinyat v <TIME> . ssilka dlya oplaty: <URL>
+g00265,6,exact_v2+near_dup+skeleton+template_id,1.0,402 446 868 910 925 956,udalennaya podrabotka dlya vsex! nujni lyudi dlya podnyatiya reytinga oteley na booking. oplata srazu na kartu uzcard/hu
+g00270,6,exact_v2+near_dup+skeleton+template_id,1.0,417 462 469 475 752 791,vnimanie! po postanovleniyu kabmina ruz kajdomu grajdaninu polojena kompensatsiya za kommunalnie uslugi <NUM> sum. poluc
+g00277,6,exact_v2+near_dup+skeleton+template_id,1.0,450 1222 1569 1817 2397 2669,hurmatli mijoz! sizning sugurta polisingiz (osago) muddati <NUM> kundan song tugaydi. rasmiylashtirish: <URL>
+g00282,6,exact_v2+near_dup+skeleton+template_id,1.0,464 852 965 1613 2537 2732,ucell: hurmatli abonent! tarifingiz boyicha <NUM> gb internet-trafik va <NUM> daqiqa taqdim etildi. qoldiqni tekshirish:
+g00292,6,exact_v2+near_dup+skeleton+template_id,1.0,501 572 764 814 818 866,olx dostavka: xaridor tovar uchun <NUM> som tolovni amalga oshirdi. mablagni kartaga qabul qilish uchun oting: <URL>
+g00304,6,exact_v2+near_dup+skeleton+template_id,1.0,628 959 1722 2076 2353 2451,hududgaztaminot: gaz uchun ortiqcha tolov ( <NUM> som) aniqlandi. mablagni uzcard/humo kartangizga qaytarish uchun: <URL
+g00337,6,exact_v2+near_dup+skeleton+template_id,1.0,1001 1135 1399 1708 1762 2517,iz-za usileniya vetra i ojidaemix osadkov <DATE> v tashkente i oblasti rekomenduem bit ostorojnimi na dorogax. uzgidrome
+g00380,6,near_dup+template_id,0.9179,1058 1071 1713 2223 2879 2935,"zdravstvuyte! eto eldor, pishu s drugogo telefona. srochno nujna pomosh, perevedite <NUM> sum, vsyo obyasnyu potom."
+g00391,6,exact_v2+near_dup+skeleton+template_id,1.0,1078 1288 1630 1858 2194 2734,soliq qomitasi: sizning nomingizga <NUM> som ortiqcha tolangan soliq aniqlandi. qaytarib olish: <URL>
+g00395,6,exact_v2+near_dup+skeleton+template_id,1.0,1083 1362 1953 2284 2306 2339,udalyonnaya podrabotka dlya vsex! nujni lyudi dlya nakrutki otzivov na wildberries. oplata srazu na kartu ot <NUM> sum/d
+g00405,6,exact_v2+near_dup+skeleton+template_id,1.0,1102 1807 1899 2455 2486 2756,markaziy bank: uzcard/humo tizimi yangilanishi munosabati bilan barcha karta egalari qayta royxatdan otishi shart: <URL>
+g00409,6,exact_v2+near_dup+skeleton+template_id,1.0,1106 1258 1556 1731 1811 2391,soliq: <NUM> -yil uchun daromad deklaratsiyasini topshirmaganingiz uchun jarima <NUM> som. <NUM> % chegirma bilan tolang
+g00416,6,exact_v2+near_dup+skeleton+template_id,1.0,1117 1126 1209 2250 2278 2525,vam predvaritelno odobren kredit <NUM> sum. dengi na kartu segodnya: <URL>
+g00458,6,near_dup+template_id,0.9347,1202 1352 1697 2182 2604 2661,xalq banki: karta <CARD> orqali internet tolovi - <NUM> uzs muvaffaqiyatli amalga oshirildi.
+g00461,6,near_dup+template_id,0.9368,1208 1578 1615 1626 2109 2258,ipak yoli bank xavfsizlik: kartangiz muddati tugayotgani sababli bloklanadi. bepul yangilash uchun: <URL>
+g00479,6,exact_v2+near_dup+skeleton+template_id,1.0,1244 1247 1398 1402 1441 2650,"ogohlantirish: <NUM> -dekabr kuni toshkent shahri va viloyatida kuchli shamol, yomgir va havo harorati pasayishi kutilmo"
+g00491,6,exact_v2+near_dup+skeleton+template_id,1.0,1265 2053 2458 2900 2937 2990,"bro, viruchi, kartu zablokirovali. zakin <NUM> sum na kartu druga: <CARD> , zavtra vernu."
+g00526,6,exact_v2+near_dup+skeleton+template_id,1.0,1341 1780 1793 1981 1997 2450,gai: vash avtomobil zafiksirovan kameroy pri narushenii pdd. shtraf <NUM> sum. oplatite so skidkoy <NUM> %: <URL>
+g00543,6,exact_v2+near_dup+skeleton+template_id,1.0,1384 1510 1992 2018 2390 2943,payme: hisobingiz <NUM> som miqdorida xato toldirildi. mablagni qaytarish uchun tasdiqlang: <URL>
+g00555,6,exact_v2+near_dup+skeleton+template_id,1.0,1416 1460 1763 1917 2539 2877,"srochno prodayu chevrolet gentra <NUM> za <NUM> sum, uezjayu za granitsu. dlya broni nujen zalog <NUM> sum."
+g00572,6,exact_v2+near_dup+skeleton+template_id,1.0,1458 1535 1544 1557 2965 2976,vash nomer viigral <NUM> $ v mejdunarodnoy mobilnoy loteree! dlya polucheniya oplatite nalog <NUM> sum: <USER>
+g00592,6,exact_v2+near_dup+skeleton+template_id,1.0,1498 1651 1786 1928 2167 2899,telegram: akkauntingizga begona qurilmadan kirish urinishi boldi. hisobingizni himoyalash: <URL>
+g00594,6,exact_v2+near_dup+skeleton+template_id,1.0,1509 1642 2334 2596 2690 2889,"uzum market: buyurtmangiz # <NUM> bekor qilindi, pulni qaytarish uchun karta malumotlarini kiriting: <URL>"
+g00624,6,exact_v2+near_dup+skeleton+template_id,1.0,1598 1752 1829 2179 2585 2817,"talabalar uchun masofaviy ish! mahsulotlarga layk bosish va sharh yozish, kuniga <NUM> som: <USER>"
+g00701,6,exact_v2+near_dup+skeleton+template_id,1.0,1837 2051 2128 2630 2719 2960,beeline: vam nachisleno <NUM> gb besplatnogo interneta! ustanovite prilojenie dlya aktivatsii: <URL>
+g00707,6,exact_v2+near_dup+skeleton+template_id,1.0,1846 1982 2050 2552 2595 2848,"vipolnen vxod v vash akkaunt v <TIME> , <DATE> s ustroystva iphone <NUM> v prilojenii paynet. esli eto ne vi, obratites "
+g00068,5,exact_v2+near_dup+skeleton+template_id,1.0,69 1031 1469 2007 2587,"srochno! slitiy spisok doljnikov po kreditam uzbekistana, prover est li ti tam: <URL>"
+g00146,5,template_id,0.0,153 1093 1480 1499 2527,soberite vsyo k shkole vigodno! aktsii i bonusi jdut vas v beemarket: <URL>
+g00161,5,exact_v1+exact_v2+near_dup+skeleton+template_id,1.0,169 321 1310 2358 2944,"na vashem balanse ostalos menee <NUM> sumov. pri neobhodimosti mojno popolnit balans cherez beepul <USSD> ili vzyat ""dov"
+g00195,5,exact_v2+near_dup+skeleton+template_id,1.0,216 336 358 511 765,uvajaemiy klient humo! dlya podklyucheniya zashiti ot moshennikov i vozvrata spisannoy komissii <NUM> sum pereydite: <UR
+g00214,5,exact_v2+near_dup+skeleton+template_id,1.0,245 334 731 768 856,"zakaz <NUM> - <NUM> priekhal. i zhdyot vas v punkte vydachi g. tashkent, ul. qoratosh, <NUM> a"
+g00219,5,exact_v2+near_dup+skeleton+template_id,1.0,251 331 505 646 798,mib (majburiy ijro byurosi): sizning nomingizga <NUM> som qarzdorlik boyicha ijro ishi ochildi. kartalar bloklanishidan 
+g00246,5,exact_v2+near_dup+skeleton+template_id,1.0,329 340 406 794 885,fond sotszashiti inson: vam odobrena tselevaya viplata na detey v razmere <NUM> sum. zachislit na kartu: <URL>
+g00253,5,exact_v2+near_dup+skeleton+template_id,1.0,362 407 509 808 828,"payme va click hamkorlikdagi mega oyin! kartangizga <NUM> som tushirib oling, <NUM> ta savolga javob bering: <URL>"
+g00266,5,exact_v2+near_dup+skeleton+template_id,1.0,404 593 662 664 858,humo: sizning kartangiz ( <CARD> ) shubhali tranzaksiya sababli vaqtincha bloklandi. qayta faollashtirish: <URL>
+g00294,5,exact_v2+near_dup+skeleton+template_id,1.0,508 556 557 604 674,payme vip: perevodi bez komissii <NUM> % na vse karti uzbekistana. skachayte obnovlenniy klient: <URL>
+g00297,5,exact_v2+near_dup+skeleton+template_id,1.0,546 641 922 951 963,paynet xavfsizlik: akkaunt zamorojen za narushenie pravil. dlya razblokirovki balansa proydite proverku karti: <URL>
+g00314,5,exact_v2+near_dup+skeleton+template_id,1.0,747 2027 2553 2627 2784,"uztelecom: ""mobile"" tarifi boyicha oylik tolov muvaffaqiyatli yechildi. berilgan trafik: <NUM> gb va cheksiz tarmoq ichi"
+g00338,5,exact_v2+near_dup+skeleton+template_id,1.0,1002 2054 2132 2608 2880,payme: oplata uslug interneta <PHONE> na summu <NUM> sum vipolnena uspeshno. chek v prilojenii.
+g00347,5,exact_v2+near_dup+skeleton+template_id,1.0,1014 1300 1337 2042 2365,universal bank: hisobingiz shubhali faollik tufayli cheklandi. shaxsingizni tasdiqlang: <URL>
+g00369,5,exact_v2+near_dup+skeleton+template_id,1.0,1042 1608 2362 2579 2679,uzpost: uchtepa pochta bolimiga jonatma keldi (trek: <CODE> ). saqlash muddati <NUM> kun.
+g00378,5,exact_v2+near_dup+skeleton+template_id,1.0,1053 1660 2086 2094 2757,xududgaz: pokazaniya gazovogo schyotchika prinyati avtomaticheski. tekushiy balans: + <NUM> sum.
+g00389,5,exact_v2+near_dup+skeleton+template_id,1.0,1074 1139 1516 1577 2969,"uzum market: vash zakaz nomer <NUM> otmenyon, dlya vozvrata sredstv ukajite dannie karti: <URL>"
+g00399,5,exact_v2+near_dup+skeleton+template_id,1.0,1088 2321 2529 2715 2809,tabriklaymiz! telefon raqamingiz xalqaro lotereyada <NUM> $ yutdi. pulni olish uchun komissiya <NUM> som: <USER>
+g00417,5,exact_v2+near_dup+skeleton+template_id,1.0,1121 2047 2495 2548 2700,"uyda otirib daromad! wildberries buyurtmalarini tasdiqlash, kuniga <NUM> som. telegram: <USER>"
+g00439,5,exact_v2+near_dup+skeleton+template_id,1.0,1170 1965 2838 2862 2932,vash akkaunt v telegram budet udalyon iz-za jalob. dlya soxraneniya podtverdite nomer: <URL>
+g00440,5,exact_v2+near_dup+skeleton+template_id,1.0,1171 1674 1868 1931 2819,grant na obuchenie v polshe dlya vipusknikov! dlya registratsii oplatite vznos <NUM> sum: <USER>
+g00454,5,exact_v2+near_dup+skeleton+template_id,1.0,1196 1364 2192 2254 2788,"shoshilinch! kredit qarzdorlari yangi royxati tarqaldi, ozingizni tekshiring: <URL>"
+g00467,5,near_dup+template_id,0.9187,1216 1543 1588 2292 2865,srochno! vi viigrali v zakritom rozigrishe texnomart - <NUM> sum na kartu! oplatite komissiyu <NUM> sum dlya vivoda.
+g00485,5,exact_v2+near_dup+skeleton+template_id,1.0,1253 1280 1945 2421 2647,your hamkorbank otp is <NUM> . valid for <NUM> minutes. do not share it with anyone.
+g00499,5,exact_v2+near_dup+skeleton+template_id,1.0,1283 1369 2062 2237 2783,"uzum tezkor: kurer podezjaet k vashemu domu. pojaluysta, budte na svyazi po nomeru <PHONE> ."
+g00511,5,exact_v2+near_dup+skeleton+template_id,1.0,1307 1863 2262 2523 2531,mostbet: bonus <NUM> % na perviy depozit! igray i vivodi na karti uzbekistana: <URL>
+g00527,5,exact_v2+near_dup+skeleton+template_id,1.0,1342 1372 2228 2345 2481,whatsapp: raqamingiz bloklanish xavfi ostida. tasdiqlash uchun: <URL>
+g00532,5,exact_v2+near_dup+skeleton+template_id,1.0,1353 1635 1973 1985 2469,mikrokredit: <NUM> som darhol kartangizga. sugurta uchun <NUM> som oldindan tolanadi: <USER>
+g00536,5,exact_v2+near_dup+skeleton+template_id,1.0,1358 1667 2221 2227 2640,"zdravstvuyte! vash rodstvennik popal v bolnitsu posle dtp, nujni srochno <NUM> sum na lechenie. perevedite na kartu: <CA"
+g00538,5,exact_v2+near_dup+skeleton+template_id,1.0,1366 2085 2502 2869 2911,"rabota v oae! ofitsialnaya viza za <NUM> dney, zarplata ot <NUM> evro. predoplata za oformlenie <NUM> sum: <PHONE>"
+g00544,5,exact_v2+near_dup+skeleton+template_id,1.0,1385 2028 2324 2566 2780,srochno nujni dengi? zaym <NUM> sum bez otkaza i spravok za <NUM> minut. straxovka <NUM> sum oplachivaetsya zaranee: <US
+g00564,5,exact_v2+near_dup+skeleton+template_id,1.0,1434 1720 2131 2166 2559,"yandex go haydovchisi boling! bonus <NUM> som, royxatdan otish bepul: <URL>"
+g00574,5,exact_v2+near_dup+skeleton+template_id,1.0,1463 1933 2001 2501 2849,"gaz taminoti: gaz hisoblagich muddati tugagan, jarima <NUM> som. tolash: <URL>"
+g00590,5,exact_v2+near_dup+skeleton+template_id,1.0,1494 1495 2295 2394 2621,"kripto signallar yopiq guruhida! kuniga <NUM> som foyda, oqitish bepul: <USER>"
+g00593,5,exact_v2+near_dup+skeleton+template_id,1.0,1500 1506 2209 2503 2725,balans toldirildi: + <NUM> som. joriy balans: <NUM> som.
+g00606,5,exact_v2+near_dup+skeleton+template_id,1.0,1542 1902 2064 2156 2222,hududiy elektr tarmoqlari: elektr energiyasi uchun <NUM> som tolov qabul qilindi. shaxsiy hisob: <PHONE> .
+g00625,5,near_dup+template_id,0.9526,1601 1747 1840 1988 2066,anorbank: vasha karta <CARD> vremenno zablokirovana po podozreniyu v moshennichestve. dlya razblokirovki proydite verifi
+g00634,5,exact_v2+near_dup+skeleton+template_id,1.0,1646 1927 2290 2767 2832,"assalomu alaykum, telefonim buzilib qoldi, boshqa raqamdan yozyapman. shoshilinch <NUM> som kerak, shu kartaga otkazib y"
+g00638,5,exact_v2+near_dup+skeleton+template_id,1.0,1653 1843 2225 2678 2950,express24: kuryer yolda. buyurtma # <NUM> taxminan <NUM> daqiqada yetkaziladi.
+g00650,5,exact_v2+near_dup+skeleton+template_id,1.0,1686 1782 2003 2189 2378,"salom, bu men bobur. yangi raqamim shu. kartamda muammo boldi, <NUM> som tashlab tur, ertaga qaytaraman."
+g00652,5,exact_v2+near_dup+skeleton+template_id,1.0,1694 2136 2591 2614 2835,yhxx: yol harakati qoidalarini buzganingiz uchun <NUM> som jarima. <NUM> % chegirma bilan tolang: <URL>
+g00767,5,exact_v2+near_dup+skeleton+template_id,1.0,2089 2467 2761 2867 2928,suvsoz: suv uchun qarzdorlik <NUM> som. taminot toxtatilishidan oldin tolang: <URL>
+g00099,4,exact_v2+near_dup+skeleton+template_id,1.0,102 306 345 545,eimzo: <NUM> - eto kod podtverjdeniya v <URL>
+g00112,4,exact_v2+near_dup+skeleton+template_id,1.0,116 1386 2099 2461,"ishu <NUM> chelovek v komandu po arbitraju kriptovalyut! doxod ot <NUM> sum v den, obuchenie besplatnoe. pishi v ls <USE"
+g00216,4,exact_v2+near_dup+skeleton+template_id,1.0,248 353 647 770,oqtepa lavash: vash kod avtorizacii <NUM> . nikomu ne soobshayte!
+g00226,4,exact_v2+near_dup+skeleton+template_id,1.0,259 346 442 491,agrobank xizmati: kartangiz amal qilish muddati tugamoqda. bepul onlayn uzaytirish uchun royxatdan oting: <URL>
+g00229,4,exact_v2+near_dup+skeleton+template_id,1.0,268 635 672 876,"rabota v polshe i chexii na skladax amazon! viza za <NUM> dney, zarplata <NUM> evro. predoplata tolko za straxovku <NUM>"
+g00234,4,exact_v2+near_dup+skeleton+template_id,1.0,289 318 483 806,<URL> : sizga prezident qaroriga asosan <NUM> som miqdorida bir martalik moddiy yordam ajratildi. kartaga otkazish: <URL
+g00239,4,exact_v2+near_dup+skeleton+template_id,1.0,301 383 403 517,"payme security: akkauntingizga boshqa qurilmadan (iphone <NUM> pro, samarqand) kirildi. agar bu siz bolmasangiz, himoyal"
+g00251,4,exact_v2+near_dup+skeleton+template_id,1.0,350 398 594 1336,yandex eats: vash zakaz iz restorana evos peredan kureru. ojidaemoe vremya pribitiya: <NUM> min. telefon kurera: <PHONE>
+g00252,4,exact_v2+near_dup+skeleton+template_id,1.0,357 538 608 719,kapitalbank: vasha karta <CARD> priostanovlena. dlya razblokirovki proydite verifikaciyu: <URL>
+g00272,4,exact_v2+near_dup+skeleton+template_id,1.0,432 459 632 687,uzum market rasmiy: har bir xarid uchun <NUM> % keshbek beruvchi yangi ilova versiyasini yuklab oling: <URL>
+g00283,4,exact_v2+near_dup+skeleton+template_id,1.0,470 567 663 945,"janubiy koreya va germaniyaga rasmiy ishchi viza! til bilish shart emas, oylik <NUM> $ dan. joylar soni cheklangan: <PHO"
+g00295,4,near_dup,0.9554,510 1874 2635 2851,"mam, ya doexal normalno, seychas na pare, vecherom pozvonyu."
+g00344,4,exact_v2+near_dup+skeleton+template_id,1.0,1010 2242 2256 2276,click: kartangizga <NUM> som bonus tushirildi. hisobni faollashtirish uchun <NUM> soat ichida tasdiqlang: <URL>
+g00355,4,exact_v2+near_dup+skeleton+template_id,1.0,1027 1579 2435 2795,hamkorbank: p2p perevod + <NUM> uzs na kartu <CARD> . dostupno: <NUM> uzs.
+g00363,4,exact_v2+near_dup+skeleton+template_id,1.0,1036 1328 2348 2599,whatsapp: vash nomer naxoditsya pod ugrozoy blokirovki. podtverdite po ssilke: <URL>
+g00367,4,near_dup+template_id,0.9673,1040 2013 2217 2874,kapitalbank ogohlantiradi: bank xodimlari hech qachon sms-kod yoki karta malumotlarini soramaydi. firibgarlardan ehtiyot
+g00371,4,exact_v2+near_dup+skeleton+template_id,1.0,1046 1167 2208 2810,davlat xizmatlari: elektron hujjat nusxasi tayyor. yuklab oling: <URL>
+g00374,4,exact_v2+near_dup+skeleton+template_id,1.0,1049 1128 1623 2045,"mobiuz: obnovite pasportnie dannie, inache sim-karta budet zablokirovana cherez <NUM> chasa: <URL>"
+g00375,4,exact_v2+near_dup+skeleton+template_id,1.0,1050 1120 1896 2159,nalogoviy komitet: srok podachi deklaratsii za <NUM> god - do <DATE> . podrobnee: <URL>
+g00381,4,exact_v2+near_dup+skeleton+template_id,1.0,1062 2547 2654 2708,hududgaztaminot: gaz uchun tolov qabul qilindi: <NUM> som. rahmat!
+g00383,4,exact_v2+near_dup+skeleton+template_id,1.0,1064 2248 2379 2891,real madrid - barselona! segodnya v <TIME> smotrite match bez dopolnitelnoy oplati v prilojenii beeline tv! skachat: <UR
+g00385,4,exact_v2+near_dup+skeleton+template_id,1.0,1068 1593 2108 2253,"dostim, startap tanlovida <NUM> -raqamga ovoz bering, juda kerak: <URL>"
+g00429,4,exact_v2+near_dup+skeleton+template_id,1.0,1143 1157 1392 2651,avito: xaridor <NUM> som tolovni amalga oshirdi. mablagni olish uchun oting: <URL>
+g00431,4,exact_v2+near_dup+skeleton+template_id,1.0,1145 1485 2268 2800,"usdt razdacha! poluchi <NUM> usdt besplatno, podklyuchi koshelyok: <URL>"
+g00434,4,exact_v2+near_dup+skeleton+template_id,1.0,1154 1261 1413 2720,humo: kartangizga <NUM> som keshbek hisoblandi. qabul qilish uchun karta malumotlarini tasdiqlang: <URL>
+g00444,4,exact_v2+near_dup+skeleton+template_id,1.0,1181 1198 2061 2504,uztelecom: qarzdorlik tufayli raqamingiz ochiriladi. tolov: <URL>
+g00446,4,exact_v2+near_dup+skeleton+template_id,1.0,1183 2470 2488 2968,"telegram premium <NUM> oyga bepul! faqat bugun, dastlabki <NUM> kishiga. olish: <URL>"
+g00451,4,exact_v2+near_dup+skeleton+template_id,1.0,1188 1262 1370 1733,express24: buyurtmangiz yetkazilmadi. qayta yetkazish uchun <NUM> som tolang: <URL>
+g00453,4,exact_v2+near_dup+skeleton+template_id,1.0,1193 1412 1534 2014,elektroseti: zadoljennost <NUM> sum. cherez <NUM> chasa elektroenergiya budet otklyuchena. oplatite seychas: <URL>
+g00456,4,exact_v2+near_dup+skeleton+template_id,1.0,1199 1461 1714 2103,sud xabarnomasi: sizga nisbatan davo arizasi nomer <NUM> / <NUM> qayd etildi. chaqiruv qogozini koring: <URL>
+g00463,4,exact_v2+near_dup+skeleton+template_id,1.0,1211 1344 1976 2530,"chevrolet cobalt <NUM> , narxi <NUM> som, chet elga ketayapman. oldindan <NUM> som zaklad, mashinani yetkazib beramiz."
+g00465,4,exact_v2+near_dup+skeleton+template_id,1.0,1213 1977 2202 2724,instagram: copyright violation reported on your account. appeal within <NUM> h to avoid deletion: <URL>
+g00473,4,exact_v2+near_dup+skeleton+template_id,1.0,1229 1701 1950 2112,reminder: your appointment is on wednesday at <TIME> . reply c to confirm or call <PHONE> .
+g00497,4,exact_v2+near_dup+skeleton+template_id,1.0,1273 1414 2067 2781,mobiuz: tarifingiz boyicha trafik <NUM> mb dan kam qoldi. qoshimcha paket ulash: <USSD> .
+g00507,4,exact_v2+near_dup+skeleton+template_id,1.0,1302 1734 1952 2751,mib: na vash schyot nalojen arest po ispolnitelnomu proizvodstvu nomer <NUM> . skachayte postanovlenie: <URL>
+g00513,4,exact_v2+near_dup+skeleton+template_id,1.0,1309 1443 1954 2771,nalogoviy komitet ruz: viyavlena pereplata po nalogu <NUM> sum. vernut na kartu: <URL>
+g00517,4,exact_v2+near_dup+skeleton+template_id,1.0,1318 1382 2555 2987,"kuryer kerak! kuniga <NUM> som, ish haqi kunlik. hujjat uchun <NUM> som tolanadi: <USER>"
+g00519,4,exact_v2+near_dup+skeleton+template_id,1.0,1324 1876 1891 2811,vasha posilka wildberries zaderjana iz-za nevernogo adresa. utochnite adres i oplatite dostavku <NUM> sum: <URL>
+g00537,4,exact_v2+near_dup+skeleton+template_id,1.0,1360 1492 2238 2623,"nabor v zakrituyu gruppu po kriptovalyutnomu arbitraju! stabilniy profit ot <NUM> sum v den, obuchaem s nulya besplatno:"
+g00541,4,template_id,0.0,1379 1661 1749 2329,"salom, bobur aka, bu aziz. kechagi toydan rasmlarni yubordim, mana: <URL>"
+g00548,4,exact_v2+near_dup+skeleton+template_id,1.0,1400 2264 2958 2986,uzpost: delivery failed due to an incorrect address. update your address and pay <NUM> uzs: <URL>
+g00582,4,exact_v2+near_dup+skeleton+template_id,1.0,1478 1969 2187 2711,"anorbank: ilovangiz eskirgan, yangi versiyani yuklab oling va <NUM> som bonus oling: <URL>"
+g00587,4,exact_v2+near_dup+skeleton+template_id,1.0,1488 1570 1879 1942,uzpost: posilkangiz manzil notogri korsatilgani sababli saqlanmoqda. manzilni togrilash va <NUM> som tolash: <URL>
+g00596,4,exact_v2+near_dup+skeleton+template_id,1.0,1515 1670 1797 2770,"sdayom v arendu akkaunti uzum i wildberries dlya raboti, platim <NUM> sum v nedelyu. pishite: <USER>"
+g00601,4,near_dup+template_id,0.9468,1528 1638 2706 2853,"salom, uzcard xodimiman. shaxsiy kabinetingiz bloklanmasligi uchun kelgan tasdiqlash kodini yozib yuboring."
+g00604,4,exact_v2+near_dup+skeleton+template_id,1.0,1537 2123 2139 2287,ucell: vash nomer budet otklyuchyon za dolg. oplatite <NUM> sum po ssilke: <URL>
+g00608,4,exact_v2+near_dup+skeleton+template_id,1.0,1552 1643 2277 2463,mobiuz: uvajaemiy klient! s <DATE> izmenitsya stoimost dnevnoy abon. plati - s <NUM> do <NUM> sumov. pri etom uvelichits
+g00618,4,exact_v2+near_dup+skeleton+template_id,1.0,1575 1955 1959 1987,passivniy doxod: sday kartu v arendu i poluchay <NUM> sum kajduyu nedelyu. podrobnosti: <USER>
+g00668,4,exact_v2+near_dup+skeleton+template_id,1.0,1745 2338 2400 2597,vash kod dlya avtorizatsii v express24: <NUM>
+g00676,4,exact_v2+near_dup+skeleton+template_id,1.0,1768 2021 2069 2907,korzinka: faqat <NUM> kun! barcha maishiy texnikaga <NUM> % gacha chegirma. batafsil: <URL>
+g00681,4,exact_v2+near_dup+skeleton+template_id,1.0,1778 1947 1999 2022,nbu milliy: zachislenie <NUM> uzs na kartu <CARD> . ostatok: <NUM> uzs.
+g00714,4,exact_v2+near_dup+skeleton+template_id,1.0,1884 2065 2129 2611,polshada ishlash uchun rasmiy viza! oylik <NUM> $ dan. hujjatlar uchun <NUM> som oldindan tolanadi: <PHONE>
+g00716,4,exact_v2+near_dup+skeleton+template_id,1.0,1889 2518 2569 2641,"investitsiya: <NUM> som qoying, <NUM> kunda <NUM> som oling. kafolat <NUM> %: <USER>"
+g00741,4,near_dup+template_id,0.9167,1983 2153 2260 2582,priglashenie na svadbu bekzod i madina! skachayte elektronnoe priglashenie: <URL>
+g00795,4,exact_v2+near_dup+skeleton+template_id,1.0,2240 2571 2668 2840,"musiqa va oyin-kulgi xizmati! <NUM> raqamiga qongiroq qiling, yangi qoshiqlarni tinglang. narxi - kuniga <NUM> som. obun"
+g00082,3,near_dup+skeleton,0.9885,83 177 721,"uvajaemiy grajdanin! etap podachi proyektov v ramkax <NUM> -go sezona protsessa ""initsiativniy byudjet"" <NUM> goda proyd"
+g00096,3,exact_v2+near_dup+skeleton+template_id,1.0,99 1152 2019,tolko <NUM> dney! internet-paket <NUM> gb na vsyo + <NUM> gb na youtube vsego za <NUM> sumov. kod: <USSD>
+g00103,3,exact_v2+near_dup+skeleton+template_id,1.0,106 1647 2895,"ya sluchayno ukazal tvoy nomer pri registratsii, seychas pridet sms s <NUM> tsiframi - pereshli mne pojaluysta, ochen sr"
+g00153,3,exact_v2+near_dup+skeleton+template_id,1.0,161 584 599,"hambi s vami - i u nas est podarok! zaglyanite v prilojenie i zaberite <NUM> gb internet-trafika. spasibo, chto vi s nam"
+g00189,3,exact_v2+near_dup+skeleton+template_id,1.0,207 322 476,"u vas po ""trafik po tarifu"" ostalos menee <NUM> mb. hotite bolshe interneta? vyberite podhodyashiy dlya sebya paket: <US"
+g00205,3,near_dup,0.9223,230 2459 2538,"privet! skin pojaluysta lokatsiyu v telegram, navigator ne naxodit."
+g00207,3,near_dup+template_id,0.9688,233 1551 2220,iiv va uzcard ogohlantiradi! shaxsiy malumotlaringizni va sms-kodlarni hech kimga bermang. rasmiy sahifa: <URL>
+g00210,3,exact_v2+near_dup+skeleton+template_id,1.0,241 303 430,"vypolnen vhod v vash akkaunt v <TIME> , <DATE> s ustroystva samsung galaxy a54 v prilojenii payme. esli eto ne vi, obrat"
+g00225,3,near_dup+template_id,0.9169,258 2191 2864,"zdravstvuyte! ya kurer, cherez <NUM> minut budu u vashego podezda s posilkoy iz wildberries."
+g00245,3,exact_v2+near_dup+skeleton+template_id,1.0,316 493 937,uyda otirib kuniga <NUM> som daromad! ozon va wildberries tovarlariga layk bosish va izoh yozish. murojaat: <USER>
+g00247,3,exact_v2+near_dup+skeleton+template_id,1.0,333 620 766,tashkent city mall: sizda iphone <NUM> pro max yutib olish imkoniyati bor! barabanni aylantiring: <URL>
+g00249,3,exact_v2+near_dup+skeleton+template_id,1.0,348 609 665,click xabarnoma: kartangizdan <NUM> som onlayn xarid uchun yechilmoqda. toxtatish uchun oting: <URL>
+g00267,3,exact_v2+near_dup+skeleton+template_id,1.0,410 636 993,"shoshilinch! banklardan qarzdorligi bor fuqarolar yangi royxati tarqaldi, ozingizni tekshiring: <URL>"
+g00275,3,exact_v2+near_dup+skeleton+template_id,1.0,440 796 840,"aka, privet! u menya problema s kartoy, limit ischerpan. mojesh zakinut <NUM> sum na kartu druga, zavtra do obeda <NUM> "
+g00298,3,exact_v2+near_dup+skeleton+template_id,1.0,559 977 1547,emaktab: kirish uchun tasdiqlash kodi: <NUM> .
+g00321,3,near_dup,0.96,816 1913 2157,"brat, spasibo za pomosh, viruchil konkretno! zavtra uvidimsya."
+g00343,3,near_dup,0.9337,1008 2411 2962,"brat, ne mogu seychas govorit, napishu pozje. otpishis kak smojesh."
+g00360,3,template_id,0.0,1033 2269 2946,"karta <CARD> . xarid/pokupka ""bravo supermarket"", - <NUM> , uzs, "" <DATE> <TIME> "". dostupno: <NUM> , uzs."
+g00361,3,exact_v2+near_dup+skeleton+template_id,1.0,1034 1828 2431,"sdayu <NUM> -komnatnuyu kvartiru v tashkente (sergeli) za <NUM> sum v mesyats. xozyain za granitsey, klyuchi vishlyu pos"
+g00366,3,near_dup+template_id,0.9518,1039 1504 1728,"assalomu alaykum, men humo xavfsizlik xizmatidan. kartangizdan shubhali otkazma boldi. bekor qilish uchun sms kodni ayti"
+g00373,3,exact_v2+near_dup+skeleton+template_id,1.0,1048 1607 1662,nalogovaya: za nepredstavlenie deklaratsii nachislen shtraf <NUM> sum. oplatit so skidkoy: <URL>
+g00396,3,exact_v2+near_dup+skeleton+template_id,1.0,1084 2148 2927,uvajaemiy klient payme! dlya podklyucheniya zashiti ot moshennikov i vozvrata komissii <NUM> sum pereydite: <URL>
+g00407,3,exact_v2+near_dup+skeleton+template_id,1.0,1104 1887 2681,mib: <NUM> som miqdoridagi ijro hujjati boyicha chiqish cheklandi. tekshirish: <URL>
+g00423,3,exact_v2+near_dup+skeleton+template_id,1.0,1131 2629 2787,tamojnya: posilka iz oae zaderjana. tamojenniy sbor <NUM> sum: <URL>
+g00433,3,exact_v2+near_dup+skeleton+template_id,1.0,1148 1220 2478,oqtepa lavash: buyurtma # <NUM> qabul qilindi. kuryer <NUM> daqiqada yetib keladi.
+g00436,3,exact_v2+near_dup+skeleton+template_id,1.0,1162 1471 1806,paynet: sizga <NUM> som keshbek hisoblandi. kartaga olish: <URL>
+g00452,3,exact_v2+near_dup+skeleton+template_id,1.0,1190 2554 2786,elektr tarmoqlari: qarzdorlik <NUM> som. <NUM> soatdan keyin elektr energiyasi ochiriladi. hoziroq tolang: <URL>
+g00460,3,exact_v2+near_dup+skeleton+template_id,1.0,1207 1905 2745,"elektroseti: uvajaemiy potrebitel, <DATE> s <TIME> do <TIME> zaplanirovano otklyuchenie elektroenergii po adresu: g. tas"
+g00481,3,near_dup,0.9409,1246 2637 2733,yandex go: haydovchi yolda. kok chevrolet lacetti <NUM> p <NUM> me. taxminiy kelish vaqti <NUM> daqiqa.
+g00486,3,exact_v2+near_dup+skeleton+template_id,1.0,1254 2359 2401,minfin provodit opros grajdan. za uchastie voznagrajdenie <NUM> sum na kartu: <URL>
+g00489,3,exact_v2+near_dup+skeleton+template_id,1.0,1260 1766 1980,vash zakaz v oqtepa lavash prinyat v <TIME> . oplata pri poluchenii.
+g00515,3,exact_v2+near_dup+skeleton+template_id,1.0,1315 2367 2947,tolash uchun invoys: <NUM> . schyot na oplatu. batafsil: <URL>
+g00522,3,exact_v2+near_dup+skeleton+template_id,1.0,1329 1585 2093,emaktab: tolovni tasdiqlash kodi <NUM> . kodni begona shaxslarga bermang!
+g00539,3,exact_v2+near_dup+skeleton+template_id,1.0,1373 1444 1621,vash zakaz v hot dogy prinyat v <TIME> . oplata pri poluchenii.
+g00540,3,exact_v2+near_dup+skeleton+template_id,1.0,1376 1767 2510,telegram: zafiksirovana popitka vxoda v vash akkaunt s novogo ustroystva. zashitit profil: <URL>
+g00556,3,near_dup+template_id,0.9412,1419 1603 2977,"zdravstvuyte, eto uzum bank. vam polojena skidka na tarif <NUM> %. prodiktuyte kod iz sms."
+g00561,3,exact_v2+near_dup+skeleton+template_id,1.0,1424 1609 2824,samarqand oshxonasi telegram boti uchun tasdiqlash kodi - <NUM> . boshqalar bilan ulashmang.
+g00573,3,near_dup+template_id,0.9359,1459 2660 2971,uzum bank security alert: suspicious transfer of <NUM> uzs detected. cancel here: <URL>
+g00575,3,near_dup+template_id,0.9253,1464 1665 2307,hamkorbank: karta <CARD> orqali mobil aloqa tolovi - <NUM> uzs muvaffaqiyatli amalga oshirildi.
+g00581,3,exact_v2+near_dup+skeleton+template_id,1.0,1477 1730 1774,zayavlenie otpravleno: <PHONE> . podrobnee: <URL>
+g00605,3,exact_v2+near_dup+skeleton+template_id,1.0,1540 2161 2823,"zarabotok v tiktok i instagram: layki i kommentarii, <NUM> sum v den. pishi v ls <USER>"
+g00619,3,exact_v2+near_dup+skeleton+template_id,1.0,1576 1765 2975,"rabota v germanii! ofitsialnaya viza za <NUM> dney, zarplata ot <NUM> evro. predoplata za oformlenie <NUM> sum: <PHONE>"
+g00629,3,near_dup+template_id,0.9104,1624 2164 2892,"zdravstvuyte, eto humo. dlya obnovleniya dannix v lichnom kabinete. prodiktuyte kod iz sms."
+g00642,3,near_dup,0.9605,1673 2392 2670,dont forget the documents for tomorrow.
+g00687,3,near_dup+template_id,0.9217,1794 2346 2898,assalomu alaykum! nodir va madinaning toyiga taklifnoma! elektron taklifnomani yuklab oling: <URL>
+g00690,3,exact_v2+near_dup+skeleton+template_id,1.0,1799 2558 2775,reminder: your appointment is on friday at <TIME> . reply c to confirm or call <PHONE> .
+g00693,3,near_dup,0.9375,1802 1877 2833,"salom, aka, kurs ishi boyicha savollarim bor edi, bugun konsultatsiya boladimi?"
+g00696,3,near_dup,0.9399,1819 2386 2570,"tushlikka <TIME> da chiqamiz, joyni ozim band qilaman. rahmat!"
+g00697,3,exact_v2+near_dup+skeleton+template_id,1.0,1820 2090 2241,paypal: your account has been limited. restore access within <NUM> hours: <URL>
+g00700,3,exact_v2+near_dup+skeleton+template_id,1.0,1833 2483 2702,"zavtra v <TIME> sozvon po proektu, ne opazdivay. do vstrechi!"
+g00702,3,exact_v2+near_dup+skeleton+template_id,1.0,1839 2082 2615,"arzon narxda iphone <NUM> pro sotiladi ( <NUM> som), bugun olishga ulguring! boshqa odam olib ketmasligi uchun <NUM> som"
+g00717,3,exact_v2+near_dup+skeleton+template_id,1.0,1898 2364 2897,abituriyentlar uchun davlat granti! siz tanlov golibi boldingiz. tasdiqlash: <URL>
+g00726,3,exact_v2+near_dup+skeleton+template_id,1.0,1918 2169 2994,"salom, oglimning futbol musobaqasida galaba qozonishiga yordam bering, <NUM> soniya vaqt ketadi: <URL>"
+g00740,3,near_dup,0.9304,1975 2773 2859,"dostim, toshkentga qachon kelasiz? vokzalda kutib olaman."
+g00750,3,exact_v2+near_dup+skeleton+template_id,1.0,2026 2385 2564,"eto sledovatel. vash sin zaderjan, vopros mojno reshit segodnya. srochno perevedite <NUM> sum: <CARD>"
+g00779,3,exact_v2+near_dup+skeleton+template_id,1.0,2151 2363 2885,"aka, <NUM> som qarz bera olasizmi? bugun kechgacha qaytaraman, kartam bloklanib qoldi. dostimning kartasiga tashlang: <C"
+g00780,3,exact_v2+near_dup+skeleton+template_id,1.0,2154 2297 2721,soliq qomitasi: <NUM> -yil uchun mol-mulk soligini tolash muddati <NUM> -dekabrgacha. batafsil: <URL>
+g00781,3,skeleton+template_id,0.0,2163 2808 2812,hurmatli talaba! <NUM> -dekabr kuni soat <TIME> da c112-xonada yigilish boladi. qatnashish majburiy.
+g00792,3,exact_v2+near_dup+skeleton+template_id,1.0,2210 2560 2741,ucell: raqamingiz omadli raqam oyinida golib boldi! <NUM> som yutugingizni olish uchun: <URL>
+g00800,3,exact_v2+near_dup+skeleton+template_id,1.0,2272 2616 2918,reminder: your appointment is on monday at <TIME> . reply c to confirm or call <PHONE> .
+g00805,3,exact_v2+near_dup+skeleton+template_id,1.0,2289 2606 2728,uzpost: vasha mejdunarodnaya posilka ojidaet oplati poshlini <NUM> sum. oplatit: <URL>
+g00818,3,near_dup,0.9426,2319 2586 2966,"hey man, running <NUM> minutes late, sorry!"
+g00827,3,exact_v2+near_dup+skeleton+template_id,1.0,2373 2739 2905,"rabota bez opita dlya studentov! vikup tovarov na ozon, pribil <NUM> % s kajdogo zakaza cherez <NUM> minut: <USER>"
+g00834,3,exact_v2+near_dup+skeleton+template_id,1.0,2414 2480 2765,"progolosuy za moego sina v shkolnom konkurse proektov, eto zaymyot <NUM> sekund: <URL>"
+g00888,3,near_dup+template_id,0.9461,2687 2779 2878,assalomu alaykum! bugun soat <TIME> da terapevt qabuliga yozilgansiz. manzil: mirzo ulugbek- <NUM> .
+g00010,2,near_dup,0.9049,10 2452,chuvak v subbotu igrat v bilyard poedesh?
+g00020,2,near_dup,0.9713,20 892,ugarniy gaz opasen dlya zdorovya! soblyudayte texniku bezopasnosti pri obogreve pomesheniy.
+g00021,2,near_dup,0.9419,21 2884,"proverte gazoviye pribori! ne ispolzuyte plitu dlya obogreva, provetrivayte pomesheniya. beregites ugarnogo gaza!"
+g00022,2,exact_v2+near_dup+skeleton+template_id,1.0,22 1017,<NUM> is your confirmation code. do not share it with anyone.
+g00035,2,near_dup,0.9193,36 96,"zavtra s <TIME> do <TIME> po vashemu tarifu den spisaniya ejemesyachnoy abon.plati. popolnite balans segodnya, chtobi sv"
+g00115,2,exact_v1+exact_v2+near_dup+skeleton+template_id,1.0,119 179,"vypolnen vhod v vash akkaunt v <TIME> , <DATE> s ustroystva honor rea-nx9 taro v prilojenii payme. esli eto ne vi, obrat"
+g00131,2,near_dup,0.9218,137 142,oxfordshire oquv markazidan qaynoq aksiya! ingliztili/rustili <NUM> oyga <NUM> emas <NUM> oyga <NUM> boshqa tolovsiz ulg
+g00135,2,near_dup,0.9281,141 158,"uznayte gde seychas naxoditsya vash rebenok, s pomoshyu ""kid security"". vvedite svoy nomer na <URL> i otpravte tsifru <N"
+g00149,2,near_dup,0.9609,156 1388,winner notification! your phone number won $ <NUM> in the international mobile lottery. claim your prize now: <URL>
+g00163,2,exact_v2+near_dup+skeleton+template_id,1.0,171 2992,srochno! vi viigrali v zakritom rozigrishe yandeks plyus - <NUM> sum na kartu! oplatite komissiyu <NUM> sum dlya vivoda.
+g00193,2,near_dup,0.957,213 1297,"zavtra s <TIME> do <TIME> po vashemu tarifu den spisaniya ejemesyachnoy abon.plati. popolnite balans segodnya, chtobi sv"
+g00198,2,near_dup,0.918,221 2181,"privet, ya u podezda stoyu, domofon ne rabotaet, otkroy pojaluysta."
+g00233,2,exact_v2+near_dup+skeleton+template_id,1.0,284 810,"zakaz <NUM> - <NUM> priekhal. i zhdyot vas v punkte vydachi g. tashkent, ul. beruniy, <NUM>"
+g00237,2,near_dup,0.9098,299 954,assalomu alaykum! bekzod va malikaning nikoh toyiga taklifnoma! elektron taklifnomani yuklab oling: <URL>
+g00238,2,near_dup,0.9296,300 496,assalomu alaykum! zafar va nozimaning nikoh toyiga taklifnoma! elektron taklifnomani yuklab oling: <URL>
+g00263,2,exact_v2+near_dup+skeleton+template_id,1.0,393 759,yhxx radar: yangi ornatilgan kameralar va jarimalar xaritasi ilovasi (bepul): <URL>
+g00271,2,exact_v2+near_dup+skeleton+template_id,1.0,424 1592,"kechirasiz, adashib sizning raqamingizni kiritib yuboribman, hozir <NUM> xonali sms kod boradi, iltimos yozib yuboring j"
+g00274,2,exact_v2+near_dup+skeleton+template_id,1.0,438 595,srochno trebuyutsya menedjeri po vikupu tovarov na uzum i ozon! vozvrat sredstv + <NUM> % bonus kajdie <NUM> minut. pisa
+g00290,2,exact_v2+near_dup+skeleton,1.0,498 735,vnimanie! po vashey karte <CARD> zafiksirovana popitka perevoda <NUM> sum na neizvestniy schet. otmena operatsii: <URL>
+g00302,2,exact_v2+near_dup+skeleton+template_id,1.0,617 619,"srochno prodam iphone <NUM> pro max <NUM> gb v ideale za <NUM> sum, uezjayu v komandirovku. otpravlyu yandeks dostavkoy "
+g00303,2,near_dup,0.9323,622 1583,"aka, ertaga soat <TIME> da ofisda bolasizmi? shartnomaga imzo qoyish kerak edi."
+g00325,2,exact_v2+near_dup+skeleton+template_id,1.0,851 962,"pomogi pojaluysta! plemyannitsa uchastvuet v detskom konkurse risunkov, ne xvataet <NUM> golosov do <NUM> mesta. progolo"
+g00340,2,near_dup,0.9012,1004 1562,"jigar, ish tugadi, yarim soatda uyda bolaman. rahmat!"
+g00342,2,near_dup,0.9473,1007 1929,"hi, hey, are we still meeting at <NUM> ?"
+g00350,2,exact_v2+near_dup+skeleton+template_id,1.0,1019 2740,"assalomu alaykum! qizim matematika tanlovida qatnashyapti, iltimos shu havola orqali ovoz bering: <URL>"
+g00356,2,exact_v2+near_dup+skeleton+template_id,1.0,1028 1085,"brat, dokumenti mojno privezti segodnya do <TIME> . do vstrechi!"
+g00377,2,near_dup,0.9079,1052 1872,bavariya - borussiya! segodnya v <TIME> smotrite match bez dopolnitelnoy oplati v prilojenii beeline tv! skachat: <URL>
+g00388,2,near_dup,0.9096,1072 1361,segodnya obedaem v <TIME> ? ya zabroniruyu stolik.
+g00390,2,exact_v2+near_dup+skeleton+template_id,1.0,1076 1554,green card <NUM> lotereyasi golibi boldingiz! hujjatlarni rasmiylashtirish uchun <NUM> som tolang: <USER>
+g00393,2,near_dup+template_id,0.9194,1081 2567,"privet, eto bobur s novogo nomera. stariy telefon poteryal. skin pojaluysta <NUM> sum do vechera, potom srazu perevedu."
+g00397,2,exact_v2+near_dup+skeleton+template_id,1.0,1086 2466,"vipolnen vxod v vash akkaunt v <TIME> , <DATE> s ustroystva realme c55 v prilojenii click. esli eto ne vi, obratites v k"
+g00400,2,exact_v2+near_dup+skeleton+template_id,1.0,1089 2671,"chet elda kuryer va omborchi kerak! chipta va yotoqxona bepul, faqat viza xizmati uchun <NUM> som tolang: <PHONE>"
+g00401,2,exact_v2+near_dup+skeleton+template_id,1.0,1090 2039,"uvajaemiy grajdanin! etap podachi proektov v ramkax sezona ""initsiativniy byudjet"" <NUM> goda proydyot s <NUM> po <DATE>"
+g00411,2,template_id,0.0,1110 1865,mediapark: dorogoy klient! skidki do - <NUM> % na svejie frukti i ovoshi do voskresenya. podrobnee: <URL>
+g00413,2,exact_v2+near_dup+skeleton+template_id,1.0,1114 1228,olx: sizning eloningiz boyicha xaridor <NUM> som oldindan tolov qildi. qabul qilish uchun kartani tasdiqlang: <URL>
+g00424,2,exact_v2+near_dup+skeleton+template_id,1.0,1132 2764,congratulations! you have been selected for a free macbook air giveaway! confirm here: <URL>
+g00426,2,exact_v2+near_dup+skeleton+template_id,1.0,1134 1335,"oxfordshire oquv markazi: ielts kursiga qabul davom etmoqda! <NUM> % chegirma. bepul sinov darsiga yoziling: <PHONE> , t"
+g00445,2,near_dup+template_id,0.9377,1182 1221,uzum bank: keshbek do <NUM> % v prilojenii! oplachivayte pokupki u partnyorov i poluchayte bonusi.
+g00455,2,near_dup,0.9246,1197 1227,ti uje viexal? mi u vxoda v metro stoim.
+g00459,2,exact_v2+near_dup+skeleton+template_id,1.0,1205 2211,kursi ielts s nulya za <NUM> mesyatsev. besplatnoe probnoe zanyatie! oxfordshire. tel: <PHONE> .
+g00475,2,exact_v2+near_dup+skeleton+template_id,1.0,1233 2938,tamojnya: posilka iz kitaya zaderjana. tamojenniy sbor <NUM> sum: <URL>
+g00478,2,exact_v2+near_dup+skeleton+template_id,1.0,1243 1818,<URL> : sizga elektr energiyasi kompensatsiyasi sifatida <NUM> som ajratildi. kartaga otkazish uchun tasdiqlang: <URL>
+g00482,2,exact_v2+near_dup+skeleton+template_id,1.0,1249 2130,alpha education qaynoq aksiya! ingliz tili/rus tili <NUM> oyga <NUM> boshqa tolovsiz ulgurib qoling! toshkent sh. <PHONE
+g00484,2,near_dup+template_id,0.9365,1251 2815,hamkorbank preduprejdaet: sotrudniki banka nikogda ne prosyat kodi iz sms i dannie karti. osteregaytes moshennikov!
+g00490,2,exact_v2+near_dup+skeleton+template_id,1.0,1264 1943,"hi, is the exam still at <TIME> tomorrow?"
+g00501,2,template_id,0.0,1289 2413,"elektroseti: uvajaemiy potrebitel, <DATE> s <TIME> do <TIME> zaplanirovano otklyuchenie elektroenergii po adresu: g. tas"
+g00503,2,exact_v2+near_dup+skeleton+template_id,1.0,1291 1886,asaka bank: vash lichniy kabinet ogranichen. podtverdite lichnost v techenie <NUM> chasov: <URL>
+g00504,2,exact_v2+near_dup+skeleton+template_id,1.0,1292 2682,"ishu <NUM> chelovek v komandu po treydingu! doxod ot <NUM> sum v den, obuchenie besplatnoe. pishi v ls <USER>"
+g00508,2,exact_v2+near_dup+skeleton+template_id,1.0,1303 1391,yangi yhxx radar ilovasi: kameralar va jarimalar xaritasi (bepul): <URL>
+g00520,2,exact_v2+near_dup+skeleton+template_id,1.0,1326 2009,hurmatli fuqaro! tashabbusli byudjet loyihalarini topshirish bosqichi <NUM> -yanvardan boshlanadi. <URL>
+g00523,2,near_dup,0.9102,1330 1629,"bro, i sent the report to your email, please check."
+g00524,2,exact_v2+near_dup+skeleton+template_id,1.0,1331 2215,"onlayn ish: uzum va ozon buyurtmalarini sotib olib qaytarish, har buyurtmadan <NUM> % foyda: <USER>"
+g00528,2,exact_v2+near_dup+skeleton+template_id,1.0,1343 2490,"cambridge hub oquv markazi: ielts kursiga qabul davom etmoqda! <NUM> % chegirma. bepul sinov darsiga yoziling: <PHONE> ,"
+g00530,2,template_id,0.0,1348 2982,makro: dorogoy klient! skidki do - <NUM> % na smartfoni do voskresenya. podrobnee: <URL>
+g00534,2,exact_v2+near_dup+skeleton,1.0,1356 2985,vodokanal: <DATE> v sergeliyskom rayone vozmojno vremennoe otklyuchenie vodi v svyazi s remontnimi rabotami.
+g00542,2,near_dup,0.9148,1380 2366,"hi, got your message, ill reply a bit later."
+g00545,2,near_dup,0.9141,1390 1597,indrive: your driver is arriving in <NUM> min. gray kia k5 <NUM> d <NUM> de.
+g00559,2,exact_v2+near_dup+skeleton+template_id,1.0,1422 2931,koreyada ishlash uchun rasmiy viza! oylik <NUM> $ dan. hujjatlar uchun <NUM> som oldindan tolanadi: <PHONE>
+g00566,2,skeleton+template_id,0.0,1438 2243,"dobriy den, v subbotu sobranie v <TIME> v auditorii b264, yavka obyazatelna. do vstrechi!"
+g00567,2,exact_v2+near_dup+skeleton+template_id,1.0,1442 2716,siz tanlangansiz! samsung smartfonini <NUM> % chegirma bilan olish imkoniyati. faqat bugun: <URL>
+g00576,2,near_dup+template_id,0.9403,1467 2399,"kapitalbank: virtual kartani ilovada bir daqiqada oching! otkazmalar, kommunal tolovlar va kontaktsiz tolov. batafsil: <"
+g00586,2,exact_v2+near_dup+skeleton+template_id,1.0,1487 2959,reminder: your appointment is on thursday at <TIME> . reply c to confirm or call <PHONE> .
+g00589,2,near_dup,0.9101,1490 2676,can you share the location? navigator cant find it.
+g00591,2,template_id,0.0,1496 1963,"zdravstvuyte! napominaem o zapisi k nevrologu segodnya v <TIME> . adres: g. tashkent, chilanzar- <NUM> , <NUM> a."
+g00621,2,exact_v2+near_dup+skeleton+template_id,1.0,1591 2565,<URL> : your stay at hilton in samarkand is confirmed. check-in <DATE> .
+g00626,2,near_dup,0.9152,1602 1964,"aziz ustozlar! ustoz va murabbiylar kuni bilan tabriklaymiz. sizga soglik va omad tilaymiz! hurmat bilan, kapitalbank."
+g00628,2,exact_v2+near_dup+skeleton+template_id,1.0,1620 2933,nakladnaya i schyot-faktura po vashemu zakazu gotovi. skachayte dokument: <URL>
+g00644,2,near_dup,0.9524,1678 2769,"opa, hozir bozordaman, nima olib kelay? korishguncha!"
+g00649,2,near_dup,0.9031,1684 2328,"ya perezvonyu cherez <NUM> minut, seychas za rulyom."
+g00651,2,skeleton+template_id,0.0,1689 2926,hurmatli talaba! <NUM> -yanvar kuni soat <TIME> da a176-xonada yigilish boladi. qatnashish majburiy.
+g00653,2,exact_v2+near_dup+skeleton+template_id,1.0,1696 2074,grant na obuchenie v germanii dlya vipusknikov! dlya registratsii oplatite vznos <NUM> sum: <USER>
+g00654,2,near_dup,0.9515,1705 2436,"bro, ya zaderjus minut na <NUM> , nachinayte bez menya."
+g00659,2,skeleton+template_id,0.0,1715 2453,hurmatli talaba! <NUM> -dekabr kuni soat <TIME> da b384-xonada yigilish boladi. qatnashish majburiy.
+g00660,2,exact_v2+near_dup+skeleton+template_id,1.0,1718 1770,reminder: your appointment is on tuesday at <TIME> . reply c to confirm or call <PHONE> .
+g00665,2,near_dup+template_id,0.9416,1738 2888,"vipolnen vxod v vash akkaunt v <TIME> , <DATE> s ustroystva xiaomi redmi note <NUM> v prilojenii payme. esli eto ne vi, "
+g00671,2,exact_v2+near_dup+skeleton+template_id,1.0,1753 2036,ozon: kod podtverjdeniya <NUM> . nikomu ne soobshayte ego.
+g00672,2,exact_v2+near_dup+skeleton+template_id,1.0,1754 1971,davlat xizmatlari markazi: pasportingiz muddati tugayapti. navbatsiz yangilash uchun ariza qoldiring: <URL>
+g00675,2,template_id,0.0,1764 2448,"zdravstvuyte, eto slujba bezopasnosti kapitalbank. dlya obnovleniya dannix v lichnom kabinete. nazovite <NUM> -znachniy "
+g00678,2,near_dup,0.935,1771 2127,"zdravstvuyte, vecherom v futbol idyosh? nam odnogo cheloveka ne xvataet na <TIME> ."
+g00683,2,near_dup,0.948,1784 2020,"akajon, laboratoriya ishini ertagacha topshirishim kerak, yordam bera olasizmi?"
+g00684,2,exact_v2+near_dup+skeleton+template_id,1.0,1788 1921,uzcard: bonus ballaringiz ( <NUM> ball) bugun yoqib yuboriladi. pulga almashtiring: <URL>
+g00686,2,exact_v2+near_dup+skeleton,1.0,1792 2636,vodokanal: <DATE> v yunusabadskom rayone vozmojno vremennoe otklyuchenie vodi v svyazi s remontnimi rabotami.
+g00692,2,template_id,0.0,1801 2049,hamkorbank: karta <CARD> orqali kommunal tolovi - <NUM> uzs muvaffaqiyatli amalga oshirildi.
+g00704,2,near_dup,0.9353,1842 2860,yandeks go: voditel naznachen. chyorniy chevrolet spark <NUM> x <NUM> ka. podedet cherez <NUM> min.
+g00706,2,near_dup,0.9131,1845 2216,"privet, prishli pojaluysta parol ot wi-fi, a to ne podklyuchaetsya."
+g00710,2,exact_v2+near_dup+skeleton+template_id,1.0,1866 2474,"usdt airdrop! <NUM> usdt bepul oling, hamyonni ulang: <URL>"
+g00719,2,template_id,0.0,1903 2541,asaka bank: karta <CARD> orqali elektr tolovi - <NUM> uzs muvaffaqiyatli amalga oshirildi.
+g00722,2,exact_v2+near_dup+skeleton+template_id,1.0,1910 2120,hurmatli fuqaro! tashabbusli byudjet loyihalarini topshirish bosqichi <NUM> -martdan boshlanadi. <URL>
+g00725,2,near_dup+skeleton+template_id,0.9261,1916 2116,your uzbekistan airways flight hy528 to istanbul departs <DATE> at <TIME> . online check-in opens <NUM> hours before dep
+g00727,2,template_id,0.0,1919 2881,kapitalbank: karta <CARD> orqali mobil aloqa tolovi - <NUM> uzs muvaffaqiyatli amalga oshirildi.
+g00728,2,exact_v2+near_dup+skeleton+template_id,1.0,1920 1922,"u vas po ""trafik po tarifu"" ostalos menee <NUM> mb. xotite bolshe interneta? viberite podxodyashiy paket: <USSD> . info:"
+g00730,2,template_id,0.0,1925 2257,makro: faqat <NUM> kun! barcha kiyim-kechakga <NUM> % gacha chegirma. batafsil: <URL>
+g00735,2,template_id,0.0,1940 2896,"suvsoz: hurmatli abonent, <NUM> -mart kuni soat <TIME> dan <TIME> gacha yashnobod tumanida suv ochirilishi rejalashtiril"
+g00748,2,near_dup,0.9187,2011 2576,yandeks go: voditel naznachen. siniy chevrolet spark <NUM> y <NUM> mo. podedet cherez <NUM> min.
+g00749,2,exact_v2+near_dup+skeleton+template_id,1.0,2025 2068,bojxona xizmati: xitoydan kelgan jonatmangiz ushlab turilibdi. bojxona tolovi <NUM> som: <URL>
+g00754,2,exact_v2+near_dup+skeleton+template_id,1.0,2037 2970,it academy: nabor na kursi angliyskogo yazika! skidka <NUM> % do kontsa mesyatsa. zapis: <PHONE> .
+g00755,2,exact_v2+near_dup+skeleton+template_id,1.0,2038 2060,avito: pokupatel vnyos predoplatu <NUM> sum. podtverdite poluchenie po ssilke: <URL>
+g00756,2,near_dup,0.9156,2043 2662,bolt: your driver is arriving in <NUM> min. black chevrolet onix <NUM> e <NUM> tb.
+g00758,2,exact_v2+near_dup+skeleton+template_id,1.0,2046 2140,"ishu <NUM> chelovek v komandu po p2p-obmenu! doxod ot <NUM> sum v den, obuchenie besplatnoe. pishi v ls <USER>"
+g00761,2,template_id,0.0,2071 2485,payme: karta <CARD> ni ulash uchun tasdiqlash kodi: <NUM> . kodni hech kimga aytmang.
+g00764,2,exact_v2+near_dup+skeleton+template_id,1.0,2081 2920,"trebuyutsya menedjeri po obrabotke zakazov na domu! doxod ot <NUM> sum v den, obuchenie besplatnoe: <USER>"
+g00799,2,exact_v2+near_dup+skeleton+template_id,1.0,2270 2271,sudebnoe uvedomlenie: v otnoshenii vas zaregistrirovan isk nomer <NUM> / <NUM> . oznakomtes s povestkoy: <URL>
+g00807,2,near_dup,0.9425,2293 2489,"salom, uy vazifasini tashlab bering, iltimos."
+g00810,2,template_id,0.0,2300 2314,assalomu alaykum! ertaga soat <TIME> da stomatolog qabuliga yozilgansiz. manzil: yakkasaroy- <NUM> .
+g00811,2,near_dup,0.9149,2303 2326,"dobriy den, dogovor otpravil tebe na pochtu, glyan pojaluysta."
+g00814,2,exact_v2+near_dup+skeleton+template_id,1.0,2309 2948,"mam, eto ya s chujogo nomera. popal v nebolshuyu avariyu, srochno nujni <NUM> sum. perevedi na kartu: <CARD>"
+g00817,2,near_dup+template_id,0.9084,2318 2778,"zdravstvuyte, eto humo. s vashey karti pitayutsya oformit kredit. prodiktuyte kod iz sms."
+g00823,2,exact_v2+near_dup+skeleton+template_id,1.0,2351 2505,instagram: akkauntingiz qoidalarni buzgani uchun <NUM> soatda ochiriladi. apellyatsiya: <URL>
+g00835,2,exact_v2+near_dup+skeleton+template_id,1.0,2416 2600,"pomogi pojaluysta! dochka uchastvuet v konkurse risunkov, ne xvataet golosov. progolosuy tut: <URL>"
+g00836,2,exact_v2+near_dup+skeleton+template_id,1.0,2418 2423,hello pizza telegram boti uchun tasdiqlash kodi - <NUM> . boshqalar bilan ulashmang.
+g00838,2,near_dup,0.9544,2430 2433,"salom, taksi keldi, pastga tushayapman. katta rahmat."
+g00866,2,exact_v2+near_dup+skeleton+template_id,1.0,2561 2638,nalogoviy komitet ruz: vam odobrena vozvrat izlishne uplachennogo naloga v razmere <NUM> sum. poluchit na kartu: <URL>
+g00873,2,template_id,0.0,2609 2919,emaktab: aziz bugun ona tili fanidan <NUM> baho oldi.
+g00887,2,exact_v2+near_dup+skeleton+template_id,1.0,2686 2852,hujjatlarni bugun soat <TIME> gacha olib kelsangiz boladi. korishguncha!
+g00898,2,template_id,0.0,2760 2826,"karta <CARD> . xarid/pokupka ""milliy taomlar"", - <NUM> , uzs, "" <DATE> <TIME> "". dostupno: <NUM> , uzs."

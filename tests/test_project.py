@@ -60,6 +60,22 @@ class ProjectTests(unittest.TestCase):
                 second = prepare_dataset()
                 self.assertEqual(first.fingerprint, second.fingerprint)
 
+    def test_v2_inputs_preserve_normalization_and_reject_leakage(self):
+        frame = load_dataset()
+        splits = load_splits()
+        self.assertEqual(set(frame.text_norm), set(splits.train.text_norm) | set(splits.validation.text_norm) | set(splits.test.text_norm))
+        damaged = frame.copy()
+        group = damaged.group_id.value_counts().index[0]
+        index = damaged.index[damaged.group_id.eq(group)][0]
+        damaged.loc[index, "split"] = "test" if damaged.loc[index, "split"] == "train" else "train"
+        with self.assertRaisesRegex(ValueError, "Cross-split leakage"):
+            split_dataset(damaged)
+
+    def test_unseen_raw_input_requires_v2_normalizer(self):
+        from src.inference import predict
+        with self.assertRaisesRegex(ValueError, "V2 normalizer source was not supplied"):
+            predict("unseen raw input sentinel 888123123")
+
     def test_imbalance_metrics(self):
         result = metrics(np.array([0] * 18 + [1] * 2), np.zeros(20), 0.5)
         self.assertEqual(result["accuracy"], 0.9)

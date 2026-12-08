@@ -1,0 +1,23 @@
+{
+  "input_rows": 3000,
+  "valid_rows": 3000,
+  "rejected": [],
+  "label_counts": {
+    "0": 1800,
+    "1": 1200
+  },
+  "source_counts": {
+    "unknown": 1000,
+    "synthetic": 2000
+  },
+  "text_column": "text_raw",
+  "label_column": "label",
+  "label_conflicts": 0,
+  "unique_raw": 2995,
+  "unique_norm_v2": 1404,
+  "unique_norm_v1": 2994,
+  "groups": 935,
+  "v1_function": "src.minimal.minimal_normalize (fallback)",
+  "lookalikes_found_rows": 3,
+  "groups_in_several_splits": 0
+}

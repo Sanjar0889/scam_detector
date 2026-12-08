@@ -26,3 +26,5 @@ Sanjar_dataset/
 *.key
 credentials*
 data/*.xlsx
+
+data.zip

@@ -1,0 +1,41 @@
+{
+  "normalizer_id": "normalize-v2.0.0|mask=1|translit=1|fix_lookalikes=1",
+  "normalizer_version": "v2.0.0",
+  "normalizer_probe_sha256": "217343a7fcf3071025a996fb96bb5e633267e13a2f1e6c7c4ae7071c4fefd546",
+  "v1_function": "src.minimal.minimal_normalize (fallback)",
+  "seed": 42,
+  "ratios": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "similarity_threshold": 0.9,
+  "group_by_source": false,
+  "input_file": "AI_spreadsheet_KURISUTINA_3.xlsx",
+  "input_sha256": "83a1d65e3894c20e642756e21c0f116ab1e57a244160a8ddbb6608c879d784d1",
+  "output_sha256": {
+    "train.csv": "6f78258eabb7d9c7cc768fcc7dcddfb71341758e3216467737cca38bedde4f80",
+    "validation.csv": "4c401d1676e0d960dd8d7a11a25ab65db7a7d3f29d325123d8a4f21b4bda882b",
+    "test.csv": "a4688ec5633cfc0f6efb349c166088d39e9b84fd09b0112a11900c91d21652be"
+  },
+  "splits": {
+    "train": {
+      "rows": 2100,
+      "groups": 441,
+      "scam": 840,
+      "ids_sha256": "1aa4129a9936349000523c2aad9bd2a46d80a1581fe88b5b181ec5d59fb49c9f"
+    },
+    "validation": {
+      "rows": 450,
+      "groups": 246,
+      "scam": 180,
+      "ids_sha256": "3c84fb6238d1067abc95ad36015d582624e3ba02f9b1ccadf7f20595c1e43f3f"
+    },
+    "test": {
+      "rows": 450,
+      "groups": 248,
+      "scam": 180,
+      "ids_sha256": "ae9742fce6139ea404f0863783aec49bf7e513d5b986cfd0fc566a080468fa7a"
+    }
+  }
+}

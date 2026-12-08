@@ -2,7 +2,7 @@
 *.py text eol=lf
 *.md text eol=lf
 *.csv -text
-*.csv whitespace=cr-at-eol
+*.csv whitespace=cr-at-eol,-blank-at-eol
 *.json text eol=lf
 *.pt binary
 *.joblib binary

@@ -3,7 +3,7 @@ import json
 
 # Shared paths and reproducibility. Feature extractors are fitted on train only.
 ROOT = Path(__file__).resolve().parents[1]
-DATASET = ROOT / "data" / "AI_spreadsheet_KURISUTINA.csv"
+DATASET = ROOT / "data" / "v2" / "all_rows.csv"
 DATA_DIR = ROOT / "data"
 MODEL_DIR = ROOT / "checkpoints"
 REPORT = ROOT / "results" / "comparison.csv"
@@ -11,10 +11,10 @@ SEED = 2026
 ENSEMBLE_SPEC = MODEL_DIR / "ensemble.json"
 FINAL_MODEL = ("word_char_ensemble" if ENSEMBLE_SPEC.exists() and
                json.loads(ENSEMBLE_SPEC.read_text(encoding="utf-8")).get("adopted") else "char_tfidf_mlp")
-SPLIT_POLICY = "stratified_duplicate_grouped_80_10_10_v1"
-SPLIT_COUNTS = {"train": {"scam": 320, "normal": 480},
-                "val": {"scam": 40, "normal": 60},
-                "test": {"scam": 40, "normal": 60}}
+SPLIT_POLICY = "provided_v2_similarity_grouped_70_15_15_seed42"
+SPLIT_COUNTS = {"train": {"scam": 840, "normal": 1260},
+                "val": {"scam": 180, "normal": 270},
+                "test": {"scam": 180, "normal": 270}}
 DEVICE = "auto"
 CPU_THREADS = 4
 

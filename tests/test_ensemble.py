@@ -49,7 +49,7 @@ class EnsembleTests(unittest.TestCase):
             self.assertEqual(archive.read('word/media/image2.png'), config.REPORT.with_name('confusion_matrices.png').read_bytes())
 
     def test_inference_preserves_component_scores(self):
-        rows = {row['model']: row for row in predict('Please check this SMS message.')}
+        rows = {row['model']: row for row in predict('please check this sms message.', normalized=True)}
         ensemble = rows[NAME]
         spec = load_spec()
         expected = sum(spec['weights'][name] * rows[name]['scam_probability'] for name in MEMBERS)

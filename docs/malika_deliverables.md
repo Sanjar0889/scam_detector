@@ -1,27 +1,9 @@
-# Malika Biynazova (U2310058): deliverable review
+# Current deliverables: v2 retraining
 
-Reviewed against *KURISUTINA_week1_plan.pdf*, page 4, and the experiment/evidence requirements of *Team-Project-Guidelines_IUT-AI-Fall-2026_final-version.pdf*, pages 2–5. The PDFs are requirements references, not instructions to contact people, submit elsewhere, or change other members' work.
+All five models are freshly initialized and trained using supplied v2 normalized strings and fixed train/validation/test assignments. Architecture search and threshold selection use train/validation only. Actual evidence is in results/architecture_experiments.csv, results/thresholds/ and results/ensemble/.
 
-| Assigned item | Evidence |
-| --- | --- |
-| PyTorch environment works | `requirements.txt`; CPU fitting/reload checks in `tests/test_project.py` |
-| Character tokenization, vocabulary, padding | `src/preprocessing.py`; character CNN data path in `src/model.py` |
-| Small MLP on character n-gram features | `SparseFeatureMLP` and `TextModel` in `src/model.py`; settings in `src/config.py` |
-| Train and save models | `src/train.py`; five `.joblib` originals and five complete `.pt` exports in `checkpoints/` |
-| Hyperparameter experiments | `results/architecture_experiments.csv`; MLP one/two hidden layers; CNN one/two/three sequential layers and filter/kernel variants |
-| Experiment-log template | `docs/experiment_log_template.csv`; dates in the exported log denote record export time, not an invented original training date |
-| Evaluation | Fixed splits, validation-only threshold choices, same test for all five models; `results/comparison.csv` and `results/test_predictions.csv` |
-| One-command training | `python main.py --mode train --model char_tfidf_mlp`; README explains archiving and threshold regeneration |
-| Final report and figures | `results/report.docx`, including all five confusion matrices; metrics and threshold plots |
+The source has 3,000 rows, including 2,000 marked synthetic. Exact normalized duplicates and similarity groups cannot cross splits. Supplied row weights are metadata and are not used as sample weights; existing class weighting is retained. One mixed-label similarity group is allowed because exact normalized texts have consistent labels.
 
-The final main model is the validation-selected Word LR / Character MLP ensemble (80% / 20%, threshold 0.54); original models remain unchanged as baselines. Its test F1 is 0.9524. The ensemble reduced validation FP from 1 to 0 without reducing Recall, so it was adopted before test evaluation. See README and results/ensemble for the selection constraints and exact measurements. Historical architecture results used a fixed 0.5 threshold and are explicitly separate from final threshold results.
+The v2 normalizer implementation is absent from the archive. Known raw messages resolve to supplied normalized strings; unseen input requires externally normalized v2 text.
 
-Later user decisions supersede the week-one draft's proposed 15% test split, target size and dataset schema: the approved source has 1,000 rows, `normal/scam` labels, and an 80/10/10 split. No per-message `source` or `scam_type` metadata was supplied, so it is not fabricated. These are documented deviations from the early plan, not evidence that its original data targets were met.
-
-
-
-## Reuse and source disclosure
-
-Masking was verified to preserve all normalized model inputs and all split assignments, so existing weights and metrics remain valid. First-name tokens may remain; full anonymization beyond the documented masking is not claimed.
-
-TF-IDF and logistic regression use scikit-learn; neural layers/optimization use PyTorch. The custom sentence-state network is a project variant, not a claimed reproduction of a published S-LSTM. Codex/OpenAI assistance was used for refactoring, experiments, verification, documentation and report generation. Existing project code was retained where useful. Do not present assisted or library work as entirely handwritten.
+TF-IDF/logistic regression use scikit-learn; neural models use PyTorch. The sentence-state network is a project variant. Codex/OpenAI assistance was used for code, experiments, validation and reporting.

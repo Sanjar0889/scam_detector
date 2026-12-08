@@ -9,6 +9,7 @@ def main():
     parser.add_argument("--mode", required=True, choices=("prepare", "train", "evaluate", "predict", "export", "all"))
     parser.add_argument("--model", choices=list(config.MODELS), help="Train only this model; default: all five")
     parser.add_argument("--text")
+    parser.add_argument("--normalized", action="store_true", help="Input already normalized with supplied v2 normalizer")
     args = parser.parse_args()
     if args.model and args.mode != "train":
         parser.error("--model is supported only with --mode train")
@@ -16,7 +17,7 @@ def main():
         if args.text is None:
             parser.error("predict requires --text")
         from src.inference import predict
-        print(json.dumps(predict(args.text), ensure_ascii=False, indent=2))
+        print(json.dumps(predict(args.text, normalized=args.normalized), ensure_ascii=False, indent=2))
         return
     if args.text is not None:
         parser.error("--text requires --mode predict")
