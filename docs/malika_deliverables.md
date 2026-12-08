@@ -6,4 +6,4 @@ The source has 3,000 rows, including 2,000 marked synthetic. Exact normalized du
 
 The v2 normalizer implementation is absent from the archive. Known raw messages resolve to supplied normalized strings; unseen input requires externally normalized v2 text.
 
-TF-IDF/logistic regression use scikit-learn; neural models use PyTorch. The sentence-state network is a project variant. Codex/OpenAI assistance was used for code, experiments, validation and reporting.
+TF-IDF/logistic regression use scikit-learn; neural models use PyTorch. The sentence-state network is a project variant.
